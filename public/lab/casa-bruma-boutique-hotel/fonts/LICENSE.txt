@@ -1,0 +1,5 @@
+Newsreader — Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)
+Instrument Sans — Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
+
+Both families are licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org).
+Files here are the latin-subset variable WOFF2 builds distributed by Google Fonts.

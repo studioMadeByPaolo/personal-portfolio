@@ -1,0 +1,8 @@
+Fonts in this folder (latin subsets, WOFF2, as served by Google Fonts):
+
+- Bodoni Moda (roman + italic, variable) — Copyright 2020 The Bodoni Moda Project Authors
+  (https://github.com/indestructible-type/Bodoni). SIL Open Font License 1.1.
+- Archivo Narrow (variable) — Copyright 2012-2020 The Archivo Project Authors
+  (https://github.com/Omnibus-Type/ArchivoNarrow). SIL Open Font License 1.1.
+
+Licence text: https://openfontlicense.org/open-font-license-official-text/

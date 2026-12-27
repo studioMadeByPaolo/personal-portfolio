@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Serein — studio di benessere · Concept di design di Made by Paolo</title>
+<meta name="description" content="Serein è un concept di design fittizio di Made by Paolo: il sito di uno studio di benessere immaginario, con luce d’acqua sullo sfondo, un modo semplice di scegliere il trattamento e una prenotazione dimostrativa. Nessuna struttura reale, nessun dato inviato.">
+<meta name="theme-color" content="#DDE7E3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Serein — concept di studio di benessere">
+<meta property="og:description" content="Un concept di design fittizio di Made by Paolo: luce d’acqua, lino e un modo semplice di scegliere il proprio trattamento.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="img/vasca-1400.webp" imagesrcset="img/vasca-800.webp 800w, img/vasca-1400.webp 1400w" imagesizes="(min-width: 900px) 56vw, 100vw" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="fonts/spectral-200.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/hanken.woff2" crossorigin>
+<link rel="stylesheet" href="css/serein.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#contenuto" data-en="Skip to content">Vai al contenuto</a>
+
+<header class="bar" id="bar">
+  <a class="brand" href="#arrivo" aria-label="Serein, inizio pagina" data-en-aria-label="Serein, top of page">
+    <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.25" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M4.5 25c4.2-3.4 7-3.4 10.4 0s6.200 3.400 10.300 0 6.300-3.200 10.300 0" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+    <span class="brand__word">Serein</span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Sezioni" data-en-aria-label="Sections">
+    <a href="#trattamenti" data-en="Treatments">Trattamenti</a>
+    <a href="#spazi" data-en="Spaces">Spazi</a>
+    <a href="#persone" data-en="People">Persone</a>
+    <a href="#prenota" class="nav__book" data-en="Book">Prenota</a>
+  </nav>
+  <div class="bar__tools">
+    <div class="lang" role="group" aria-label="Lingua" data-en-aria-label="Language">
+      <button type="button" data-lang="it" aria-pressed="true">IT</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn btn--small bar__cta" href="#prenota" data-en="Book a time">Prenota un orario</a>
+    <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="nav"><span data-en="Menu">Menu</span></button>
+  </div>
+</header>
+
+<main id="contenuto">
+
+<!-- 01 · Arrivo -->
+<section class="hero" id="arrivo" aria-labelledby="hero-title">
+  <div class="hero__panel">
+    <p class="label"><span class="label__n">01</span><span data-en="Wellness studio · by appointment">Studio di benessere · su appuntamento</span></p>
+    <h1 class="hero__title" id="hero-title"><span data-en="Here, time">Il tempo, qui,</span> <em data-en="grows wider.">si allarga.</em></h1>
+    <p class="hero__lede" data-en="Five rooms, a warm pool, hands that are in no hurry. Choose a treatment in a minute and take all the time that follows.">Cinque stanze, una vasca tiepida, mani che non hanno fretta. Scegli un trattamento in un minuto, e prenditi tutto il tempo che viene dopo.</p>
+    <div class="hero__cta">
+      <a class="btn" href="#trattamenti" data-en="Choose a treatment">Scegli un trattamento</a>
+      <a class="link" href="#prenota"><span data-en="Go straight to times">Vai subito agli orari</span><svg viewBox="0 0 24 10" aria-hidden="true"><path d="M0 5h22M18 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>
+    </div>
+    <dl class="hero__facts">
+      <div><dt data-en="Today">Oggi</dt><dd data-en="10 am – 9 pm">10 – 21</dd></div>
+      <div><dt data-en="The pool">La vasca</dt><dd>34 °C</dd></div>
+      <div><dt data-en="From">Da</dt><dd data-en="€36 to €196">36 a 196 €</dd></div>
+    </dl>
+    <p class="hero__sample" data-en="Sample hours and prices.">Orari e prezzi d’esempio.</p>
+  </div>
+
+  <div class="hero__stage" id="stage">
+    <img class="hero__img" src="img/vasca-1400.webp" srcset="img/vasca-800.webp 800w, img/vasca-1400.webp 1400w" sizes="(min-width: 900px) 56vw, 100vw" width="1400" height="1400" alt="Una stanza piastrellata color sabbia con una finestra rotonda e una piccola vasca d’acqua tiepida" data-en-alt="A sand-coloured tiled room with a round window and a small pool of warm water" fetchpriority="high" decoding="async">
+    <div class="water" aria-hidden="true">
+      <div class="water__still water__still--a"></div>
+      <div class="water__still water__still--b"></div>
+      <canvas class="water__gl" id="caustics"></canvas>
+    </div>
+    <div class="panes" aria-hidden="true">
+      <span class="pane pane--a"></span>
+      <span class="pane pane--b"></span>
+      <span class="pane pane--c"></span>
+    </div>
+    <p class="hero__caption"><span data-en="The pool room, late morning">La stanza della vasca, tarda mattina</span></p>
+    <button class="motion-btn" type="button" id="motionBtn" aria-pressed="false">
+      <svg viewBox="0 0 14 14" aria-hidden="true"><path class="i-pause" d="M4 2.500v9M10 2.500v9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path class="i-play" d="M4.500 2.500l6.500 4.500-6.500 4.500z" fill="currentColor"/></svg>
+      <span id="motionLabel">Ferma l’acqua</span>
+    </button>
+  </div>
+</section>
+
+<section class="arrival" aria-labelledby="arrival-title">
+  <div class="wrap arrival__grid">
+    <div class="arrival__text">
+      <p class="label"><span class="label__n">01</span><span data-en="A calm arrival">Un arrivo calmo</span></p>
+      <h2 class="arrival__lead" id="arrival-title" data-en="You arrive ten minutes early, leave your phone in an oak drawer, and someone brings you something warm to drink. We take care of the rest, slowly.">Si arriva dieci minuti prima, si lascia il telefono in un cassetto di rovere, e qualcuno ti porta qualcosa di caldo da bere. Al resto pensiamo noi, piano.</h2>
+      <p class="arrival__note"><em>Serein</em><span data-en=": in French, the fine rain that falls from a clear sky just after sunset.">: in francese, la pioggia sottile che cade a cielo limpido subito dopo il tramonto.</span></p>
+      <ol class="principles">
+        <li><span class="principles__n">i</span><div><h3 data-en="One guest per room">Un ospite per stanza</h3><p data-en="No shared cabins, no corridors with people in them. Each room is yours from start to finish.">Niente cabine in comune, niente corridoi affollati. Ogni stanza è tua dall’inizio alla fine.</p></div></li>
+        <li><span class="principles__n">ii</span><div><h3 data-en="Silence, if you want it">Silenzio, se lo vuoi</h3><p data-en="Tell us when you book and nobody will speak to you more than necessary.">Dillo quando prenoti e nessuno ti parlerà più del necessario.</p></div></li>
+        <li><span class="principles__n">iii</span><div><h3 data-en="Clear prices, upfront">Prezzi chiari, subito</h3><p data-en="Every duration has its price written next to it. Nothing is added at the desk.">Ogni durata ha il suo prezzo scritto accanto. Alla cassa non si aggiunge nulla.</p></div></li>
+      </ol>
+    </div>
+    <div class="arrival__media" aria-hidden="true">
+      <figure class="arch"><img src="img/a-tenda.webp" width="1000" height="1400" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="leaf"><img src="img/a-eucalipto.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · Trattamenti -->
+<section class="explorer" id="trattamenti" aria-labelledby="exp-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="label"><span class="label__n">02</span><span data-en="Treatments">Trattamenti</span></p>
+      <h2 class="sec-title" id="exp-title"><span data-en="Eight ways to slow down.">Otto modi di rallentare.</span> <em data-en="Start from how much time you have.">Comincia da quanto tempo hai.</em></h2>
+    </header>
+
+    <form class="filters" id="filters" aria-label="Filtra i trattamenti" data-en-aria-label="Filter treatments">
+      <fieldset class="filters__group">
+        <legend data-en="How long">Quanto tempo</legend>
+        <div class="seg" id="durFilter"></div>
+      </fieldset>
+      <fieldset class="filters__group">
+        <legend data-en="What you feel like">Di cosa hai voglia</legend>
+        <div class="chips" id="tagFilter"></div>
+      </fieldset>
+      <p class="filters__count" id="expCount" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="exp">
+      <fieldset class="exp__list" id="expList">
+        <legend class="vh" data-en="Choose a treatment">Scegli un trattamento</legend>
+      </fieldset>
+      <p class="exp__empty" id="expEmpty" hidden><span id="expEmptyText"></span> <button type="button" class="textbtn" id="expReset"></button></p>
+
+      <div class="exp__frame" id="expFrame" aria-hidden="true"></div>
+
+      <article class="exp__detail" id="expDetail" aria-live="polite">
+        <p class="exp__kind" id="dKind"></p>
+        <h3 class="exp__name" id="dName"></h3>
+        <p class="exp__desc" id="dDesc"></p>
+        <fieldset class="exp__opts">
+          <legend id="dOptsLegend"></legend>
+          <div id="dOpts"></div>
+        </fieldset>
+        <dl class="exp__meta">
+          <div><dt id="dIncL"></dt><dd id="dInc"></dd></div>
+          <div><dt id="dForL"></dt><dd id="dFor"></dd></div>
+        </dl>
+        <a class="btn" href="#prenota" id="dBook"></a>
+      </article>
+    </div>
+    <p class="fineprint" data-en="Treatments, durations and prices are invented for this concept. This chooser is a way of browsing a menu, not a diagnostic or medical tool.">Trattamenti, durate e prezzi sono inventati per questo concept. Questo selettore serve a sfogliare un listino: non è uno strumento diagnostico né medico.</p>
+    <noscript><ul class="menu-static"><li><span class="t-row__name">Massaggio Serein</span><span class="t-row__meta">50 – 80 min<b>78 – 112 €</b></span></li><li><span class="t-row__name">Tessuto profondo</span><span class="t-row__meta">50 – 80 min<b>86 – 124 €</b></span></li><li><span class="t-row__name">Rituale del sale</span><span class="t-row__meta">45 – 75 min<b>68 – 98 €</b></span></li><li><span class="t-row__name">Viso al vapore</span><span class="t-row__meta">40 – 60 min<b>64 – 88 €</b></span></li><li><span class="t-row__name">Viso di lino</span><span class="t-row__meta">60 – 75 min<b>84 – 104 €</b></span></li><li><span class="t-row__name">Percorso d’acqua</span><span class="t-row__meta">90 – 120 min<b>46 – 58 €</b></span></li><li><span class="t-row__name">Sauna e infuso</span><span class="t-row__meta">45 – 60 min<b>36 – 44 €</b></span></li><li><span class="t-row__name">Mezza giornata lenta</span><span class="t-row__meta">3 – 4 ore<b>158 – 196 €</b></span></li></ul><p class="fineprint">Il selettore interattivo richiede JavaScript: questo è il listino d’esempio completo.</p></noscript>
+  </div>
+</section>
+
+<!-- 03 · Rituali e spazi -->
+<section class="spaces" id="spazi" aria-labelledby="spaces-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="label"><span class="label__n">03</span><span data-en="Rituals and spaces">Rituali e spazi</span></p>
+      <h2 class="sec-title" id="spaces-title"><span data-en="Four rooms,">Quattro stanze,</span> <em data-en="one pace.">un solo passo.</em></h2>
+      <p class="sec-intro" data-en="The order is always the same and you decide how long to stay in each: first something warm to drink, then heat, then water, then linen.">L’ordine è sempre lo stesso, quanto fermarti in ciascuna lo decidi tu: prima qualcosa di caldo da bere, poi il calore, poi l’acqua, poi il lino.</p>
+    </header>
+
+    <ol class="rooms">
+      <li class="room room--tea">
+        <figure class="room__fig room__fig--round"><img src="img/t-lenta.webp" width="1000" height="1250" loading="lazy" decoding="async" alt="Teiera in ghisa e due tazze su un tavolo tondo, sotto una finestra circolare" data-en-alt="Cast-iron teapot and two cups on a round table under a circular window"></figure>
+        <div class="room__text">
+          <p class="room__step"><span>i</span><span data-en="Tea">Il tè</span></p>
+          <h3 data-en="The tea room">La sala del tè</h3>
+          <p data-en="Six seats, one round window, a kettle that is always on. Infusions change with the season; today verbena and fennel.">Sei posti, una finestra tonda, un bollitore sempre acceso. Gli infusi cambiano con la stagione; oggi verbena e finocchio.</p>
+          <p class="room__spec" data-en="Open to every guest · no time limit">Aperta a ogni ospite · senza limiti di tempo</p>
+        </div>
+      </li>
+      <li class="room room--sauna">
+        <figure class="room__fig room__fig--tall"><img src="img/t-sauna.webp" width="1000" height="1250" loading="lazy" decoding="async" alt="Sauna in legno chiaro, con una linea di luce sotto la panca" data-en-alt="Pale wood sauna with a line of light under the bench"></figure>
+        <div class="room__text">
+          <p class="room__step"><span>ii</span><span data-en="Warmth">Il calore</span></p>
+          <h3 data-en="The birch sauna">La sauna di betulla</h3>
+          <p data-en="Dry and not too hot, so you can stay a while. Halfway through, a ladle of herbal infusion goes on the stones.">Asciutta e non troppo calda, per restarci a lungo. A metà seduta, un mestolo d’infuso sulle pietre.</p>
+          <p class="room__spec" data-en="75 °C · up to two people">75 °C · fino a due persone</p>
+        </div>
+      </li>
+      <li class="room room--pool">
+        <figure class="room__fig room__fig--wide"><img src="img/vasca-1400.webp" srcset="img/vasca-800.webp 800w, img/vasca-1400.webp 1400w" sizes="(min-width: 900px) 52vw, 92vw" width="1400" height="1400" loading="lazy" decoding="async" alt="La vasca d’acqua tiepida incassata in un pavimento di piccole piastrelle chiare" data-en-alt="The warm pool set into a floor of small pale tiles"></figure>
+        <div class="room__text">
+          <p class="room__step"><span>iii</span><span data-en="Water">L’acqua</span></p>
+          <h3 data-en="The pool">La vasca</h3>
+          <p data-en="Warm water up to your shoulders and light moving on the walls. It is the room everyone remembers.">Acqua tiepida fino alle spalle e la luce che si muove sulle pareti. È la stanza che tutti ricordano.</p>
+          <p class="room__spec" data-en="34 °C · 1.20 m deep · private by reservation">34 °C · profonda 1,20 m · riservata su prenotazione</p>
+        </div>
+      </li>
+      <li class="room room--linen">
+        <figure class="room__fig room__fig--arch"><img src="img/s-lino.webp" width="1000" height="1400" loading="lazy" decoding="async" alt="Stanza chiara con un lettino coperto di lino grigio, uno specchio ad arco e piante" data-en-alt="Bright room with a bed covered in grey linen, an arched mirror and plants"></figure>
+        <div class="room__text">
+          <p class="room__step"><span>iv</span><span data-en="Linen">Il lino</span></p>
+          <h3 data-en="The linen rooms">Le stanze di lino</h3>
+          <p data-en="Three treatment rooms with a heated bed, washed linen and a window you can open. The scent, if you want one, you choose.">Tre stanze per i trattamenti, con lettino riscaldato, lino lavato e una finestra che si può aprire. Il profumo, se lo vuoi, lo scegli tu.</p>
+          <p class="room__spec" data-en="22 °C · adjustable light · step-free access">22 °C · luce regolabile · accesso senza gradini</p>
+        </div>
+        <figure class="room__detail" aria-hidden="true"><img src="img/s-lettino.webp" width="1000" height="1300" loading="lazy" decoding="async" alt=""></figure>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 04 · Persone e servizi -->
+<section class="people" id="persone" aria-labelledby="people-title">
+  <div class="wrap people__grid">
+    <div class="people__lead">
+      <p class="label"><span class="label__n">04</span><span data-en="People and services">Persone e servizi</span></p>
+      <h2 class="sec-title" id="people-title"><span data-en="Four people,">Quattro persone,</span> <em data-en="and you will always know who is looking after you.">e sai sempre chi ti accoglie.</em></h2>
+      <figure class="people__fig"><img src="img/p-mani.webp" width="1300" height="870" loading="lazy" decoding="async" alt="Mani adulte che tengono con delicatezza altre mani" data-en-alt="Adult hands gently holding other hands"></figure>
+    </div>
+
+    <div class="people__body">
+      <ul class="team">
+        <li><h3>Irene Salvi</h3><p class="team__role" data-en="Slow massage, deep tissue">Massaggio lento, tessuto profondo</p><p class="team__days" data-en="Tue – Sat">mar – sab</p></li>
+        <li><h3>Ginevra Aldini</h3><p class="team__role" data-en="Facials and salt ritual">Trattamenti viso e rituale del sale</p><p class="team__days" data-en="Wed – Sun">mer – dom</p></li>
+        <li><h3>Tommaso Ferri</h3><p class="team__role" data-en="Water path, sauna">Percorso d’acqua, sauna</p><p class="team__days" data-en="Tue – Sun">mar – dom</p></li>
+        <li><h3>Noemi Castaldi</h3><p class="team__role" data-en="Welcome and tea room">Accoglienza e sala del tè</p><p class="team__days" data-en="Every opening day">ogni giorno d’apertura</p></li>
+      </ul>
+      <p class="fineprint" data-en="Invented profiles: no real person is portrayed or described here.">Profili di fantasia: nessuna persona reale è ritratta o descritta qui.</p>
+
+      <div class="services">
+        <div class="services__col">
+          <h3 class="services__h" data-en="Always included">Sempre compreso</h3>
+          <ul class="ticks">
+            <li data-en="Linen robe and towels">Accappatoio e teli di lino</li>
+            <li data-en="Tea room before and after">Sala del tè prima e dopo</li>
+            <li data-en="Private changing room with shower">Spogliatoio singolo con doccia</li>
+            <li data-en="Fragrance-free products on request">Prodotti senza profumo, su richiesta</li>
+            <li data-en="Step-free access and accessible shower">Accesso senza gradini e doccia accessibile</li>
+            <li data-en="Gift vouchers for any treatment">Buoni regalo per ogni trattamento</li>
+          </ul>
+        </div>
+        <div class="services__col">
+          <h3 class="services__h" data-en="Opening hours">Orari</h3>
+          <dl class="hours">
+            <div><dt data-en="Tuesday – Friday">Martedì – venerdì</dt><dd>10 – 21</dd></div>
+            <div><dt data-en="Saturday">Sabato</dt><dd>9 – 20</dd></div>
+            <div><dt data-en="Sunday">Domenica</dt><dd>9 – 18</dd></div>
+            <div><dt data-en="Monday">Lunedì</dt><dd data-en="closed">chiuso</dd></div>
+          </dl>
+          <p class="services__addr"><span data-en="Via dell’Acqua Chiara 7">Via dell’Acqua Chiara 7</span><br><span class="muted" data-en="Invented address and hours">Indirizzo e orari di fantasia</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · Prenota -->
+<section class="booking" id="prenota" aria-labelledby="book-title">
+  <div class="booking__bg" aria-hidden="true"></div>
+  <div class="wrap booking__grid">
+    <div class="booking__lead">
+      <p class="label label--light"><span class="label__n">05</span><span data-en="Booking">Prenotazione</span></p>
+      <h2 class="sec-title" id="book-title"><span data-en="Choose a moment,">Scegli un momento,</span> <em data-en="not just a time slot.">non soltanto un orario.</em></h2>
+      <p class="booking__intro" data-en="Three short steps. This is a demonstration: you can try everything, and nothing leaves your browser.">Tre passi brevi. Questa è una dimostrazione: puoi provare tutto, e niente lascia il tuo browser.</p>
+
+      <aside class="summary" aria-labelledby="sum-title">
+        <h3 class="summary__h" id="sum-title" data-en="Your moment">Il tuo momento</h3>
+        <dl>
+          <div><dt data-en="Treatment">Trattamento</dt><dd id="sumT">—</dd></div>
+          <div><dt data-en="Duration">Durata</dt><dd id="sumD">—</dd></div>
+          <div><dt data-en="When">Quando</dt><dd id="sumW">—</dd></div>
+          <div><dt data-en="Price">Prezzo</dt><dd id="sumP">—</dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <div class="booking__flow">
+      <form class="flow" id="flow" novalidate aria-labelledby="book-title">
+        <ol class="flow__steps" id="flowSteps" aria-hidden="true">
+          <li data-en="What">Cosa</li><li data-en="When">Quando</li><li data-en="You">Tu</li>
+        </ol>
+        <p class="vh" id="flowStatus" role="status" aria-live="polite"></p>
+
+        <fieldset class="step" data-step="1">
+          <legend tabindex="-1"><span class="step__n">1</span><span data-en="What would you like?">Che cosa ti va?</span></legend>
+          <label class="field">
+            <span class="field__l" data-en="Treatment">Trattamento</span>
+            <select id="bTreatment" name="treatment"></select>
+          </label>
+          <div class="field">
+            <span class="field__l" id="bDurL" data-en="Duration">Durata</span>
+            <div class="opts" id="bDurations" role="radiogroup" aria-labelledby="bDurL"></div>
+          </div>
+          <div class="step__nav"><button type="button" class="btn btn--light" data-next data-en="Choose when">Scegli quando</button></div>
+        </fieldset>
+
+        <fieldset class="step" data-step="2">
+          <legend tabindex="-1"><span class="step__n">2</span><span data-en="When suits you?">Quando ti è comodo?</span></legend>
+          <div class="field">
+            <span class="field__l" id="bDayL" data-en="Day">Giorno</span>
+            <div class="days" id="bDays" role="radiogroup" aria-labelledby="bDayL"></div>
+          </div>
+          <div class="field">
+            <span class="field__l" id="bPerL" data-en="Time of day you prefer">Momento della giornata che preferisci</span>
+            <div class="seg seg--dark" id="bPeriods" role="radiogroup" aria-labelledby="bPerL"></div>
+          </div>
+          <div class="field">
+            <span class="field__l" id="bSlotL"><span data-en="Times">Orari</span> <span class="sample" data-en="samples, generated in your browser">esempi, generati nel tuo browser</span></span>
+            <div class="slots" id="bSlots" role="radiogroup" aria-labelledby="bSlotL"></div>
+          </div>
+          <p class="error" id="err2" role="alert" hidden></p>
+          <div class="step__nav"><button type="button" class="textbtn textbtn--light" data-prev data-en="Back">Indietro</button><button type="button" class="btn btn--light" data-next data-en="Continue">Continua</button></div>
+        </fieldset>
+
+        <fieldset class="step" data-step="3">
+          <legend tabindex="-1"><span class="step__n">3</span><span data-en="A few things about you">Qualcosa su di te</span></legend>
+          <div class="field-row">
+            <label class="field"><span class="field__l" data-en="Name">Nome</span><input type="text" id="bName" name="name" autocomplete="given-name" required aria-describedby="err3"></label>
+            <label class="field"><span class="field__l" data-en="Email or phone">Email o telefono</span><input type="text" id="bContact" name="contact" autocomplete="email" required aria-describedby="err3"></label>
+          </div>
+          <div class="field">
+            <span class="field__l" id="bPrL" data-en="Pressure you prefer">Pressione che preferisci</span>
+            <div class="seg seg--dark" role="radiogroup" aria-labelledby="bPrL">
+              <label><input type="radio" name="pressure" value="leggera"><span data-en="Light">Leggera</span></label>
+              <label><input type="radio" name="pressure" value="media" checked><span data-en="Medium">Media</span></label>
+              <label><input type="radio" name="pressure" value="decisa"><span data-en="Firm">Decisa</span></label>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" name="silence" id="bSilence"><span data-en="I would rather have silence during the treatment">Preferisco il silenzio durante il trattamento</span></label>
+          <label class="field"><span class="field__l"><span data-en="Anything we should know">Qualcosa che dovremmo sapere</span> <span class="sample" data-en="optional">facoltativo</span></span><textarea id="bNote" name="note" rows="3"></textarea></label>
+          <p class="error" id="err3" role="alert" hidden></p>
+          <div class="step__nav"><button type="button" class="textbtn textbtn--light" data-prev data-en="Back">Indietro</button><button type="submit" class="btn btn--light" data-en="Confirm (demo)">Conferma (demo)</button></div>
+        </fieldset>
+      </form>
+
+      <noscript><p class="booking__nojs">La prenotazione dimostrativa richiede JavaScript. È comunque una simulazione: Serein non esiste e nessun dato verrebbe inviato.</p></noscript>
+      <div class="done" id="done" hidden tabindex="-1" aria-labelledby="doneTitle">
+        <svg class="done__mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.25" fill="none" stroke="currentColor" stroke-width="1"/><path d="M4.5 25c4.2-3.4 7-3.4 10.4 0s6.200 3.400 10.300 0 6.300-3.200 10.300 0" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+        <h3 id="doneTitle"></h3>
+        <p class="done__sum" id="doneSum"></p>
+        <p class="done__note" data-en="Serein does not exist: this is a design concept. Nothing was sent or saved, no time has been held, and nobody will write back to you.">Serein non esiste: questo è un concept di design. Niente è stato inviato né salvato, nessun orario è stato riservato e nessuno ti risponderà.</p>
+        <button type="button" class="btn btn--light" id="doneReset" data-en="Start again">Ricomincia</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="foot__brand">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.25" fill="none" stroke="currentColor" stroke-width="1"/><path d="M4.5 25c4.2-3.4 7-3.4 10.4 0s6.200 3.400 10.300 0 6.300-3.200 10.300 0" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+      <p class="foot__word">Serein</p>
+    </div>
+    <p class="foot__note" data-en="Serein is a fictional design concept by Made by Paolo. The studio, the people, the prices, the hours and the address are invented. Photographs from Unsplash, used under the Unsplash licence.">Serein è un concept di design fittizio di Made by Paolo. Lo studio, le persone, i prezzi, gli orari e l’indirizzo sono inventati. Fotografie da Unsplash, usate secondo la licenza Unsplash.</p>
+    <nav class="foot__nav" aria-label="Piè di pagina" data-en-aria-label="Footer">
+      <a href="#trattamenti" data-en="Treatments">Trattamenti</a>
+      <a href="#spazi" data-en="Spaces">Spazi</a>
+      <a href="#persone" data-en="People">Persone</a>
+      <a href="#prenota" data-en="Book">Prenota</a>
+      <a href="/lab" data-en="Back to the Creative Lab">Torna al Creative Lab</a>
+    </nav>
+  </div>
+</footer>
+
+<a class="concept" href="/lab"><span data-en="Concept by Made by Paolo">Concept di Made by Paolo</span></a>
+
+<script type="module" src="js/serein.js"></script>
+</body>
+</html>

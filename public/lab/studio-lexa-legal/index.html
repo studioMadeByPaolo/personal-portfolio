@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Lexa — studio legale indipendente (concept di design, studio di fantasia)</title>
+<meta name="description" content="Concept di design di Made by Paolo per uno studio legale di fantasia: Studio Lexa. Un navigatore delle materie in parole semplici, un traduttore dal giuridichese e una richiesta di colloquio simulata. Nessun servizio reale.">
+<meta name="theme-color" content="#172B3B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Studio Lexa — concept di design per uno studio legale di fantasia">
+<meta property="og:description" content="Il diritto, detto chiaro. Un concept editoriale di Made by Paolo: nessuno studio reale, nessun servizio reale.">
+<meta property="og:image" content="https://madebypaolo.it/lab/studio-lexa-legal/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' fill='%23172B3B'/%3E%3Cpath d='M11 8v18h13' fill='none' stroke='%23F3F0E8' stroke-width='2'/%3E%3Cpath d='M16 12h8M16 16.5h8' stroke='%23CDA982' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/hero-960.webp" imagesrcset="img/hero-640.webp 640w, img/hero-960.webp 960w, img/hero-1440.webp 1440w" imagesizes="(min-width: 720px) 42vw, 95vw" fetchpriority="high">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="css/lexa.css">
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content">Vai al contenuto</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="arr" viewBox="0 0 18 10"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+</svg>
+
+<div class="concept">
+  <div class="wrap">
+    <span data-en="Design concept · fictional law practice">Concept di design · studio di fantasia</span>
+    <a href="/lab" data-en="Concept by Made by Paolo ↗">Concept di Made by Paolo ↗</a>
+  </div>
+</div>
+
+<header class="header" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Studio Lexa — inizio pagina" data-en-aria-label="Studio Lexa — top of page">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" fill="currentColor"/><path d="M11 8v18h13" fill="none" stroke="#F3F0E8" stroke-width="1.6"/><path d="M16 12h8M16 16.5h8" stroke="#CDA982" stroke-width="1.6"/></svg>
+      <span class="brand__name">Studio <i>Lexa</i></span>
+    </a>
+    <nav class="nav" aria-label="Sezioni" data-en-aria-label="Sections">
+      <a href="#materie"><i>02</i><span data-en="Practice areas">Materie</span></a>
+      <a href="#studio"><i>03</i><span data-en="The studio">Lo studio</span></a>
+      <a href="#colloquio"><i>04</i><span data-en="First meeting">Primo colloquio</span></a>
+      <a href="#domande"><i>05</i><span data-en="Questions">Domande</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Lingua" data-en-aria-label="Language">
+      <button type="button" data-lang="it" aria-pressed="true" aria-label="Italiano">IT</button>
+      <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+    </div>
+    <a class="btn btn--sm" href="#contatto"><span class="lg" data-en="Book a meeting">Richiedi un colloquio</span><span class="sm" data-en="Book">Colloquio</span><svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Apri il menu" data-en-aria-label="Open menu"><span></span></button>
+  </div>
+</header>
+
+<div class="drawer inv" id="drawer">
+  <a href="#materie"><i>02</i><span data-en="Practice areas">Materie</span></a>
+  <a href="#studio"><i>03</i><span data-en="The studio">Lo studio</span></a>
+  <a href="#colloquio"><i>04</i><span data-en="First meeting">Primo colloquio</span></a>
+  <a href="#domande"><i>05</i><span data-en="Questions">Domande</span></a>
+  <a href="#contatto"><i>→</i><span data-en="Book a meeting">Richiedi un colloquio</span></a>
+  <div class="lang lang--drawer" role="group" aria-label="Lingua" data-en-aria-label="Language">
+    <button type="button" data-lang="it" aria-pressed="true" aria-label="Italiano">IT</button>
+    <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+  </div>
+  <p data-en="Studio Lexa does not exist: it is a design concept by Made by Paolo.">Studio Lexa non esiste: è un concept di design di Made by Paolo.</p>
+</div>
+
+<nav class="rail" aria-label="Capitoli" data-en-aria-label="Chapters">
+  <a href="#introduzione" aria-label="01 Introduzione">01</a>
+  <a href="#materie" aria-label="02 Materie">02</a>
+  <a href="#studio" aria-label="03 Lo studio">03</a>
+  <a href="#colloquio" aria-label="04 Primo colloquio">04</a>
+  <a href="#domande" aria-label="05 Domande e contatti">05</a>
+</nav>
+
+<main id="main">
+
+<!-- 01 — Introduzione -->
+<section class="hero" id="introduzione" data-chapter aria-labelledby="h-intro">
+  <div class="hero__grid">
+    <div class="hero__text">
+      <p class="hero__mark mono"><span class="nw">§ 01</span><span class="rule"></span><span data-en="Independent law practice · Turin">Studio legale indipendente · Torino</span></p>
+      <h1 class="h1" id="h-intro">
+        <span class="ln"><span data-en="The law,">Il diritto,</span></span>
+        <span class="ln"><span><em data-en="put plainly">detto chiaro</em><i class="dot">.</i></span></span>
+      </h1>
+      <p class="hero__lede" data-en="We work with individuals and small businesses in a simple way: we listen, we explain in everyday language, and we tell you what it costs before we begin.">Assistiamo persone e piccole imprese con un metodo semplice: ascoltiamo, spieghiamo in italiano corrente e diciamo quanto costa prima di cominciare.</p>
+      <div class="hero__cta">
+        <a class="btn" href="#contatto"><span data-en="Request a first meeting">Richiedi un primo colloquio</span><svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a>
+        <a class="ulink" href="#materie"><span data-en="Browse the practice areas">Guarda le materie</span></a>
+      </div>
+    </div>
+    <figure class="hero__fig">
+      <div class="hero__ph">
+        <img src="img/hero-960.webp" srcset="img/hero-640.webp 640w, img/hero-960.webp 960w, img/hero-1440.webp 1440w" sizes="(min-width: 720px) 42vw, 95vw" width="960" height="1439" fetchpriority="high" decoding="async"
+          alt="Una stanza silenziosa con un lungo tavolo chiaro e una grande finestra a riquadri, in luce calda del pomeriggio." data-en-alt="A quiet room with a long pale table and a large grid window in warm afternoon light.">
+        <span class="hero__cap mono" aria-hidden="true">Fig. 01 — Sala al secondo piano</span>
+      </div>
+      <aside class="note inv" aria-label="Nota sul primo colloquio" data-en-aria-label="Note on the first meeting">
+        <span class="mono"><span data-en="Margin note">Nota a margine</span><span>45′</span></span>
+        <p data-en="The first meeting lasts 45 minutes and has a fixed fee, which you know in advance.">Il primo colloquio dura 45 minuti e ha un costo fisso, che conosci prima.</p>
+        <small data-en="Sample figures for a fictional practice.">Dati d’esempio di uno studio di fantasia.</small>
+      </aside>
+    </figure>
+  </div>
+  <div class="wrap">
+    <dl class="facts">
+      <div><dt class="mono" data-en="Office">Sede</dt><dd>Corso dei Tigli 14, Torino<small data-en="invented address">indirizzo di fantasia</small></dd></div>
+      <div><dt class="mono" data-en="Hours">Orari</dt><dd><span data-en="Mon–Fri, 9:00–18:30">lun–ven, 9:00–18:30</span><small data-en="Thursdays until 20:00">il giovedì fino alle 20:00</small></dd></div>
+      <div><dt class="mono" data-en="First meeting">Primo colloquio</dt><dd><span data-en="In person or by video call">In studio o in videochiamata</span><small data-en="reply within one working day">risposta entro un giorno lavorativo</small></dd></div>
+      <div><dt class="mono" data-en="Languages">Lingue</dt><dd><span data-en="Italian, English, French">Italiano, inglese, francese</span><small data-en="and no legalese">e niente giuridichese</small></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 02 — Materie -->
+<section class="sec" id="materie" data-chapter aria-labelledby="h-materie">
+  <div class="wrap">
+    <header class="sec__head">
+      <p class="sec__mark mono"><span>§ 02</span><span data-en="Practice areas">Materie</span><span class="rule rvl"></span></p>
+      <h2 class="h2 rv" id="h-materie" data-en="What we can <em>talk about</em>">Di cosa possiamo <em>parlare</em></h2>
+      <p class="lede rv" style="--d:.08s" data-en="Six sample areas. Pick one: you will find typical situations, described the way you would describe them, and the most direct way to write to us.">Sei materie d’esempio. Scegline una: trovi situazioni tipiche, dette come le diresti tu, e il modo più diretto per scriverci.</p>
+    </header>
+
+    <ul class="areas" id="areas">
+      <li class="area" id="materia-lavoro">
+        <button class="area__btn" type="button" aria-expanded="true" aria-controls="p-lavoro" data-area="lavoro">
+          <span class="area__n">02.1</span><span class="area__t" data-en="Employment">Lavoro</span><span class="area__i" aria-hidden="true"></span>
+          <span class="area__s" data-en="From hiring to leaving, for employees and employers">Dall’assunzione all’uscita, per chi lavora e per chi assume</span>
+        </button>
+        <div class="area__panel inv" id="p-lavoro" role="region" aria-label="Lavoro" data-en-aria-label="Employment">
+          <span class="area__ghost" aria-hidden="true">1</span>
+          <p class="area__lead" data-en="Work relationships have rules, deadlines and paperwork. We help you read them before you answer or sign.">Un rapporto di lavoro ha regole, scadenze e carte. Ti aiutiamo a leggerle prima di rispondere o firmare.</p>
+          <div class="area__cols">
+            <div>
+              <span class="area__k mono" data-en="It comes up, for example, when…">Capita, ad esempio, quando…</span>
+              <ul class="area__ex">
+                <li data-en="You received a disciplinary letter and don’t know how to reply.">Hai ricevuto una lettera di contestazione e non sai come rispondere.</li>
+                <li data-en="You’ve been offered an exit agreement and want to understand it first.">Ti propongono un accordo di uscita e vuoi capirlo prima di firmare.</li>
+                <li data-en="Your business is hiring its first employee and needs the contracts in order.">La tua attività assume la prima persona e servono contratti in ordine.</li>
+              </ul>
+            </div>
+            <div>
+              <span class="area__k mono" data-en="How we usually start">Da dove partiamo</span>
+              <p class="area__start" data-en="We reconstruct dates and documents with you, then tell you which options exist and what each involves.">Ricostruiamo con te date e documenti, poi ti diciamo quali strade esistono e che cosa comporta ciascuna.</p>
+              <span class="area__k mono" data-en="Useful to bring">Utile da portare</span>
+              <ul class="area__bring">
+                <li data-en="Contract and recent payslips">Contratto e ultime buste paga</li>
+                <li data-en="Letters and emails received">Lettere ed email ricevute</li>
+                <li data-en="A short timeline of events">Una breve cronologia dei fatti</li>
+              </ul>
+            </div>
+          </div>
+          <div class="area__foot">
+            <small data-en="Generic examples for illustration only: this is not legal advice.">Esempi generici a scopo illustrativo: non sono consulenza legale.</small>
+            <a class="btn btn--inv" href="#contatto" data-pick="lavoro"><span data-en="Write to us about employment">Scrivici per una questione di lavoro</span><svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a>
+          </div>
+        </div>
+      </li>
+
+      <li class="area" id="materia-famiglia">
+        <button class="area__btn" type="button" aria-expanded="true" aria-controls="p-famiglia" data-area="famiglia">
+          <span class="area__n">02.2</span><span class="area__t" data-en="Family &amp; inheritance">Famiglia e successioni</span><span class="area__i" aria-hidden="true"></span>
+          <span class="area__s" data-en="Separation, children, inheritance, planning ahead">Separazioni, figli, eredità, decisioni per il futuro</span>
+        </button>
+        <div class="area__panel inv" id="p-famiglia" role="region" aria-label="Famiglia e successioni" data-en-aria-label="Family and inheritance">
+          <span class="area__ghost" aria-hidden="true">2</span>
+          <p class="area__lead" data-en="These are the most personal matters there are. We take the time they need and never push you to decide in a hurry.">Sono le questioni più personali che esistano. Ci prendiamo il tempo che serve e non ti chiediamo mai di decidere in fretta.</p>
+          <div class="area__cols">
+            <div>
+              <span class="area__k mono" data-en="It comes up, for example, when…">Capita, ad esempio, quando…</span>
+              <ul class="area__ex">
+                <li data-en="You are thinking about separating and want to understand the steps.">State pensando di separarvi e volete capire quali sono i passaggi.</li>
+                <li data-en="An inheritance has to be shared among several people.">C’è un’eredità da dividere tra più persone.</li>
+                <li data-en="You’d like to put your wishes in order while there is time.">Vuoi mettere in ordine per tempo le tue volontà.</li>
+              </ul>
+            </div>
+            <div>
+              <span class="area__k mono" data-en="How we usually start">Da dove partiamo</span>
+              <p class="area__start" data-en="We start from what matters to you and to the people involved, then look at which routes are possible, including agreed ones.">Partiamo da ciò che conta per te e per le persone coinvolte, poi guardiamo quali percorsi sono possibili, anche quelli condivisi.</p>
+              <span class="area__k mono" data-en="Useful to bring">Utile da portare</span>
+              <ul class="area__bring">
+                <li data-en="Certificates and deeds you already have">Certificati e atti che hai già</li>
+                <li data-en="A list of assets, even a rough one">Un elenco dei beni, anche approssimativo</li>
+                <li data-en="The questions that keep you up at night">Le domande che ti tolgono il sonno</li>
+              </ul>
+            </div>
+          </div>
+          <div class="area__foot">
+            <small data-en="Generic examples for illustration only: this is not legal advice.">Esempi generici a scopo illustrativo: non sono consulenza legale.</small>
+            <a class="btn btn--inv" href="#contatto" data-pick="famiglia"><span data-en="Write to us about family matters">Scrivici per una questione di famiglia</span><svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a>
+          </div>
+        </div>
+      </li>
+
+      <li class="area" id="materia-casa">
+        <button class="area__btn" type="button" aria-expanded="true" aria-controls="p-casa" data-area="casa">
+          <span class="area__n">02.3</span><span class="area__t" data-en="Home &amp; tenancy">Casa e locazioni</span><span class="area__i" aria-hidden="true"></span>
+          <span class="area__s" data-en="Renting, buying, selling, living with neighbours">Affitti, compravendite, condominio</span>
+        </button>
+        <div class="area__panel inv" id="p-casa" role="region" aria-label="Casa e locazioni" data-en-aria-label="Home and tenancy">
+          <span class="area__ghost" aria-hidden="true">3</span>
+          <p class="area__lead" data-en="A home is often the most important signature of a lifetime. Better to read everything, calmly, before signing.">La casa è spesso la firma più importante di una vita. Meglio leggere tutto, con calma, prima di metterla.</p>
+          <div class="area__cols">
+            <div>
+              <span class="area__k mono" data-en="It comes up, for example, when…">Capita, ad esempio, quando…</span>
+              <ul class="area__ex">
+                <li data-en="You are about to sign a preliminary purchase agreement.">Stai per firmare un preliminare d’acquisto.</li>
+                <li data-en="Tenant or landlord is not keeping to what was agreed.">Inquilino o proprietario non rispettano gli accordi.</li>
+                <li data-en="A decision by the building’s assembly doesn’t convince you.">Una delibera di condominio non ti convince.</li>
+              </ul>
+            </div>
+            <div>
+              <span class="area__k mono" data-en="How we usually start">Da dove partiamo</span>
+              <p class="area__start" data-en="We read the documents together, clause by clause, and flag what deserves a question before anything is signed.">Leggiamo insieme i documenti, clausola per clausola, e segnaliamo ciò che merita una domanda prima di firmare.</p>
+              <span class="area__k mono" data-en="Useful to bring">Utile da portare</span>
+              <ul class="area__bring">
+                <li data-en="Contract or draft, even unsigned">Contratto o bozza, anche non firmata</li>
+                <li data-en="Messages exchanged with the other party">Comunicazioni con l’altra parte</li>
+                <li data-en="Building rules or meeting minutes">Regolamento o verbali di assemblea</li>
+              </ul>
+            </div>
+          </div>
+          <div class="area__foot">
+            <small data-en="Generic examples for illustration only: this is not legal advice.">Esempi generici a scopo illustrativo: non sono consulenza legale.</small>
+            <a class="btn btn--inv" href="#contatto" data-pick="casa"><span data-en="Write to us about a home">Scrivici per una questione di casa</span><svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a>
+          </div>
+        </div>
+      </li>
+
+      <li class="area" id="materia-impresa">
+        <button class="area__btn" type="button" aria-expanded="true" aria-controls="p-impresa" data-area="impresa">
+          <span class="area__n">02.4</span><span class="area__t" data-en="Business &amp; contracts">Impresa e contratti</span><span class="area__i" aria-hidden="true"></span>
+          <span class="area__s" data-en="For those starting or running a small business">Per chi avvia o manda avanti una piccola attività</span>
+        </button>
+        <div class="area__panel inv" id="p-impresa" role="region" aria-label="Impresa e contratti" data-en-aria-label="Business and contracts">
+          <span class="area__ghost" aria-hidden="true">4</span>
+          <p class="area__lead" data-en="A well-written contract is one both sides understand. That is the kind we like to write.">Un contratto scritto bene è un contratto che capiscono entrambe le parti. È quello che ci piace scrivere.</p>
+          <div class="area__cols">
+            <div>
+              <span class="area__k mono" data-en="It comes up, for example, when…">Capita, ad esempio, quando…</span>
+              <ul class="area__ex">
+                <li data-en="You are starting a company with one or more partners.">Avvii una società con uno o più soci.</li>
+                <li data-en="A customer has not paid an invoice.">Un cliente non paga una fattura.</li>
+                <li data-en="You need a supply agreement that is clear for everyone.">Ti serve un contratto di fornitura chiaro per tutti.</li>
+              </ul>
+            </div>
+            <div>
+              <span class="area__k mono" data-en="How we usually start">Da dove partiamo</span>
+              <p class="area__start" data-en="We ask how your business actually works day to day. The paperwork should follow the business, not the other way round.">Ci facciamo raccontare come funziona davvero la tua attività. Le carte devono seguire il lavoro, non il contrario.</p>
+              <span class="area__k mono" data-en="Useful to bring">Utile da portare</span>
+              <ul class="area__bring">
+                <li data-en="Contracts or quotes in use today">Contratti o preventivi che usi oggi</li>
+                <li data-en="Company documents, if any">Visura o statuto, se esistono</li>
+                <li data-en="An example of a typical job">Un esempio di lavoro tipico</li>
+              </ul>
+            </div>
+          </div>
+          <div class="area__foot">
+            <small data-en="Generic examples for illustration only: this is not legal advice.">Esempi generici a scopo illustrativo: non sono consulenza legale.</small>
+            <a class="btn btn--inv" href="#contatto" data-pick="impresa"><span data-en="Write to us about your business">Scrivici per la tua attività</span><svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a>
+          </div>
+        </div>
+      </li>
+
+      <li class="area" id="materia-digitale">
+        <button class="area__btn" type="button" aria-expanded="true" aria-controls="p-digitale" data-area="digitale">
+          <span class="area__n">02.5</span><span class="area__t" data-en="Digital &amp; creative work">Digitale e opere creative</span><span class="area__i" aria-hidden="true"></span>
+          <span class="area__s" data-en="Trade marks, copyright, selling online">Marchi, diritto d’autore, vendere online</span>
+        </button>
+        <div class="area__panel inv" id="p-digitale" role="region" aria-label="Digitale e opere creative" data-en-aria-label="Digital and creative work">
+          <span class="area__ghost" aria-hidden="true">5</span>
+          <p class="area__lead" data-en="A name, a photograph, a piece of software: what you create has value. We help you understand how to look after it.">Un nome, una fotografia, un software: ciò che crei ha un valore. Ti aiutiamo a capire come custodirlo.</p>
+          <div class="area__cols">
+            <div>
+              <span class="area__k mono" data-en="It comes up, for example, when…">Capita, ad esempio, quando…</span>
+              <ul class="area__ex">
+                <li data-en="You want to register the name of your project.">Vuoi registrare il nome del tuo progetto.</li>
+                <li data-en="Someone is using your images without permission.">Qualcuno usa le tue immagini senza permesso.</li>
+                <li data-en="You are launching an online shop and need terms of sale.">Apri un negozio online e servono le condizioni di vendita.</li>
+              </ul>
+            </div>
+            <div>
+              <span class="area__k mono" data-en="How we usually start">Da dove partiamo</span>
+              <p class="area__start" data-en="We look at what you made, when, and where it is published. Then we explain which protections exist and what they cost.">Guardiamo che cosa hai creato, quando e dove è pubblicato. Poi ti spieghiamo quali tutele esistono e quanto costano.</p>
+              <span class="area__k mono" data-en="Useful to bring">Utile da portare</span>
+              <ul class="area__bring">
+                <li data-en="Links or screenshots">Link o schermate</li>
+                <li data-en="Dates of creation and publication">Date di creazione e pubblicazione</li>
+                <li data-en="Any agreements with collaborators">Eventuali accordi con chi ha collaborato</li>
+              </ul>
+            </div>
+          </div>
+          <div class="area__foot">
+            <small data-en="Generic examples for illustration only: this is not legal advice.">Esempi generici a scopo illustrativo: non sono consulenza legale.</small>
+            <a class="btn btn--inv" href="#contatto" data-pick="digitale"><span data-en="Write to us about a digital matter">Scrivici per una questione digitale</span><svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a>
+          </div>
+        </div>
+      </li>
+
+      <li class="area" id="materia-privacy">
+        <button class="area__btn" type="button" aria-expanded="true" aria-controls="p-privacy" data-area="privacy">
+          <span class="area__n">02.6</span><span class="area__t" data-en="Privacy &amp; data">Privacy e dati</span><span class="area__i" aria-hidden="true"></span>
+          <span class="area__s" data-en="For those who collect data, and for those it belongs to">Per chi raccoglie dati e per chi ne è il titolare</span>
+        </button>
+        <div class="area__panel inv" id="p-privacy" role="region" aria-label="Privacy e dati" data-en-aria-label="Privacy and data">
+          <span class="area__ghost" aria-hidden="true">6</span>
+          <p class="area__lead" data-en="Fewer forms, more substance: we work out what is really needed for your case and leave out the rest.">Meno moduli, più sostanza: capiamo che cosa serve davvero nel tuo caso e lasciamo fuori il resto.</p>
+          <div class="area__cols">
+            <div>
+              <span class="area__k mono" data-en="It comes up, for example, when…">Capita, ad esempio, quando…</span>
+              <ul class="area__ex">
+                <li data-en="You collect customer data and want to know what is really required.">Raccogli dati dei clienti e vuoi sapere che cosa è davvero richiesto.</li>
+                <li data-en="Someone has asked to see the data you hold about them.">Qualcuno ti chiede di vedere i dati che conservi su di lui.</li>
+                <li data-en="You are thinking of installing cameras in your shop.">Pensi di installare telecamere in negozio.</li>
+              </ul>
+            </div>
+            <div>
+              <span class="area__k mono" data-en="How we usually start">Da dove partiamo</span>
+              <p class="area__start" data-en="We map which data you collect, why, and where it ends up. The right documents follow from that.">Mappiamo quali dati raccogli, perché, e dove finiscono. I documenti giusti vengono di conseguenza.</p>
+              <span class="area__k mono" data-en="Useful to bring">Utile da portare</span>
+              <ul class="area__bring">
+                <li data-en="Notices and forms in use today">Informative e moduli che usi oggi</li>
+                <li data-en="A list of the tools you use">L’elenco degli strumenti che utilizzi</li>
+                <li data-en="Any requests you have received">Le richieste che hai ricevuto</li>
+              </ul>
+            </div>
+          </div>
+          <div class="area__foot">
+            <small data-en="Generic examples for illustration only: this is not legal advice.">Esempi generici a scopo illustrativo: non sono consulenza legale.</small>
+            <a class="btn btn--inv" href="#contatto" data-pick="privacy"><span data-en="Write to us about privacy">Scrivici per una questione di privacy</span><svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 03 — Lo studio -->
+<section class="sec sec--tint" id="studio" data-chapter aria-labelledby="h-studio">
+  <div class="wrap">
+    <header class="sec__head">
+      <p class="sec__mark mono"><span>§ 03</span><span data-en="The studio">Lo studio</span><span class="rule rvl"></span></p>
+      <h2 class="h2 rv" id="h-studio" data-en="Small, <em>by choice</em>">Piccolo, <em>per scelta</em></h2>
+    </header>
+    <div class="studio__grid">
+      <div class="studio__copy rv">
+        <p class="big" data-en="Studio Lexa is independent: no network, no group behind it. Whoever listens to you at the first meeting is the person who follows your matter to the end.">Studio Lexa è indipendente: nessuna rete, nessun gruppo alle spalle. Chi ti ascolta al primo colloquio è la persona che segue la pratica fino in fondo.</p>
+        <p data-en="We work on the second floor of an early-twentieth-century building, in rooms with large windows and few objects. We like it that way: less noise, more attention.">Lavoriamo al secondo piano di un palazzo del primo Novecento, in stanze con finestre grandi e pochi oggetti. Ci piace così: meno rumore, più attenzione.</p>
+        <p data-en="We do not promise outcomes, because nobody honestly can. We promise that you will always know where things stand, what happens next and how much it costs.">Non promettiamo risultati, perché nessuno può farlo onestamente. Promettiamo che saprai sempre a che punto siamo, che cosa succede dopo e quanto costa.</p>
+      </div>
+      <div class="studio__pics">
+        <figure>
+          <div class="ph ph--scala rvp"><img src="img/scala-560.webp" srcset="img/scala-560.webp 560w, img/scala-960.webp 960w" sizes="(min-width: 900px) 30vw, 60vw" width="960" height="1440" loading="lazy" decoding="async" alt="Una scala in pietra chiara che sale tra pareti intonacate, in luce morbida." data-en-alt="A pale stone staircase rising between plastered walls in soft light."></div>
+          <figcaption data-en="Fig. 02 — The stairs to the second floor">Fig. 02 — La scala verso il secondo piano</figcaption>
+        </figure>
+        <figure>
+          <div class="ph ph--nicchia rvp"><img src="img/nicchia-480.webp" srcset="img/nicchia-480.webp 480w, img/nicchia-800.webp 800w" sizes="(min-width: 900px) 18vw, 36vw" width="800" height="1200" loading="lazy" decoding="async" alt="Dettaglio di una parete in travertino con una nicchia rettangolare in ombra." data-en-alt="Detail of a travertine wall with a shaded rectangular niche."></div>
+          <figcaption data-en="Fig. 03 — Travertine, entrance hall">Fig. 03 — Travertino, androne</figcaption>
+        </figure>
+      </div>
+    </div>
+    <ol class="principles">
+      <li class="rv"><span class="mono">i.</span><h3 data-en="One point of contact">Un solo referente</h3><p data-en="One person knows your story. You never have to tell it again from the beginning.">Una persona conosce la tua storia. Non devi raccontarla ogni volta da capo.</p></li>
+      <li class="rv" style="--d:.08s"><span class="mono">ii.</span><h3 data-en="Words you can follow">Parole comprensibili</h3><p data-en="Every document we send comes with a few lines that explain it. If a term is technical, we translate it.">Ogni documento che ti mandiamo ha due righe che lo spiegano. Se un termine è tecnico, lo traduciamo.</p></li>
+      <li class="rv" style="--d:.16s"><span class="mono">iii.</span><h3 data-en="Costs stated first">Costi detti prima</h3><p data-en="You receive a written estimate before we begin. If something changes, you hear it before, not after.">Prima di iniziare ricevi un preventivo scritto. Se qualcosa cambia, lo sai prima, non dopo.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Traduttore dal giuridichese -->
+<section class="sec sec--navy inv" id="metodo" aria-labelledby="h-metodo">
+  <div class="wrap tr__grid">
+    <div class="tr__side">
+      <p class="sec__mark mono"><span data-en="Method">Metodo</span><span class="rule rvl"></span></p>
+      <h2 class="h2 rv" id="h-metodo" data-en="Legalese, <em>translated</em>">Giuridichese, <em>tradotto</em></h2>
+      <p class="lede rv" data-en="Here is a formal notice as it is usually written. Switch the language: the content stays the same, what changes is who can read it.">Ecco una lettera di diffida come si scrive di solito. Cambia lingua: il contenuto resta lo stesso, cambia chi riesce a leggerlo.</p>
+      <div class="switch" id="tr-switch" data-mode="lex" role="group" aria-label="Lingua della lettera" data-en-aria-label="Language of the letter">
+        <button type="button" data-mode="lex" aria-pressed="true" data-en="Legalese">Giuridichese</button>
+        <button type="button" data-mode="plain" aria-pressed="false" data-en="Plain words">Italiano</button>
+      </div>
+      <div class="tr__meter" aria-live="polite">
+        <div><b id="tr-count">44</b><span data-en="words">parole</span></div>
+        <div class="delta"><b id="tr-delta">—</b><span data-en="compared with the original">rispetto all’originale</span></div>
+      </div>
+    </div>
+    <div class="paper rv" id="paper">
+      <div class="paper__head mono"><span data-en="Sample letter">Lettera d’esempio</span><span data-en="Invented text">Testo inventato</span></div>
+      <p class="paper__body" id="tr-text">
+        <span class="t"><span class="lex" data-en="We hereby, for and on behalf of our client,">Con la presente, in nome e per conto del nostro assistito,</span><span class="plain" data-en="We are writing on behalf of our client:">Vi scriviamo per conto del nostro cliente:</span></span>
+        <span class="t"><span class="lex" data-en="call upon and formally require you to perform your obligations">Vi invitiamo e diffidiamo ad adempiere</span><span class="plain" data-en="we formally ask you to do what is owed">vi chiediamo formalmente di fare quanto dovuto</span></span>
+        <span class="t"><span class="lex" data-en="within and no later than">entro e non oltre</span><span class="plain" data-en="within">entro</span></span>
+        <span data-en="fifteen days">quindici giorni</span>
+        <span class="t"><span class="lex" data-en="of receipt hereof,">dal ricevimento della presente,</span><span class="plain" data-en="of receiving this letter.">da quando ricevete questa lettera.</span></span>
+        <span class="t"><span class="lex" data-en="expressly warning that, failing which,">con espresso avvertimento che, in difetto,</span><span class="plain" data-en="If that does not happen,">Se non succede,</span></span>
+        <span class="t"><span class="lex" data-en="we shall be compelled to bring the matter before the competent courts,">saremo costretti ad adire le competenti sedi giudiziarie,</span><span class="plain" data-en="we will have to go to court,">dovremo rivolgerci al tribunale,</span></span>
+        <span class="t"><span class="lex" data-en="with additional costs to be borne by you.">con aggravio di spese a Vostro carico.</span><span class="plain" data-en="and costs would rise for you too.">e i costi aumenterebbero anche per voi.</span></span>
+      </p>
+      <noscript><p class="no-js-plain">In italiano: «Vi scriviamo per conto del nostro cliente: vi chiediamo formalmente di fare quanto dovuto entro quindici giorni da quando ricevete questa lettera. Se non succede, dovremo rivolgerci al tribunale, e i costi aumenterebbero anche per voi.»</p></noscript>
+      <div class="paper__foot"><span data-en="Illustrative example, not a template to reuse.">Esempio illustrativo, non un modello da riutilizzare.</span><span class="mono">Studio Lexa · concept</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 — Primo colloquio -->
+<section class="sec sec--tint" id="colloquio" data-chapter aria-labelledby="h-colloquio">
+  <div class="wrap">
+    <header class="sec__head">
+      <p class="sec__mark mono"><span>§ 04</span><span data-en="The first meeting">Il primo colloquio</span><span class="rule rvl"></span></p>
+      <h2 class="h2 rv" id="h-colloquio" data-en="Forty-five minutes, <em>no surprises</em>">Quarantacinque minuti, <em>senza sorprese</em></h2>
+      <p class="lede rv" style="--d:.08s" data-en="It is for understanding each other: you decide whether we are the right people, we tell you whether we can be useful.">Serve a capirsi: tu valuti se siamo le persone giuste, noi ti diciamo se possiamo esserti utili.</p>
+    </header>
+    <div class="meet__grid">
+      <div class="meet__aside">
+        <figure>
+          <div class="ph ph--sala rvp"><img src="img/sala-640.webp" srcset="img/sala-640.webp 640w, img/sala-1100.webp 1100w" sizes="(min-width: 900px) 36vw, 92vw" width="1100" height="1650" loading="lazy" decoding="async" alt="Un tavolo da riunione in penombra attraversato da lame di luce che filtrano dalle tende." data-en-alt="A meeting table in half-light crossed by blades of sunlight through the blinds."></div>
+          <figcaption data-en="Fig. 04 — The meeting room, late afternoon">Fig. 04 — La sala riunioni, tardo pomeriggio</figcaption>
+        </figure>
+      </div>
+      <div>
+        <ol class="steps" id="steps">
+          <li class="step"><span class="mono" data-en="Before">Prima</span><h3 data-en="You write us a couple of lines">Ci scrivi due righe</h3><p data-en="The topic and a way to reach you are enough. No documents, no confidential details: those are for when we meet.">Bastano il tema e un recapito. Niente documenti, niente dettagli riservati: quelli si vedono di persona.</p></li>
+          <li class="step"><span class="mono" data-en="Within one working day">Entro un giorno lavorativo</span><h3 data-en="We call you back">Ti richiamiamo</h3><p data-en="We set a date and a format, in person or by video. We tell you the fee and what is worth bringing.">Fissiamo data e modalità, in studio o in video. Ti diciamo il costo e che cosa conviene portare.</p></li>
+          <li class="step"><span class="mono" data-en="45 minutes">45 minuti</span><h3 data-en="You talk, we listen">Tu racconti, noi ascoltiamo</h3><p data-en="We go through the facts and ask the questions that matter. If we are not the right practice for you, we say so plainly.">Ricostruiamo i fatti e ti facciamo le domande che servono. Se non siamo lo studio adatto, te lo diciamo con franchezza.</p></li>
+          <li class="step"><span class="mono" data-en="Afterwards">Dopo</span><h3 data-en="You receive a written note">Ricevi una nota scritta</h3><p data-en="A summary of what we said, the possible next steps and an estimate. The decision is yours, with no deadline.">Un riepilogo di ciò che ci siamo detti, i passi possibili e un preventivo. Decidi tu, senza scadenze.</p></li>
+        </ol>
+        <div class="bring rv">
+          <h3 class="mono" data-en="What to bring">Che cosa portare</h3>
+          <ul>
+            <li><span>a</span><span data-en="An identity document">Un documento d’identità</span></li>
+            <li><span>b</span><span data-en="The papers you already have: contracts, letters, emails">Le carte che hai già: contratti, lettere, email</span></li>
+            <li><span>c</span><span data-en="A timeline of events, handwritten is fine">Una cronologia dei fatti, anche scritta a mano</span></li>
+            <li><span>d</span><span data-en="Your questions, all of them">Le tue domande, tutte</span></li>
+          </ul>
+          <p data-en="Sample fee for this concept: €90 flat, deducted from the estimate if you go ahead with us.">Costo d’esempio di questo concept: 90 € fissi, scalati dal preventivo se ci affidi l’incarico.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 — Domande e contatti -->
+<section class="sec" id="domande" data-chapter aria-labelledby="h-faq">
+  <div class="wrap faq__grid">
+    <div class="faq__side">
+      <p class="sec__mark mono"><span>§ 05</span><span data-en="Questions">Domande</span><span class="rule rvl"></span></p>
+      <h2 class="h2 rv" id="h-faq" data-en="Things people <em>ask us</em>">Le cose che <em>ci chiedono</em></h2>
+      <p class="rv" data-en="General information about how the studio works. It does not replace a meeting and is not legal advice.">Informazioni generali su come funziona lo studio. Non sostituiscono un colloquio e non sono consulenza legale.</p>
+      <div class="ph ph--appunti rvp"><img src="img/appunti-640.webp" srcset="img/appunti-640.webp 640w, img/appunti-1200.webp 1200w" sizes="(min-width: 960px) 30vw, 92vw" width="1200" height="960" loading="lazy" decoding="async" alt="Una mano che scrive con una penna nera su un quaderno a righe." data-en-alt="A hand writing with a black pen in a ruled notebook."></div>
+    </div>
+    <div class="faq" id="faq">
+      <div class="faq__item">
+        <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="fa-1" id="fq-1"><span data-en="Is the first meeting free?">Il primo colloquio è gratuito?</span><i aria-hidden="true"></i></button></h3>
+        <div class="faq__a" id="fa-1" role="region" aria-labelledby="fq-1"><div><p data-en="No. It has a fixed fee that we tell you before booking, so you can decide calmly. If you then instruct us, it is deducted from the estimate.">No. Ha un costo fisso che ti comunichiamo prima di fissare l’appuntamento, così decidi con calma. Se poi ci affidi l’incarico, viene scalato dal preventivo.</p></div></div>
+      </div>
+      <div class="faq__item">
+        <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="fa-2" id="fq-2"><span data-en="Do I need to know which area my problem falls under?">Devo sapere già di quale materia si tratta?</span><i aria-hidden="true"></i></button></h3>
+        <div class="faq__a" id="fa-2" role="region" aria-labelledby="fq-2"><div><p data-en="No. Tell us what is happening in your own words: working out the area is our job. The form has a “not sure yet” option for exactly this reason.">No. Raccontaci che cosa succede con parole tue: capire la materia è compito nostro. Nel modulo c’è apposta l’opzione «non lo so ancora».</p></div></div>
+      </div>
+      <div class="faq__item">
+        <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="fa-3" id="fq-3"><span data-en="Can everything be done remotely?">Posso fare tutto a distanza?</span><i aria-hidden="true"></i></button></h3>
+        <div class="faq__a" id="fa-3" role="region" aria-labelledby="fq-3"><div><p data-en="The first meeting can be a video call, and much of the work happens by email and phone. When your presence is needed, we tell you well in advance.">Il primo colloquio può avvenire in videochiamata e gran parte del lavoro si svolge per email e telefono. Quando serve la tua presenza, te lo diciamo con largo anticipo.</p></div></div>
+      </div>
+      <div class="faq__item">
+        <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="fa-4" id="fq-4"><span data-en="What happens to what I tell you?">Che fine fa ciò che vi racconto?</span><i aria-hidden="true"></i></button></h3>
+        <div class="faq__a" id="fa-4" role="region" aria-labelledby="fq-4"><div><p data-en="It stays between us. That is also why we ask you not to put confidential details in the contact form: the place for those is the meeting.">Resta tra noi. È anche il motivo per cui ti chiediamo di non scrivere dettagli riservati nel modulo di contatto: il posto giusto per quelli è il colloquio.</p></div></div>
+      </div>
+      <div class="faq__item">
+        <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="fa-5" id="fq-5"><span data-en="How much does it cost to be assisted?">Quanto costa essere seguiti?</span><i aria-hidden="true"></i></button></h3>
+        <div class="faq__a" id="fa-5" role="region" aria-labelledby="fq-5"><div><p data-en="It depends on the work required, which is why there is no price list here. After the first meeting you receive a written estimate, item by item, and nothing starts without your yes.">Dipende dal lavoro necessario, per questo qui non trovi un listino. Dopo il primo colloquio ricevi un preventivo scritto, voce per voce, e nulla parte senza il tuo sì.</p></div></div>
+      </div>
+      <div class="faq__item">
+        <h3><button class="faq__q" type="button" aria-expanded="true" aria-controls="fa-6" id="fq-6"><span data-en="Does this studio really exist?">Questo studio esiste davvero?</span><i aria-hidden="true"></i></button></h3>
+        <div class="faq__a" id="fa-6" role="region" aria-labelledby="fq-6"><div><p data-en="No. Studio Lexa is a design concept by Made by Paolo: names, address, fees and services are invented, and the form below sends nothing. If you need a lawyer, contact a real one.">No. Studio Lexa è un concept di design di Made by Paolo: nomi, indirizzo, costi e servizi sono inventati, e il modulo qui sotto non invia nulla. Se ti serve un avvocato, rivolgiti a uno vero.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--navy inv contact" id="contatto" aria-labelledby="h-contatto">
+  <div class="wrap contact__grid">
+    <div class="contact__side">
+      <p class="sec__mark mono"><span data-en="Contact">Contatti</span><span class="rule rvl"></span></p>
+      <h2 class="h2 rv" id="h-contatto" data-en="Shall we <em>talk?</em>">Ne <em>parliamo?</em></h2>
+      <p class="lede rv" data-en="Three short steps. We only ask for what we need to call you back.">Tre passaggi brevi. Ti chiediamo solo ciò che serve per richiamarti.</p>
+      <dl>
+        <div><dt class="mono" data-en="Office">Sede</dt><dd>Corso dei Tigli 14, 10100 Torino<small data-en="invented address">indirizzo di fantasia</small></dd></div>
+        <div><dt class="mono" data-en="Phone">Telefono</dt><dd>011 555 01 42<small data-en="not a working number">numero non attivo</small></dd></div>
+        <div><dt class="mono">Email</dt><dd>colloqui@studiolexa.example<small data-en="not a working address">indirizzo non attivo</small></dd></div>
+        <div><dt class="mono" data-en="Hours">Orari</dt><dd><span data-en="Mon–Fri 9:00–18:30, Thu until 20:00">lun–ven 9:00–18:30, gio fino alle 20:00</span></dd></div>
+      </dl>
+    </div>
+
+    <div class="form" id="form-wrap">
+      <form id="inquiry" novalidate>
+        <div class="form__top mono">
+          <span data-en="First-meeting request · demo">Richiesta di primo colloquio · demo</span>
+          <span class="form__prog" id="prog" role="img" aria-label="Passo 1 di 3"><i class="is-on"></i><i></i><i></i></span>
+        </div>
+
+        <fieldset class="fs" id="fs-1">
+          <legend><span class="mono">1/3</span><span data-en="What would you like to talk about?">Di cosa vorresti parlare?</span></legend>
+          <div class="chips" id="area-chips">
+            <label class="chip"><input type="radio" name="area" value="lavoro"><span data-en="Employment">Lavoro</span></label>
+            <label class="chip"><input type="radio" name="area" value="famiglia"><span data-en="Family &amp; inheritance">Famiglia e successioni</span></label>
+            <label class="chip"><input type="radio" name="area" value="casa"><span data-en="Home &amp; tenancy">Casa e locazioni</span></label>
+            <label class="chip"><input type="radio" name="area" value="impresa"><span data-en="Business &amp; contracts">Impresa e contratti</span></label>
+            <label class="chip"><input type="radio" name="area" value="digitale"><span data-en="Digital &amp; creative work">Digitale e opere creative</span></label>
+            <label class="chip"><input type="radio" name="area" value="privacy"><span data-en="Privacy &amp; data">Privacy e dati</span></label>
+            <label class="chip"><input type="radio" name="area" value="nonso"><span data-en="Not sure yet">Non lo so ancora</span></label>
+          </div>
+          <p class="err" id="err-area" hidden></p>
+        </fieldset>
+
+        <fieldset class="fs" id="fs-2">
+          <legend><span class="mono">2/3</span><span data-en="How should we get back to you?">Come preferisci essere ricontattato?</span></legend>
+          <div class="chips" id="via-chips">
+            <label class="chip"><input type="radio" name="via" value="telefono"><span data-en="By phone">Al telefono</span></label>
+            <label class="chip"><input type="radio" name="via" value="email"><span data-en="By email">Per email</span></label>
+          </div>
+          <p class="err" id="err-via" hidden></p>
+          <div class="row row--2">
+            <div class="field" id="f-tel">
+              <label for="tel" data-en="Phone number">Numero di telefono</label>
+              <input type="tel" id="tel" name="tel" autocomplete="tel" inputmode="tel" aria-describedby="err-tel">
+              <p class="err" id="err-tel" hidden></p>
+            </div>
+            <div class="field" id="f-email">
+              <label for="email" data-en="Email address">Indirizzo email</label>
+              <input type="email" id="email" name="email" autocomplete="email" inputmode="email" aria-describedby="err-email">
+              <p class="err" id="err-email" hidden></p>
+            </div>
+            <div class="field" id="f-when">
+              <label for="when" data-en="Best time">Momento migliore</label>
+              <select id="when" name="when">
+                <option value="mattina" data-en="Morning (9–12)">Mattina (9–12)</option>
+                <option value="pranzo" data-en="Lunch break (12–14)">Pausa pranzo (12–14)</option>
+                <option value="pomeriggio" data-en="Afternoon (14–18:30)">Pomeriggio (14–18:30)</option>
+                <option value="sera" data-en="Thursday evening (18:30–20)">Giovedì sera (18:30–20)</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fs" id="fs-3">
+          <legend><span class="mono">3/3</span><span data-en="Who should we ask for?">Per chi dobbiamo chiedere?</span></legend>
+          <div class="field">
+            <label for="nome" data-en="First and last name">Nome e cognome</label>
+            <input type="text" id="nome" name="nome" autocomplete="name" aria-describedby="err-nome">
+            <p class="err" id="err-nome" hidden></p>
+          </div>
+          <div class="field" style="margin-top:20px">
+            <label for="msg"><span data-en="A couple of lines">Due righe</span> <small data-en="(optional)">(facoltative)</small></label>
+            <textarea id="msg" name="msg" maxlength="280" aria-describedby="hint-msg"></textarea>
+            <p class="hint" id="hint-msg"><span data-en="Just the topic. No names of other people, no sensitive details.">Solo il tema. Niente nomi di altre persone, niente dettagli riservati.</span><span id="msg-count" class="mono">0/280</span></p>
+          </div>
+          <label class="check"><input type="checkbox" id="ok" name="ok" aria-describedby="err-ok"><span data-en="I understand this is a demonstration: Studio Lexa does not exist and this form sends nothing.">Ho capito che è una dimostrazione: Studio Lexa non esiste e questo modulo non invia nulla.</span></label>
+          <p class="err" id="err-ok" hidden></p>
+        </fieldset>
+
+        <p class="form__next" id="form-next" hidden></p>
+        <div class="form__end" id="form-end">
+          <small data-en="Demo form: data stays in this page and disappears when you close it.">Modulo dimostrativo: i dati restano in questa pagina e spariscono quando la chiudi.</small>
+          <button class="btn" type="submit"><span data-en="Send request (simulated)">Invia la richiesta (simulata)</span><svg class="arr" aria-hidden="true"><use href="#arr"/></svg></button>
+        </div>
+      </form>
+      <div class="done" id="done" hidden tabindex="-1" aria-labelledby="done-h"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer inv">
+  <div class="wrap">
+    <p class="footer__word" aria-hidden="true">Studio <em>Lexa</em></p>
+    <div class="footer__grid">
+      <div>
+        <h2 class="mono" data-en="About this page">Su questa pagina</h2>
+        <p data-en="Studio Lexa is a fictional law practice, designed as a concept for the Made by Paolo Creative Lab. It offers no legal services, holds no registrations and represents no real lawyer or firm.">Studio Lexa è uno studio legale di fantasia, progettato come concept per il Creative Lab di Made by Paolo. Non offre servizi legali, non ha iscrizioni ad albi e non rappresenta alcun avvocato o studio reale.</p>
+      </div>
+      <div>
+        <h2 class="mono" data-en="Sections">Sezioni</h2>
+        <ul>
+          <li><a href="#materie" data-en="Practice areas">Materie</a></li>
+          <li><a href="#studio" data-en="The studio">Lo studio</a></li>
+          <li><a href="#colloquio" data-en="First meeting">Primo colloquio</a></li>
+          <li><a href="#domande" data-en="Questions">Domande</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="mono">Concept</h2>
+        <ul>
+          <li><a href="/lab" data-en="← Back to the Creative Lab">← Torna al Creative Lab</a></li>
+          <li><a href="#contatto" data-en="Demo request form">Modulo di richiesta (demo)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <p data-en="Photography from Unsplash (Unsplash License). Nothing on this page is legal advice.">Fotografie da Unsplash (Unsplash License). Nulla in questa pagina costituisce consulenza legale.</p>
+      <p><a href="/lab" data-en="Concept by Made by Paolo">Concept di Made by Paolo</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/lexa.js" defer></script>
+</body>
+</html>

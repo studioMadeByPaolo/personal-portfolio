@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oddform — Studio di design e sviluppo creativo · Concept di Made by Paolo</title>
+<meta name="description" content="Oddform è un concept fittizio di Made by Paolo: il portfolio di uno studio di design e sviluppo creativo, con una scultura WebGL che si ripiega da un progetto all’altro. Nessun cliente reale.">
+<meta name="theme-color" content="#F4F3EF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Oddform — Forme strane, ragioni precise (concept)">
+<meta property="og:description" content="Portfolio fittizio di uno studio creativo. Un concept di design di Made by Paolo.">
+<meta property="og:image" content="img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/oddform.css">
+<script>
+(function(){var d=document.documentElement;d.classList.add('js');
+try{var fine=matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>=900;
+var c=document.createElement('canvas');var ok=!!(window.WebGL2RenderingContext&&c.getContext('webgl2'));
+if(/[?&]nogl\b/.test(location.search))ok=false;
+if(fine&&ok)d.classList.add('gl');
+if(fine)d.classList.add('fine');
+if(localStorage.getItem('oddform-lang')==='en')d.lang='en';
+var p=new URLSearchParams(location.search).get('progetto');
+if(p==='mezzavoce'||p==='attrezzeria'||p==='quota-marea')d.dataset.view=p;}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#contenuto" data-en="Skip to content">Vai al contenuto</a>
+<canvas id="piega" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="brand" href="./" data-home aria-label="Oddform — home">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 3h17l9 9v17H12L3 20z" fill="currentColor"/><path d="M20 3v9h9z" fill="var(--accent2)"/></svg>
+    <span class="brand-name">Oddform</span>
+  </a>
+  <nav class="nav" aria-label="Principale">
+    <a href="./#lavori" data-nav="lavori" data-en="Work">Lavori</a>
+    <a href="./#studio" data-nav="studio" data-en="Studio">Studio</a>
+    <a href="./#contatti" data-nav="contatti" data-en="Contact">Contatti</a>
+    <button class="lang" type="button" id="lang" aria-label="Switch to English"><span class="lang-it">IT</span><span aria-hidden="true">/</span><span class="lang-en">EN</span></button>
+  </nav>
+</header>
+
+<main id="contenuto">
+
+<!-- ═══════════ HOME ═══════════ -->
+<div class="view view-home" id="home">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="slot hero-slot" data-slot data-shape="0" data-colors="cobalt,orange,ink" data-scale="1.22" aria-hidden="true"></div>
+    <p class="tag hero-tag"><span>(01)</span> <span data-en="Manifesto">Manifesto</span></p>
+    <h1 class="hero-h" id="hero-title">
+      <span class="vh" data-en="Odd forms, precise reasons.">Forme strane, ragioni precise.</span>
+      <span class="kin" aria-hidden="true">
+        <span class="kin-line l1" data-w="62" data-g="820"><span class="kin-word" data-en="ODD">FORME</span> <span class="kin-word" data-en="FORMS,">STRANE,</span></span>
+        <span class="kin-line l2" data-w="150" data-g="900"><span class="kin-word" data-en="PRECISE">RAGIONI</span></span>
+        <span class="kin-line l3" data-w="96" data-g="230"><span class="kin-word" data-en="REASONS.">PRECISE.</span></span>
+      </span>
+    </h1>
+    <div class="hero-foot">
+      <p class="hero-lede" data-en="Oddform is a fictional design and creative development studio. We make identities, interfaces and websites that behave like matter: they fold, respond, and settle back into something you can read.">Oddform è uno studio fittizio di design e sviluppo creativo. Progettiamo identità, interfacce e siti che si comportano come materia: si piegano, reagiscono, e tornano leggibili.</p>
+      <div class="hero-cta">
+        <a class="btn" href="./#lavori" data-nav="lavori"><span data-en="See the work">Guarda i lavori</span> <i aria-hidden="true">↓</i></a>
+        <a class="link" href="./#contatti" data-nav="contatti" data-en="Get in touch">Scrivici</a>
+      </div>
+      <ul class="hero-meta tag">
+        <li data-en="Turin, IT — independent studio">Torino, IT — studio indipendente</li>
+        <li class="only-gl" data-en="Move the pointer: the sheet folds">Muovi il puntatore: il foglio si piega</li>
+        <li data-en="Booking from March 2027">Disponibili da marzo 2027</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="manifesto" aria-labelledby="man-h">
+    <h2 class="tag" id="man-h"><span>(01.1)</span> <span data-en="What we believe">In cosa crediamo</span></h2>
+    <p class="manifesto-p reveal" data-en="We don’t decorate. We give things a &lt;em&gt;behaviour&lt;/em&gt;: a wordmark that widens when it raises its voice, a catalogue that reads like a label, a figure that breathes with the tide.">Non decoriamo. Diamo alle cose un <em>comportamento</em>: un marchio che si allarga quando alza la voce, un catalogo che si legge come un’etichetta, un dato che respira con la marea.</p>
+    <ol class="rules">
+      <li class="reveal"><span class="tag">A</span><p data-en="One rule per project. If it takes two sentences to explain, it’s two rules.">Una regola per progetto. Se servono due frasi per spiegarla, sono due regole.</p></li>
+      <li class="reveal"><span class="tag">B</span><p data-en="The odd shape has to earn its place. Otherwise it’s just noise with good kerning.">La forma strana deve guadagnarsi il posto. Altrimenti è solo rumore ben spaziato.</p></li>
+      <li class="reveal"><span class="tag">C</span><p data-en="Everything moves, everything comes to rest. The resting state is the one people read.">Tutto si muove, tutto si ferma. Lo stato di riposo è quello che si legge.</p></li>
+    </ol>
+  </section>
+
+  <section class="works" id="lavori" aria-labelledby="works-h" tabindex="-1">
+    <div class="works-head">
+      <p class="tag"><span>(02)</span> <span data-en="Three fictional case studies">Tre casi studio fittizi</span></p>
+      <h2 class="display works-h" id="works-h" data-en="Selected work">Lavori scelti</h2>
+      <div class="switch" role="group" aria-label="Vista dei lavori">
+        <button type="button" class="switch-b" data-view-mode="index" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span data-en="Index">Indice</span></button>
+        <button type="button" class="switch-b" data-view-mode="grid" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.8 1.8h5v5h-5zM9.2 1.8h5v5h-5zM1.8 9.2h5v5h-5zM9.2 9.2h5v5h-5z" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span data-en="Grid">Griglia</span></button>
+      </div>
+    </div>
+
+    <div class="works-body" data-mode="index">
+      <ol class="index" id="works-index">
+        <li>
+          <a class="row" href="?progetto=mezzavoce" data-project="mezzavoce" data-shape="1">
+            <span class="row-n tag">01</span>
+            <span class="row-t" data-title="mezzavoce">Mezzavoce</span>
+            <span class="row-d" data-en="Identity and site for a festival of quiet music">Identità e sito per un festival di musica d’ascolto</span>
+            <span class="row-m tag"><span data-en="Identity · Web">Identità · Web</span><span>2026</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="?progetto=attrezzeria" data-project="attrezzeria" data-shape="2">
+            <span class="row-n tag">02</span>
+            <span class="row-t" data-title="attrezzeria">Attrezzeria</span>
+            <span class="row-d" data-en="An app for a neighbourhood library of things">App per una biblioteca degli oggetti di quartiere</span>
+            <span class="row-m tag"><span data-en="Product · UI">Prodotto · UI</span><span>2025</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="?progetto=quota-marea" data-project="quota-marea" data-shape="3">
+            <span class="row-n tag">03</span>
+            <span class="row-t" data-title="quota-marea">Quota Marea</span>
+            <span class="row-d" data-en="An editorial site for a tide observatory">Sito editoriale per un osservatorio sulle maree</span>
+            <span class="row-m tag"><span data-en="Editorial · Data">Editoriale · Dati</span><span>2025</span></span>
+          </a>
+        </li>
+      </ol>
+      <div class="works-stage" aria-hidden="true">
+        <div class="slot works-slot" id="works-slot" data-slot data-shape="1" data-colors="cobalt,orange,ink"></div>
+        <p class="tag works-stage-cap"><span id="stage-name">Anello</span> — <span data-en="same sheet, different fold">stesso foglio, altra piega</span></p>
+      </div>
+
+      <ul class="grid" id="works-grid">
+        <li class="card c1">
+          <a href="?progetto=mezzavoce" data-project="mezzavoce" data-shape="1">
+            <span class="cover cover-mezzavoce" aria-hidden="true">
+              <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="#293DFF"/><g fill="none" stroke="#F4F3EF" stroke-width="1.4"><circle cx="270" cy="190" r="40"/><circle cx="270" cy="190" r="80"/><circle cx="270" cy="190" r="120"/><circle cx="270" cy="190" r="160"/><circle cx="270" cy="190" r="200"/><circle cx="270" cy="190" r="240"/><circle cx="270" cy="190" r="280"/></g><circle cx="270" cy="190" r="13" fill="#F76C33"/><text x="24" y="452" class="cv-pp" fill="#F4F3EF">pp</text><text x="24" y="42" class="cv-mono" fill="#F4F3EF">MEZZAVOCE — SERA 1/3</text></svg>
+            </span>
+            <span class="card-t"><span class="tag">01</span><span class="card-name">Mezzavoce</span></span>
+            <span class="card-d" data-en="Identity and site for a festival of quiet music">Identità e sito per un festival di musica d’ascolto</span>
+          </a>
+        </li>
+        <li class="card c2">
+          <a href="?progetto=attrezzeria" data-project="attrezzeria" data-shape="2">
+            <span class="cover cover-attrezzeria" aria-hidden="true">
+              <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="#F76C33"/><g transform="rotate(-9 200 250)"><path d="M92 150l56-56h160v330H92z" fill="#F4F3EF" stroke="#181818" stroke-width="3"/><circle cx="150" cy="150" r="15" fill="#F76C33" stroke="#181818" stroke-width="3"/><path d="M150 135C140 60 240 20 330 -40" fill="none" stroke="#181818" stroke-width="3"/><g fill="none" stroke="#181818" stroke-width="7" stroke-linecap="square"><path d="M138 262h92v48h-92zM230 274h34l18 12-18 12h-34M168 310v52h34v-52"/></g><text x="112" y="398" class="cv-mono" fill="#181818">N. 014 — TRAPANO</text><path d="M112 216h176" stroke="#181818" stroke-width="3"/><text x="112" y="204" class="cv-tag" fill="#181818">Libero</text></g></svg>
+            </span>
+            <span class="card-t"><span class="tag">02</span><span class="card-name">Attrezzeria</span></span>
+            <span class="card-d" data-en="An app for a neighbourhood library of things">App per una biblioteca degli oggetti di quartiere</span>
+          </a>
+        </li>
+        <li class="card c3">
+          <a href="?progetto=quota-marea" data-project="quota-marea" data-shape="3">
+            <span class="cover cover-quota" aria-hidden="true">
+              <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="#181818"/><g fill="none" stroke="#293DFF" stroke-width="2"><path d="M-10 250C40 170 90 170 140 250S240 330 290 250 390 170 440 250"/><path d="M-10 280C40 210 90 210 140 280S240 350 290 280 390 210 440 280" opacity=".8"/><path d="M-10 310C40 250 90 250 140 310S240 370 290 310 390 250 440 310" opacity=".6"/><path d="M-10 340C40 290 90 290 140 340S240 390 290 340 390 290 440 340" opacity=".45"/><path d="M-10 370C40 330 90 330 140 370S240 410 290 370 390 330 440 370" opacity=".3"/></g><path d="M0 250h400" stroke="#F4F3EF" stroke-width="1" stroke-dasharray="2 6"/><circle cx="90" cy="190" r="9" fill="#F76C33"/><text x="24" y="118" class="cv-num" fill="#F4F3EF">+0,75</text><text x="24" y="42" class="cv-mono" fill="#F4F3EF">QUOTA MAREA — ORE 05:00</text><text x="24" y="468" class="cv-mono" fill="#F4F3EF" opacity=".7">DATI DIMOSTRATIVI</text></svg>
+            </span>
+            <span class="card-t"><span class="tag">03</span><span class="card-name">Quota Marea</span></span>
+            <span class="card-d" data-en="An editorial site for a tide observatory">Sito editoriale per un osservatorio sulle maree</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <p class="works-note tag" data-en="Invented projects, clients and data. They show a method, not a client list.">Progetti, committenti e dati inventati. Mostrano un metodo, non un elenco clienti.</p>
+  </section>
+
+  <section class="studio" id="studio" aria-labelledby="studio-h" tabindex="-1">
+    <p class="tag"><span>(04)</span> <span data-en="Studio and process">Studio e processo</span></p>
+    <div class="studio-top">
+      <h2 class="display studio-h" id="studio-h" data-en="Two people, one sheet of paper.">Due persone, un foglio di carta.</h2>
+      <div class="slot studio-slot" data-slot data-shape="0" data-colors="paper,cobalt,ink" aria-hidden="true"></div>
+    </div>
+    <div class="studio-cols">
+      <p class="studio-p reveal" data-en="Oddform is a designer and a developer sharing one desk. We start every job on paper, folding it until the idea holds its shape, and only then open the editor. Small on purpose: whoever talks to you is whoever draws and writes the code.">Oddform sono una designer e uno sviluppatore alla stessa scrivania. Ogni lavoro comincia su carta: la pieghiamo finché l’idea non sta in piedi da sola, e solo allora apriamo l’editor. Piccoli per scelta: chi ti parla è chi disegna e chi scrive il codice.</p>
+      <dl class="facts reveal">
+        <div><dt class="tag" data-en="Based in">Base</dt><dd data-en="Turin, working anywhere">Torino, lavoriamo ovunque</dd></div>
+        <div><dt class="tag" data-en="We do">Facciamo</dt><dd data-en="Identity, art direction, interfaces, creative front-end, WebGL">Identità, direzione artistica, interfacce, front-end creativo, WebGL</dd></div>
+        <div><dt class="tag" data-en="We don’t">Non facciamo</dt><dd data-en="Templates, pitch work for free, pop-ups">Template, gare gratuite, pop-up</dd></div>
+      </dl>
+    </div>
+    <ol class="process">
+      <li class="reveal"><span class="process-n">01</span><h3 data-en="Listen">Ascolto</h3><p data-en="A week of questions. We look for the sentence that describes the problem without using the word “modern”.">Una settimana di domande. Cerchiamo la frase che descrive il problema senza usare la parola «moderno».</p></li>
+      <li class="reveal"><span class="process-n">02</span><h3 data-en="Rule">Regola</h3><p data-en="One behaviour that explains everything else. We write it down in one line and pin it above the desk.">Un comportamento che spiega tutto il resto. Lo scriviamo in una riga e lo appendiamo sopra la scrivania.</p></li>
+      <li class="reveal"><span class="process-n">03</span><h3 data-en="Fold">Piega</h3><p data-en="Prototypes in the browser from day one. Type, colour and motion are tested where they will live.">Prototipi nel browser dal primo giorno. Carattere, colore e movimento si provano dove vivranno.</p></li>
+      <li class="reveal"><span class="process-n">04</span><h3 data-en="Hand over">Consegna</h3><p data-en="Clean code, a system small enough to remember, and a short manual written for people.">Codice pulito, un sistema abbastanza piccolo da ricordarlo a memoria, e un manuale breve scritto per le persone.</p></li>
+    </ol>
+  </section>
+
+  <section class="contact" id="contatti" aria-labelledby="contact-h" tabindex="-1">
+    <div class="contact-in">
+      <p class="tag"><span>(05)</span> <span data-en="Contact">Contatti</span></p>
+      <div class="contact-top">
+        <h2 class="display contact-h" id="contact-h" data-en="Got an odd one?">Hai un’idea strana?</h2>
+        <div class="slot contact-slot" data-slot data-shape="4" data-colors="paper,orange,ink" aria-hidden="true"></div>
+      </div>
+      <div class="contact-cols">
+        <div class="contact-side">
+          <p data-en="Tell us in three lines. We reply within two working days — or we would, if this studio existed.">Raccontacela in tre righe. Rispondiamo entro due giorni lavorativi — o lo faremmo, se questo studio esistesse.</p>
+          <p class="tag">ciao@oddform.example</p>
+        </div>
+        <form class="form" id="form" novalidate>
+          <div class="field">
+            <label for="f-name" data-en="Name">Nome</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+            <p class="err" id="e-name" hidden data-en="Tell us what to call you.">Dicci come chiamarti.</p>
+          </div>
+          <div class="field">
+            <label for="f-mail">Email</label>
+            <input id="f-mail" name="email" type="email" autocomplete="email" required>
+            <p class="err" id="e-mail" hidden data-en="This address doesn’t look right.">Questo indirizzo non sembra corretto.</p>
+          </div>
+          <fieldset class="field chips">
+            <legend data-en="What do you need?">Di cosa hai bisogno?</legend>
+            <label><input type="radio" name="kind" value="Identità" checked><span data-en="Identity">Identità</span></label>
+            <label><input type="radio" name="kind" value="Sito"><span data-en="Website">Sito</span></label>
+            <label><input type="radio" name="kind" value="Prodotto"><span data-en="Product">Prodotto</span></label>
+            <label><input type="radio" name="kind" value="Non so"><span data-en="Not sure yet">Non lo so ancora</span></label>
+          </fieldset>
+          <div class="field field-wide">
+            <label for="f-msg" data-en="The idea, in three lines">L’idea, in tre righe</label>
+            <textarea id="f-msg" name="message" rows="3" required></textarea>
+            <p class="err" id="e-msg" hidden data-en="Even one line will do.">Basta anche una riga sola.</p>
+          </div>
+          <div class="form-end">
+            <button class="btn btn-inv" type="submit"><span data-en="Fold and send">Piega e invia</span> <i aria-hidden="true">→</i></button>
+            <p class="tag form-note" data-en="Demo form: nothing leaves this page.">Modulo dimostrativo: niente esce da questa pagina.</p>
+          </div>
+        </form>
+        <div class="sent" id="sent" hidden tabindex="-1" role="status">
+          <h3 class="display" data-en="Folded and put aside.">Piegato e messo da parte.</h3>
+          <p><span data-en="Thanks,">Grazie,</span> <strong id="sent-name"></strong>. <span data-en="This is a design concept: no message was sent and no data was stored. Everything you typed stays in this tab and disappears when you close it.">Questo è un concept di design: nessun messaggio è stato inviato e nessun dato è stato salvato. Quello che hai scritto resta in questa scheda e sparisce quando la chiudi.</span></p>
+          <button class="btn btn-inv" type="button" id="again"><span data-en="Write another">Scrivine un altro</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════ 01 MEZZAVOCE ═══════════ -->
+<article class="view project p-mezzavoce" id="p-mezzavoce" data-theme="cobalt" data-title-it="Mezzavoce — Caso studio fittizio · Oddform (concept)" data-title-en="Mezzavoce — Fictional case study · Oddform (concept)" hidden>
+  <div class="p-bar tag"><a class="back" href="./#lavori" data-home>← <span data-en="All work">Tutti i lavori</span></a><span>01 / 03</span></div>
+  <header class="p-hero">
+    <div class="slot p-slot" data-slot data-shape="1" data-colors="paper,orange,ink" aria-hidden="true"></div>
+    <p class="tag" data-en="Identity and site · 2026 · Fictional project">Identità e sito · 2026 · Progetto fittizio</p>
+    <h1 class="p-title" tabindex="-1" data-title="mezzavoce">Mezzavoce</h1>
+    <p class="p-sub" data-en="A festival of quiet music that needed to be noticed without raising its voice.">Un festival di musica d’ascolto che doveva farsi notare senza alzare la voce.</p>
+  </header>
+
+  <section class="p-sec p-two">
+    <div>
+      <h2 class="tag" data-en="The problem">Il problema</h2>
+      <p class="p-big" data-en="Three evenings in an invented valley, a programme made of low volumes and long silences. Festival posters usually shout. This one couldn’t: shouting would have been a lie about the music.">Tre sere in una valle inventata, un programma fatto di volumi bassi e silenzi lunghi. I manifesti dei festival, di solito, urlano. Questo non poteva: urlare sarebbe stato mentire sulla musica.</p>
+    </div>
+    <div>
+      <h2 class="tag" data-en="The rule">La regola</h2>
+      <p class="p-big" data-en="Volume becomes width. One variable typeface: narrow for pianissimo, wide for forte. Every title tells you how loud to read it.">Il volume diventa larghezza. Un solo carattere variabile: stretto per il pianissimo, largo per il forte. Ogni titolo dice quanto forte va letto.</p>
+    </div>
+  </section>
+
+  <section class="p-sec dyn" aria-labelledby="dyn-h">
+    <h2 class="tag" id="dyn-h" data-en="The system — try it">Il sistema — provalo</h2>
+    <p class="dyn-word" id="dyn-word" aria-hidden="true">Mezzavoce</p>
+    <div class="dyn-ctl">
+      <label for="dyn" class="tag" data-en="Dynamics">Dinamica</label>
+      <input type="range" id="dyn" min="0" max="5" step="1" value="1" aria-describedby="dyn-out">
+      <output class="dyn-out" id="dyn-out" for="dyn">p — piano</output>
+    </div>
+    <ul class="dyn-rules">
+      <li><span class="tag">1</span><span data-en="A single font file. Width is the only variable that changes meaning.">Un solo file di font. La larghezza è l’unica variabile che cambia significato.</span></li>
+      <li><span class="tag">2</span><span data-en="Three colours. Orange only marks time: hours, dates, the next thing to happen.">Tre colori. L’arancio segna solo il tempo: orari, date, la prossima cosa che succede.</span></li>
+      <li><span class="tag">3</span><span data-en="Circles are sound leaving a point. Never used as decoration, always centred on something.">I cerchi sono suono che parte da un punto. Mai decorativi, sempre centrati su qualcosa.</span></li>
+    </ul>
+  </section>
+
+  <section class="p-sec posters" aria-labelledby="pos-h">
+    <h2 class="tag" id="pos-h" data-en="Applications — mock imagery">Applicazioni — immagini dimostrative</h2>
+    <div class="poster-row">
+      <figure class="poster po-a">
+        <div class="po-in"><span class="po-top">Sera 1 — Venerdì</span><svg viewBox="0 0 300 300" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="150" cy="150" r="24"/><circle cx="150" cy="150" r="52"/><circle cx="150" cy="150" r="80"/><circle cx="150" cy="150" r="108"/><circle cx="150" cy="150" r="136"/></g><circle cx="150" cy="150" r="7" fill="#F76C33"/></svg><span class="po-dyn po-pp">pp</span><span class="po-line">Trio per archi e nastro</span><span class="po-time">21:30</span></div>
+        <figcaption class="tag" data-en="Poster, evening one: narrowest width">Manifesto, prima sera: larghezza minima</figcaption>
+      </figure>
+      <figure class="poster po-b">
+        <div class="po-in"><span class="po-top">Programma</span><ol class="po-prog"><li style="--w:50"><i>19:00</i>Coro di valle</li><li style="--w:72"><i>20:15</i>Pianoforte preparato</li><li style="--w:98"><i>21:30</i>Quartetto d’ottoni</li><li style="--w:124"><i>22:45</i>Organo e campo</li><li style="--w:150"><i>00:00</i>Tutti</li></ol><span class="po-foot">Mezzavoce · tre sere · ingresso a offerta</span></div>
+        <figcaption class="tag" data-en="Programme: each act set at its own volume">Programma: ogni concerto al suo volume</figcaption>
+      </figure>
+      <figure class="poster po-c">
+        <div class="po-in"><span class="po-top">Sera 3 — Domenica</span><svg viewBox="0 0 300 300" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5"><circle cx="150" cy="150" r="30"/><circle cx="150" cy="150" r="62"/><circle cx="150" cy="150" r="94"/><circle cx="150" cy="150" r="126"/></g><circle cx="150" cy="150" r="12" fill="#293DFF"/></svg><span class="po-dyn po-ff">ff</span><span class="po-line">Tutti, insieme</span><span class="po-time">00:00</span></div>
+        <figcaption class="tag" data-en="Poster, closing night: widest width">Manifesto, ultima sera: larghezza massima</figcaption>
+      </figure>
+    </div>
+    <div class="swatches">
+      <div class="sw" style="--c:#293DFF"><span class="tag">Cobalto<br>#293DFF</span></div>
+      <div class="sw" style="--c:#F4F3EF"><span class="tag">Carta<br>#F4F3EF</span></div>
+      <div class="sw" style="--c:#F76C33"><span class="tag" data-en="Orange — time only&lt;br&gt;#F76C33">Arancio — solo il tempo<br>#F76C33</span></div>
+    </div>
+  </section>
+
+  <section class="p-sec p-out">
+    <h2 class="tag" data-en="Outcome">Esito</h2>
+    <p class="p-big" data-en="An identity you recognise by its rhythm before its logo. One font file and three colours carry posters, programme and signage. No numbers to show off: the project is invented, the rule is not.">Un’identità che si riconosce dal ritmo prima che dal logo. Un file di font e tre colori reggono manifesti, programma e segnaletica. Nessun numero da esibire: il progetto è inventato, la regola no.</p>
+  </section>
+  <a class="p-next" href="?progetto=attrezzeria" data-project="attrezzeria"><span class="tag" data-en="Next case study">Prossimo caso studio</span><span class="p-next-t">Attrezzeria <i aria-hidden="true">→</i></span></a>
+</article>
+
+<!-- ═══════════ 02 ATTREZZERIA ═══════════ -->
+<article class="view project p-attrezzeria" id="p-attrezzeria" data-theme="paper" data-title-it="Attrezzeria — Caso studio fittizio · Oddform (concept)" data-title-en="Attrezzeria — Fictional case study · Oddform (concept)" hidden>
+  <div class="p-bar tag"><a class="back" href="./#lavori" data-home>← <span data-en="All work">Tutti i lavori</span></a><span>02 / 03</span></div>
+  <header class="p-hero">
+    <div class="p-hero-l">
+      <p class="tag" data-en="Product and UI · 2025 · Fictional project">Prodotto e UI · 2025 · Progetto fittizio</p>
+      <h1 class="p-title" tabindex="-1" data-title="attrezzeria">Attrezzeria</h1>
+      <p class="p-sub" data-en="A neighbourhood library of things. Borrowing a drill shouldn’t feel like filling in a form.">La biblioteca degli oggetti di quartiere. Prendere in prestito un trapano non dovrebbe sembrare una pratica da sbrigare.</p>
+    </div>
+    <div class="slot p-slot" data-slot data-shape="2" data-colors="orange,ink,paper" aria-hidden="true"></div>
+  </header>
+
+  <section class="p-sec a-prob">
+    <div class="a-prob-n" aria-hidden="true">N.014</div>
+    <div>
+      <h2 class="tag" data-en="The problem">Il problema</h2>
+      <p class="p-big" data-en="An invented volunteer group lends tools, ladders and sewing machines. Their catalogue was a spreadsheet: accurate, and impossible to browse. People asked at the counter instead, and the queue grew.">Un gruppo di volontari inventato presta attrezzi, scale e macchine da cucire. Il catalogo era un foglio di calcolo: preciso, e impossibile da sfogliare. La gente chiedeva al banco, e la fila cresceva.</p>
+    </div>
+    <div>
+      <h2 class="tag" data-en="The rule">La regola</h2>
+      <p class="p-big" data-en="Everything is a tag. Like the labels on a workshop pegboard, each object carries one card: what it is, whether it’s free, when it comes back. The whole interface is that one component, repeated.">Tutto è un cartellino. Come le etichette su una parete d’officina, ogni oggetto porta un solo cartellino: cos’è, se è libero, quando torna. Tutta l’interfaccia è quel componente, ripetuto.</p>
+    </div>
+  </section>
+
+  <section class="p-sec phones" aria-labelledby="ph-h">
+    <h2 class="tag" id="ph-h" data-en="Interface — mock screens">Interfaccia — schermate dimostrative</h2>
+    <div class="phone-row">
+      <figure class="phone">
+        <div class="ph-screen" aria-hidden="true">
+          <div class="ph-bar"><b>Attrezzeria</b><span>42 oggetti</span></div>
+          <div class="ph-filter"><span class="on">Tutti</span><span>Liberi</span><span>Casa</span><span>Orto</span></div>
+          <div class="tags">
+            <div class="tg"><svg viewBox="0 0 48 48"><use href="#i-trapano"/></svg><b>Trapano</b><em>Libero</em><small>N.014</small></div>
+            <div class="tg out"><svg viewBox="0 0 48 48"><use href="#i-scala"/></svg><b>Scala</b><em>Torna gio</em><small>N.003</small></div>
+            <div class="tg"><svg viewBox="0 0 48 48"><use href="#i-sega"/></svg><b>Sega</b><em>Libero</em><small>N.021</small></div>
+            <div class="tg"><svg viewBox="0 0 48 48"><use href="#i-martello"/></svg><b>Martello</b><em>Libero</em><small>N.008</small></div>
+            <div class="tg out"><svg viewBox="0 0 48 48"><use href="#i-carriola"/></svg><b>Carriola</b><em>Torna lun</em><small>N.030</small></div>
+            <div class="tg"><svg viewBox="0 0 48 48"><use href="#i-pennello"/></svg><b>Pennello</b><em>Libero</em><small>N.017</small></div>
+          </div>
+        </div>
+        <figcaption class="tag" data-en="Catalogue: a wall of tags">Catalogo: una parete di cartellini</figcaption>
+      </figure>
+      <figure class="phone ph-mid">
+        <div class="ph-screen ph-detail" aria-hidden="true">
+          <div class="ph-bar"><span>← Catalogo</span><span>N.014</span></div>
+          <div class="big-tag"><span class="hole"></span><svg viewBox="0 0 48 48"><use href="#i-trapano"/></svg><b>Trapano a percussione</b><em>Libero oggi</em></div>
+          <div class="cal"><span>L</span><span>M</span><span>M</span><span>G</span><span>V</span><span>S</span><span>D</span><i></i><i class="x"></i><i class="x"></i><i></i><i class="s"></i><i class="s"></i><i></i></div>
+          <div class="ph-btn">Prendilo per il weekend</div>
+        </div>
+        <figcaption class="tag" data-en="Object: one tag, enlarged">Oggetto: un cartellino, ingrandito</figcaption>
+      </figure>
+      <figure class="phone">
+        <div class="ph-screen ph-loan" aria-hidden="true">
+          <div class="ph-bar"><b>I tuoi prestiti</b><span>1</span></div>
+          <div class="loan"><small>Da restituire entro</small><strong>Dom 18:00</strong><div class="tg"><svg viewBox="0 0 48 48"><use href="#i-trapano"/></svg><b>Trapano</b><em>Con te</em><small>N.014</small></div></div>
+          <div class="ph-note">Punte nella custodia. Se si rompe qualcosa, diccelo: succede.</div>
+          <div class="ph-btn ghost">Segna come restituito</div>
+        </div>
+        <figcaption class="tag" data-en="Loan: the tag follows you home">Prestito: il cartellino ti segue a casa</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="p-sec a-sys" aria-labelledby="as-h">
+    <h2 class="tag" id="as-h" data-en="Design system">Sistema</h2>
+    <div class="a-sys-grid">
+      <div class="icons" aria-label="Pittogrammi" role="img">
+        <svg viewBox="0 0 48 48"><use href="#i-trapano"/></svg><svg viewBox="0 0 48 48"><use href="#i-scala"/></svg><svg viewBox="0 0 48 48"><use href="#i-sega"/></svg><svg viewBox="0 0 48 48"><use href="#i-martello"/></svg><svg viewBox="0 0 48 48"><use href="#i-carriola"/></svg><svg viewBox="0 0 48 48"><use href="#i-pennello"/></svg><svg viewBox="0 0 48 48"><use href="#i-chiave"/></svg><svg viewBox="0 0 48 48"><use href="#i-metro"/></svg>
+      </div>
+      <ul class="a-notes">
+        <li><span class="tag" data-en="Pictograms">Pittogrammi</span><p data-en="Drawn on one 48-unit grid with a single square-ended stroke, as if cut with the same chisel.">Disegnati su un’unica griglia da 48 unità, con un solo tratto a estremità squadrate: come tagliati con lo stesso scalpello.</p></li>
+        <li><span class="tag" data-en="States">Stati</span><p data-en="Orange is “free”. Ink is “out”. No third state, no badges, no traffic lights.">Arancio vuol dire «libero». Inchiostro vuol dire «fuori». Nessun terzo stato, nessun badge, nessun semaforo.</p></li>
+        <li><span class="tag" data-en="Voice">Voce</span><p data-en="The app talks like the volunteer at the counter: short, kind, never bureaucratic.">L’app parla come il volontario al banco: breve, gentile, mai burocratica.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="p-sec p-out">
+    <h2 class="tag" data-en="Outcome">Esito</h2>
+    <p class="p-big" data-en="A catalogue you read the way you scan a wall of tools: by shape first, then by name. One component to design, build and maintain, which is the right size for a group of volunteers. The project is fictional; no results are claimed.">Un catalogo che si legge come si guarda una parete di attrezzi: prima la forma, poi il nome. Un solo componente da disegnare, costruire e mantenere: la misura giusta per un gruppo di volontari. Il progetto è fittizio: non dichiariamo risultati.</p>
+  </section>
+  <a class="p-next" href="?progetto=quota-marea" data-project="quota-marea"><span class="tag" data-en="Next case study">Prossimo caso studio</span><span class="p-next-t">Quota Marea <i aria-hidden="true">→</i></span></a>
+</article>
+
+<!-- ═══════════ 03 QUOTA MAREA ═══════════ -->
+<article class="view project p-quota" id="p-quota-marea" data-theme="ink" data-title-it="Quota Marea — Caso studio fittizio · Oddform (concept)" data-title-en="Quota Marea — Fictional case study · Oddform (concept)" hidden>
+  <div class="p-bar tag"><a class="back" href="./#lavori" data-home>← <span data-en="All work">Tutti i lavori</span></a><span>03 / 03</span></div>
+  <header class="p-hero">
+    <div class="slot p-slot" data-slot data-shape="3" data-colors="paper,cobalt,paper" aria-hidden="true"></div>
+    <p class="tag" data-en="Editorial and data · 2025 · Fictional project">Editoriale e dati · 2025 · Progetto fittizio</p>
+    <h1 class="p-title" tabindex="-1" data-title="quota-marea">Quota Marea</h1>
+    <p class="p-sub" data-en="A tide observatory whose numbers deserved to be read, not just consulted.">Un osservatorio sulle maree i cui numeri meritavano di essere letti, non solo consultati.</p>
+  </header>
+
+  <section class="p-sec q-chart" aria-labelledby="qc-h">
+    <div class="q-now">
+      <h2 class="tag" id="qc-h" data-en="The page, right now — demo data">La pagina, adesso — dati dimostrativi</h2>
+      <p class="q-num"><span id="q-val">+0,75</span><small>m</small></p>
+      <p class="tag q-time"><span data-en="at">ore</span> <span id="q-t">05:00</span> · <span id="q-trend" data-en="rising">in salita</span></p>
+    </div>
+    <figure class="q-fig">
+      <svg id="tide" viewBox="0 0 1000 360" preserveAspectRatio="none" role="img" aria-labelledby="tide-t"><title id="tide-t">Curva di marea dimostrativa su 24 ore, con due massimi e due minimi</title></svg>
+      <div class="q-axis tag" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+      <figcaption class="tag" data-en="Move across the curve: the reading follows. The values are generated and describe no real place.">Scorri sulla curva: la lettura ti segue. I valori sono generati e non descrivono alcun luogo reale.</figcaption>
+    </figure>
+  </section>
+
+  <section class="p-sec p-two">
+    <div>
+      <h2 class="tag" data-en="The problem">Il problema</h2>
+      <p class="p-big" data-en="An invented observatory published its tide levels as tables. Correct to the centimetre, read by nobody outside the harbour office. The people who walk the shore had no reason to open the page.">Un osservatorio inventato pubblicava i livelli di marea in tabelle. Corrette al centimetro, lette da nessuno fuori dalla capitaneria. Chi cammina sulla riva non aveva motivo di aprire la pagina.</p>
+    </div>
+    <div>
+      <h2 class="tag" data-en="The rule">La regola</h2>
+      <p class="p-big" data-en="The page has a waterline. One horizontal line crosses every layout at the current level: headlines sit above it, data below. When the tide moves, so does the page.">La pagina ha una linea di galleggiamento. Una riga orizzontale attraversa ogni layout alla quota del momento: i titoli stanno sopra, i dati sotto. Quando la marea si muove, si muove la pagina.</p>
+    </div>
+  </section>
+
+  <section class="p-sec q-spread" aria-labelledby="qs-h">
+    <h2 class="tag" id="qs-h" data-en="Editorial layout — mock spread">Impaginato — pagina dimostrativa</h2>
+    <div class="spread" aria-hidden="true">
+      <div class="sp-l">
+        <span class="sp-k">Diario di quota · n. 12</span>
+        <p class="sp-h">L’acqua alta<br>non fa rumore</p>
+        <span class="sp-water"></span>
+        <div class="sp-cols"><p>Alle cinque la banchina è ancora asciutta di due gradini. Chi apre il chiosco lo sa senza guardare: lo sente dall’odore delle cime.</p><p>La quota di oggi sale piano, e la pagina con lei. Sotto la linea trovate i numeri; sopra, quello che i numeri non dicono.</p></div>
+      </div>
+      <div class="sp-r">
+        <div class="moons"><i style="--p:0"></i><i style="--p:.25"></i><i style="--p:.5"></i><i style="--p:.75"></i><i style="--p:1"></i></div>
+        <table class="sp-t"><tr><th>Max</th><td>06:10</td><td>+0,81</td></tr><tr><th>Min</th><td>12:25</td><td>−0,22</td></tr><tr><th>Max</th><td>18:40</td><td>+0,63</td></tr><tr><th>Min</th><td>00:50</td><td>−0,31</td></tr></table>
+        <span class="sp-water"></span>
+        <p class="sp-big">−0,31</p>
+      </div>
+    </div>
+    <ul class="q-notes">
+      <li><span class="tag" data-en="Numerals">Numeri</span><p data-en="Tabular, monospaced, always signed. A level without its sign is half a fact.">Tabellari, monospaziati, sempre con il segno. Una quota senza segno è mezza notizia.</p></li>
+      <li><span class="tag" data-en="Colour">Colore</span><p data-en="Cobalt is water. Orange appears only at the extremes of the day: two highs, two lows.">Il cobalto è acqua. L’arancio compare solo agli estremi della giornata: due massimi, due minimi.</p></li>
+      <li><span class="tag" data-en="Motion">Movimento</span><p data-en="Nothing loops. The only animation is the level itself, at the speed of the sea.">Niente gira in tondo. L’unica animazione è la quota stessa, alla velocità del mare.</p></li>
+    </ul>
+  </section>
+
+  <section class="p-sec p-out">
+    <h2 class="tag" data-en="Outcome">Esito</h2>
+    <p class="p-big" data-en="A data page that works as a front page: you understand the state of the sea before reading a single number. The tables are still there, one line below. Fictional project: we describe the design, not its results.">Una pagina di dati che funziona da prima pagina: si capisce lo stato del mare prima di leggere un solo numero. Le tabelle ci sono ancora, una riga più sotto. Progetto fittizio: raccontiamo il disegno, non i risultati.</p>
+  </section>
+  <a class="p-next" href="?progetto=mezzavoce" data-project="mezzavoce"><span class="tag" data-en="Next case study">Prossimo caso studio</span><span class="p-next-t">Mezzavoce <i aria-hidden="true">→</i></span></a>
+</article>
+
+</main>
+
+<footer class="foot">
+  <p class="foot-word" aria-hidden="true">Oddform</p>
+  <div class="foot-row tag">
+    <p data-en="Oddform is a fictional studio. Names, projects and data are invented.">Oddform è uno studio fittizio. Nomi, progetti e dati sono inventati.</p>
+    <p class="concept"><a href="/lab"><span data-en="Concept by Made by Paolo">Concept di Made by Paolo</span> <span aria-hidden="true">↗</span></a></p>
+  </div>
+</footer>
+
+<div class="cursor tag" id="cursor" aria-hidden="true"><span data-en="Open">Apri</span> →</div>
+<p class="vh" id="live" aria-live="polite"></p>
+
+<svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="i-trapano" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M6 14h22v12H6zM28 17h8l6 3-6 3h-8M13 26v14h9V26"/></g>
+    <g id="i-scala" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M15 5v38M33 5v38M15 13h18M15 22h18M15 31h18M15 40h18"/></g>
+    <g id="i-sega" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M5 16h26l12 16H5zM5 32l4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5"/></g>
+    <g id="i-martello" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M10 8h24v10H10zM34 10h6v6h-6M20 18v24h6V18"/></g>
+    <g id="i-carriola" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M4 12h8l6 16h20l5-13H14"/><circle cx="26" cy="37" r="5"/></g>
+    <g id="i-pennello" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 5h24v16H12zM12 14h24M20 21v8h8v-8M22 29v14h4V29"/></g>
+    <g id="i-chiave" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M9 19h30l-4 23H13zM11 19C11 3 37 3 37 19"/></g>
+    <g id="i-metro" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M5 10h28v24H5zM33 28h10v6H33M12 34v-6M19 34v-9M26 34v-6"/></g>
+  </defs>
+</svg>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

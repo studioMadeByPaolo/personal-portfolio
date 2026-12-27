@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Velvet Hour — Cocktail bar · Concept di Made by Paolo</title>
+<meta name="description" content="Velvet Hour è un cocktail bar di fantasia: un concept di design di Made by Paolo con un bancone in 3D da attraversare, quattro drink che si costruiscono davanti a te e una prenotazione dimostrativa.">
+<meta name="theme-color" content="#150D15">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Velvet Hour — Cocktail bar (concept di design)">
+<meta property="og:description" content="Una visita notturna al bancone, prima che venga versato il primo drink. Concept di fantasia di Made by Paolo.">
+<meta property="og:image" content="https://madebypaolo.it/lab/velvet-hour-cocktail-bar/img/og.jpg">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23150D15'/%3E%3Ccircle cx='20' cy='20' r='14' fill='%23D19B58'/%3E%3Cpath d='M12 14h16l-8 10zM20 24v6M16 30h8' fill='none' stroke='%23150D15' stroke-width='1.8'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-narrow-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/hero-1.webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-1-p.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
+<link rel="stylesheet" href="css/velvet.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#rituale" data-en="Skip to content">Salta al contenuto</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#arrivo" aria-label="Velvet Hour, torna all'inizio" data-en-aria-label="Velvet Hour, back to top">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5"/><path d="M11 14h18l-9 11zM20 25v6.5M15.5 31.500h9M20 19.500l6.500-9.500"/></svg>
+    <span>Velvet Hour</span>
+  </a>
+  <nav class="top-nav" aria-label="Sezioni" data-en-aria-label="Sections">
+    <a href="#rituale" data-en="The ritual">Il rituale</a>
+    <a href="#carta" data-en="The menu">La carta</a>
+    <a href="#sala" data-en="The room">La sala</a>
+    <a href="#visita" data-en="Visit">Visita</a>
+  </nav>
+  <div class="top-actions">
+    <button class="lang" type="button" id="lang" aria-label="Switch to English" data-en-aria-label="Passa all'italiano"><span class="on">IT</span><span>EN</span></button>
+    <button class="panel-open" type="button" id="panel-open" aria-haspopup="dialog" aria-controls="panel"><span data-en="Menu">Carta</span></button>
+    <a class="btn btn-small" href="#visita" data-en="Reserve">Riserva</a>
+  </div>
+</header>
+
+<main>
+<!-- 01 ─────────────────────────────────────────────── -->
+<section class="hero" id="arrivo" aria-labelledby="hero-title">
+  <div class="hero-stage">
+    <div class="hero-media" aria-hidden="true">
+      <picture class="still still-1">
+        <source media="(max-aspect-ratio: 4/5)" srcset="img/hero-1-p.webp" width="900" height="1600">
+        <img src="img/hero-1.webp" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
+      </picture>
+      <picture class="still still-2">
+        <source media="(max-aspect-ratio: 4/5)" data-srcset="img/hero-2-p.webp" width="900" height="1600">
+        <img data-src="img/hero-2.webp" width="1920" height="1080" alt="" decoding="async">
+      </picture>
+      <picture class="still still-3">
+        <source media="(max-aspect-ratio: 4/5)" data-srcset="img/hero-3-p.webp" width="900" height="1600">
+        <img data-src="img/hero-3.webp" width="1920" height="1080" alt="" decoding="async">
+      </picture>
+      <canvas id="bar-canvas"></canvas>
+    </div>
+    <div class="hero-shade" aria-hidden="true"></div>
+
+    <div class="beat beat-1" data-beat="0">
+      <p class="eyebrow"><span data-en="01 — Arrival">01 — Arrivo</span><i></i><span data-en="Turin, after dark">Torino, dopo il tramonto</span></p>
+      <h1 id="hero-title"><span>Velvet</span> <em>Hour</em></h1>
+      <div class="beat-foot">
+        <p class="lede" data-en="A counter of walnut and brass, ninety-three unlabelled bottles, thirty-four seats. Open from six until the night says so.">Un bancone di noce e ottone, novantatré bottiglie senza etichetta, trentaquattro posti. Aperto dalle diciotto, finché la notte lo chiede.</p>
+        <div class="actions">
+          <a class="btn" href="#visita" data-en="Reserve a seat">Riserva un posto</a>
+          <a class="link" href="#carta" data-en="Read the menu">Leggi la carta</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="beat beat-2" data-beat="1">
+      <p class="eyebrow" data-en="Come closer">Avvicinati</p>
+      <p class="beat-line" data-en="Ninety-three bottles, not one label. &lt;em&gt;Ask, and we will tell you.&lt;/em&gt;">Novantatré bottiglie, nessuna etichetta. <em>Chiedi, e te le raccontiamo.</em></p>
+    </div>
+
+    <div class="beat beat-3" data-beat="2">
+      <p class="eyebrow" data-en="Take a seat">Siediti</p>
+      <p class="beat-line" data-en="The first one is already &lt;em&gt;on the counter.&lt;/em&gt;">Il primo è già <em>sul banco.</em></p>
+      <a class="link" href="#rituale" data-en="Watch it being made">Guarda come nasce</a>
+    </div>
+
+    <div class="hero-hud">
+      <ol class="hud-beats" aria-label="Punti di vista" data-en-aria-label="Viewpoints">
+        <li><button type="button" data-goto="0" aria-current="true"><span data-en="Enter">Entra</span></button></li>
+        <li><button type="button" data-goto="1"><span data-en="Approach">Avvicinati</span></button></li>
+        <li><button type="button" data-goto="2"><span data-en="Sit">Siediti</span></button></li>
+      </ol>
+      <button class="hud-pause" type="button" id="pause" aria-pressed="false" hidden>
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-pause" d="M3 2v8M9 2v8"/><path class="i-play" d="M3.500 2l6 4-6 4z"/></svg>
+        <span data-en="Hold the lights" data-en-off="Move the lights" data-it-off="Muovi le luci">Ferma le luci</span>
+      </button>
+      <p class="hud-cue" aria-hidden="true"><span data-en="Scroll to walk in">Scorri per entrare</span><i></i></p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 ─────────────────────────────────────────────── -->
+<section class="ritual" id="rituale" aria-labelledby="ritual-title">
+  <header class="sec-head">
+    <p class="eyebrow" data-en="02 — The ritual">02 — Il rituale</p>
+    <h2 id="ritual-title" data-en="Four signatures, &lt;em&gt;built in front of you.&lt;/em&gt;">Quattro firme, <em>costruite davanti a te.</em></h2>
+    <p class="sec-intro" data-en="Pick a drink. The glass changes, the liquid rises, ice and peel arrive in the order our bartenders work in. No tricks: just the gesture, slowed down.">Scegli un drink. Il bicchiere cambia, il liquido sale, ghiaccio e scorza arrivano nell'ordine in cui lavora il bancone. Nessun trucco: solo il gesto, rallentato.</p>
+  </header>
+
+  <div class="ritual-grid">
+    <div class="ritual-stage">
+      <div class="ritual-frame">
+        <img id="ritual-poster" src="img/ritual-velluto.webp" width="800" height="1000" alt="Ora di Velluto servito in coppa, con scorza d'arancia e amarena" loading="lazy" decoding="async">
+        <canvas id="ritual-canvas" aria-hidden="true"></canvas>
+      </div>
+      <div class="ritual-meta">
+        <ol class="ritual-steps" id="ritual-steps" aria-label="Sequenza del gesto" data-en-aria-label="Build sequence"></ol>
+        <button class="replay" type="button" id="replay" hidden>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.600-3.700M3 2.500v2.800h2.800"/></svg>
+          <span data-en="Again">Rifai il gesto</span>
+        </button>
+      </div>
+    </div>
+
+    <ul class="drinks" id="drinks">
+      <li class="drink is-on" data-id="velluto">
+        <h3><button type="button" aria-expanded="true" aria-controls="d-velluto"><span class="d-n">N° 1</span><span class="d-name">Ora di Velluto</span><span class="d-glass" data-en="Coupe">Coppa</span></button></h3>
+        <div class="d-body" id="d-velluto"><div>
+          <p class="d-desc" data-en="The house drink. Dark, round, with a bitter edge that arrives late, like the last guest.">Il drink di casa. Scuro, rotondo, con un amaro che arriva tardi, come l'ultimo ospite.</p>
+          <p class="d-ing" data-en="Cocoa-infused gin · red vermouth · rhubarb bitter · orange peel · sour cherry">Gin infuso al cacao · vermouth rosso · bitter al rabarbaro · scorza d'arancia · amarena</p>
+          <dl class="d-notes">
+            <div><dt data-en="Bitter">Amaro</dt><dd data-v="4"></dd></div>
+            <div><dt data-en="Sweet">Dolce</dt><dd data-v="2"></dd></div>
+            <div><dt data-en="Strength">Forza</dt><dd data-v="4"></dd></div>
+          </dl>
+          <p class="d-price">€ 14 <small data-en="made-up price">prezzo di fantasia</small></p>
+        </div></div>
+      </li>
+      <li class="drink" data-id="ottone">
+        <h3><button type="button" aria-expanded="false" aria-controls="d-ottone"><span class="d-n">N° 2</span><span class="d-name">Ottone</span><span class="d-glass" data-en="Rocks">Tumbler basso</span></button></h3>
+        <div class="d-body" id="d-ottone"><div>
+          <p class="d-desc" data-en="One clear cube, hand-cut each afternoon. It melts slowly; so should the conversation.">Un solo cubo limpido, tagliato a mano ogni pomeriggio. Si scioglie piano; la conversazione dovrebbe fare lo stesso.</p>
+          <p class="d-ing" data-en="Lightly peated whisky · chestnut honey · walnut bitter · lemon peel">Whisky appena torbato · miele di castagno · bitter alle noci · scorza di limone</p>
+          <dl class="d-notes">
+            <div><dt data-en="Smoke">Fumo</dt><dd data-v="3"></dd></div>
+            <div><dt data-en="Sweet">Dolce</dt><dd data-v="3"></dd></div>
+            <div><dt data-en="Strength">Forza</dt><dd data-v="5"></dd></div>
+          </dl>
+          <p class="d-price">€ 15 <small data-en="made-up price">prezzo di fantasia</small></p>
+        </div></div>
+      </li>
+      <li class="drink" data-id="mezzanotte">
+        <h3><button type="button" aria-expanded="false" aria-controls="d-mezzanotte"><span class="d-n">N° 3</span><span class="d-name">Mezzanotte Lunga</span><span class="d-glass" data-en="Highball">Tumbler alto</span></button></h3>
+        <div class="d-body" id="d-mezzanotte"><div>
+          <p class="d-desc" data-en="Tall, bright and peppery. A spear of ice keeps the bubbles honest until the last sip.">Alto, luminoso, pepato. Una stecca di ghiaccio tiene oneste le bollicine fino all'ultimo sorso.</p>
+          <p class="d-ing" data-en="Dry gin · bergamot cordial · Timut pepper soda · rosemary">Gin secco · cordiale al bergamotto · soda al pepe di Timut · rosmarino</p>
+          <dl class="d-notes">
+            <div><dt data-en="Citrus">Agrume</dt><dd data-v="5"></dd></div>
+            <div><dt data-en="Sweet">Dolce</dt><dd data-v="2"></dd></div>
+            <div><dt data-en="Strength">Forza</dt><dd data-v="2"></dd></div>
+          </dl>
+          <p class="d-price">€ 13 <small data-en="made-up price">prezzo di fantasia</small></p>
+        </div></div>
+      </li>
+      <li class="drink" data-id="senzafretta">
+        <h3><button type="button" aria-expanded="false" aria-controls="d-senzafretta"><span class="d-n">N° 4</span><span class="d-name">Senza Fretta</span><span class="d-glass" data-en="Nick &amp; Nora · zero proof">Nick &amp; Nora · zero proof</span></button></h3>
+        <div class="d-body" id="d-senzafretta"><div>
+          <p class="d-desc" data-en="No alcohol, same ceremony. Smoked tea for depth, verjus for the bite, three drops of fig-leaf oil to finish.">Niente alcol, stessa cerimonia. Tè affumicato per la profondità, agresto per il morso, tre gocce d'olio di foglia di fico per chiudere.</p>
+          <p class="d-ing" data-en="Lapsang tea · verjus · fig syrup · grapefruit peel · fig-leaf oil">Tè lapsang · agresto · sciroppo di fico · scorza di pompelmo · olio di foglia di fico</p>
+          <dl class="d-notes">
+            <div><dt data-en="Smoke">Fumo</dt><dd data-v="3"></dd></div>
+            <div><dt data-en="Sour">Acido</dt><dd data-v="4"></dd></div>
+            <div><dt data-en="Strength">Forza</dt><dd data-v="0"></dd></div>
+          </dl>
+          <p class="d-price">€ 10 <small data-en="made-up price">prezzo di fantasia</small></p>
+        </div></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 03 ─────────────────────────────────────────────── -->
+<section class="menu" id="carta" aria-labelledby="menu-title">
+  <header class="sec-head">
+    <p class="eyebrow" data-en="03 — The menu">03 — La carta</p>
+    <h2 id="menu-title" data-en="To be read &lt;em&gt;slowly.&lt;/em&gt;">Da leggere <em>con calma.</em></h2>
+    <p class="sec-intro" data-en="Everything here is plain text, on purpose. Prices are in euro and as fictional as the bar itself.">Qui è tutto testo, apposta. I prezzi sono in euro e di fantasia, come il bar.</p>
+  </header>
+
+  <div class="menu-body" id="menu-body">
+    <section class="m-group m-sig" aria-labelledby="m-firme">
+      <h3 id="m-firme"><span data-en="Signatures">Le firme</span></h3>
+      <ul>
+        <li><p class="m-name">Ora di Velluto</p><p class="m-ing" data-en="Cocoa gin, red vermouth, rhubarb bitter, orange">Gin al cacao, vermouth rosso, bitter al rabarbaro, arancia</p><p class="m-price">14</p></li>
+        <li><p class="m-name">Ottone</p><p class="m-ing" data-en="Peated whisky, chestnut honey, walnut bitter, lemon">Whisky torbato, miele di castagno, bitter alle noci, limone</p><p class="m-price">15</p></li>
+        <li><p class="m-name">Mezzanotte Lunga</p><p class="m-ing" data-en="Dry gin, bergamot cordial, Timut pepper soda, rosemary">Gin secco, cordiale al bergamotto, soda al pepe di Timut, rosmarino</p><p class="m-price">13</p></li>
+        <li><p class="m-name">Sipario</p><p class="m-ing" data-en="Aged rum, toasted fig, amaro, a breath of espresso">Rum invecchiato, fico tostato, amaro, un soffio di espresso</p><p class="m-price">14</p></li>
+        <li><p class="m-name">Quinta Fila</p><p class="m-ing" data-en="Mezcal, dry vermouth, bay-leaf honey, burnt lemon">Mezcal, vermouth dry, miele d'alloro, limone bruciato</p><p class="m-price">15</p></li>
+      </ul>
+    </section>
+
+    <div class="m-cols">
+      <section class="m-group" aria-labelledby="m-classici">
+        <h3 id="m-classici"><span data-en="Classics, done properly">I classici, fatti bene</span></h3>
+        <ul>
+          <li><p class="m-name">Negroni</p><p class="m-ing" data-en="Gin, bitter, red vermouth">Gin, bitter, vermouth rosso</p><p class="m-price">11</p></li>
+          <li><p class="m-name">Martini</p><p class="m-ing" data-en="Gin or vodka, as dry as you say">Gin o vodka, secco quanto dici tu</p><p class="m-price">12</p></li>
+          <li><p class="m-name">Old Fashioned</p><p class="m-ing" data-en="Bourbon, sugar, bitters, orange">Bourbon, zucchero, bitter, arancia</p><p class="m-price">12</p></li>
+          <li><p class="m-name">Boulevardier</p><p class="m-ing" data-en="Rye, bitter, red vermouth">Rye, bitter, vermouth rosso</p><p class="m-price">12</p></li>
+          <li><p class="m-name">Daiquiri</p><p class="m-ing" data-en="White rum, lime, sugar. Nothing else">Rum bianco, lime, zucchero. Nient'altro</p><p class="m-price">11</p></li>
+          <li><p class="m-name">Americano</p><p class="m-ing" data-en="Bitter, red vermouth, soda">Bitter, vermouth rosso, soda</p><p class="m-price">9</p></li>
+        </ul>
+      </section>
+      <section class="m-group" aria-labelledby="m-zero">
+        <h3 id="m-zero"><span data-en="Zero proof">Zero proof</span></h3>
+        <ul>
+          <li><p class="m-name">Senza Fretta</p><p class="m-ing" data-en="Lapsang tea, verjus, fig, grapefruit">Tè lapsang, agresto, fico, pompelmo</p><p class="m-price">10</p></li>
+          <li><p class="m-name">Giardino Chiuso</p><p class="m-ing" data-en="Cucumber, basil, lime, tonic">Cetriolo, basilico, lime, tonica</p><p class="m-price">9</p></li>
+          <li><p class="m-name">Finto Amaro</p><p class="m-ing" data-en="Gentian, chinotto, orange, soda">Genziana, chinotto, arancia, soda</p><p class="m-price">9</p></li>
+        </ul>
+        <h3 id="m-banco" class="m-sub"><span data-en="At the counter">Al banco</span></h3>
+        <ul>
+          <li><p class="m-name" data-en="Warm olives">Olive tiepide</p><p class="m-ing" data-en="Orange zest, fennel seed">Scorza d'arancia, finocchietto</p><p class="m-price">5</p></li>
+          <li><p class="m-name" data-en="Smoked almonds">Mandorle affumicate</p><p class="m-ing" data-en="Salt, rosemary">Sale, rosmarino</p><p class="m-price">5</p></li>
+          <li><p class="m-name" data-en="Anchovy toast">Crostino all'acciuga</p><p class="m-ing" data-en="Mountain butter, lemon">Burro d'alpeggio, limone</p><p class="m-price">8</p></li>
+        </ul>
+      </section>
+    </div>
+    <p class="m-foot" data-en="Prices in euro, service included. All of them invented: this is a design concept, not a price list.">Prezzi in euro, servizio incluso. Tutti inventati: questo è un concept di design, non un listino.</p>
+  </div>
+</section>
+
+<!-- 04 ─────────────────────────────────────────────── -->
+<section class="room" id="sala" aria-labelledby="room-title">
+  <figure class="room-wide">
+    <div class="room-wide-img"><img src="img/sala-wide.webp" srcset="img/sala-wide-1100.webp 1100w, img/sala-wide.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Un lungo bancone in penombra, con lampade di vetro ambrate e sgabelli rossi" data-en-alt="A long, dim bar counter with amber glass pendants and red stools" loading="lazy" decoding="async"></div>
+    <div class="room-wide-text">
+      <p class="eyebrow" data-en="04 — The room">04 — La sala</p>
+      <h2 id="room-title" data-en="Thirty-four seats. &lt;em&gt;No hurry at all.&lt;/em&gt;">Trentaquattro posti. <em>Nessuna fretta.</em></h2>
+    </div>
+  </figure>
+
+  <div class="room-grid">
+    <div class="room-text">
+      <p class="big" data-en="We keep the lights low because faces look better that way, and so do drinks.">Teniamo le luci basse perché i volti ci guadagnano. E anche i drink.</p>
+      <p data-en="Twelve stools at the counter, four booths in oxblood velvet, two small tables by the window for those who like to watch the street. The music is on vinyl and never louder than the person next to you.">Dodici sgabelli al bancone, quattro divanetti in velluto sangue di bue, due tavolini alla finestra per chi ama guardare la strada. La musica gira su vinile e non supera mai la voce di chi ti siede accanto.</p>
+      <ul class="room-facts">
+        <li><b>12</b><span data-en="stools at the counter">sgabelli al bancone</span></li>
+        <li><b>4</b><span data-en="velvet booths">divanetti in velluto</span></li>
+        <li><b>93</b><span data-en="bottles, no labels">bottiglie, zero etichette</span></li>
+      </ul>
+    </div>
+    <figure class="room-fig f-a"><img src="img/sala-1.webp" width="900" height="1200" alt="Un divanetto di velluto rosso sotto una lampada da parete" data-en-alt="A red velvet booth under a wall lamp" loading="lazy" decoding="async"><figcaption data-en="Booth no. 3">Divanetto n° 3</figcaption></figure>
+    <figure class="room-fig f-b"><img src="img/sala-2.webp" width="1200" height="800" alt="Sagome di bottiglie in controluce su uno scaffale rosso" data-en-alt="Bottle silhouettes back-lit on a red shelf" loading="lazy" decoding="async"><figcaption data-en="The shelf, back-lit">Lo scaffale, in controluce</figcaption></figure>
+    <figure class="room-fig f-c"><img src="img/sala-3.webp" width="900" height="1200" alt="Due mani rifiniscono un cocktail rosso con un cucchiaio da bar" data-en-alt="Two hands finishing a red cocktail with a bar spoon" loading="lazy" decoding="async"><figcaption data-en="The gesture">Il gesto</figcaption></figure>
+  </div>
+</section>
+
+<!-- 05 ─────────────────────────────────────────────── -->
+<section class="visit" id="visita" aria-labelledby="visit-title">
+  <header class="sec-head">
+    <p class="eyebrow" data-en="05 — Visit">05 — Visita</p>
+    <h2 id="visit-title" data-en="A seat &lt;em&gt;kept warm.&lt;/em&gt;">Un posto <em>tenuto in caldo.</em></h2>
+  </header>
+  <div class="visit-grid">
+    <div class="visit-info">
+      <h3 data-en="Hours">Orari</h3>
+      <dl class="hours">
+        <div><dt data-en="Monday">Lunedì</dt><dd data-en="Closed">Chiuso</dd></div>
+        <div><dt data-en="Tue – Thu">Mar – Gio</dt><dd>18.00 – 01.00</dd></div>
+        <div><dt data-en="Fri – Sat">Ven – Sab</dt><dd>18.00 – 02.00</dd></div>
+        <div><dt data-en="Sunday">Domenica</dt><dd>18.00 – 24.00</dd></div>
+      </dl>
+      <h3 data-en="Where">Dove</h3>
+      <address>Via dei Velluti 12<br>10100 Torino<br><small data-en="Fictional address: there is no bar here, only a concept.">Indirizzo di fantasia: qui non c'è un bar, solo un concept.</small></address>
+      <svg class="map" viewBox="0 0 320 200" role="img" aria-label="Mappa illustrata di fantasia con la posizione del locale" data-en-aria-label="Illustrated, fictional map marking the bar">
+        <g class="map-streets"><path d="M-10 150 L120 118 L210 150 L330 120"/><path d="M40 -10 L70 90 L52 210"/><path d="M150 -10 L165 70 L120 118 L130 210"/><path d="M250 -10 L240 90 L210 150 L225 210"/><path d="M-10 60 L70 90 L165 70 L240 90 L330 55"/></g>
+        <path class="map-river" d="M-10 185 C60 160 110 200 170 178 S270 150 330 175"/>
+        <g class="map-pin" transform="translate(165 70)"><circle r="16"/><circle r="5"/></g>
+        <text x="186" y="66">Velvet Hour</text><text class="map-small" x="186" y="80" data-en="you are (not) here">tu (non) sei qui</text>
+      </svg>
+      <p class="visit-small" data-en="The counter is first come, first served after 11 pm. Booths can be booked for up to six.">Dopo le 23 il bancone è di chi arriva. I divanetti si prenotano fino a sei persone.</p>
+    </div>
+
+    <div class="visit-form">
+      <form id="booking" novalidate>
+        <h3 data-en="Reserve — demo">Riserva — demo</h3>
+        <p class="form-hint" data-en="This form is a demonstration: it works, but sends nothing anywhere.">Questo modulo è una dimostrazione: funziona, ma non invia nulla a nessuno.</p>
+        <div class="f-row">
+          <label class="field"><span data-en="Date">Data</span><input type="date" name="date" id="f-date" required></label>
+          <label class="field"><span data-en="Time">Ora</span>
+            <select name="time" required>
+              <option>18.30</option><option>19.30</option><option>20.30</option><option selected>21.30</option><option>22.30</option><option>23.30</option>
+            </select></label>
+          <label class="field"><span data-en="Guests">Persone</span>
+            <select name="guests" required><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+        </div>
+        <fieldset class="seats">
+          <legend data-en="Where would you like to sit?">Dove preferisci sederti?</legend>
+          <label><input type="radio" name="seat" value="bancone" checked><span data-en="Counter">Bancone</span></label>
+          <label><input type="radio" name="seat" value="divanetto"><span data-en="Booth">Divanetto</span></label>
+          <label><input type="radio" name="seat" value="finestra"><span data-en="Window">Finestra</span></label>
+        </fieldset>
+        <label class="field"><span data-en="Name for the booking">A che nome</span><input type="text" name="name" id="f-name" autocomplete="given-name" required maxlength="40" placeholder="Es. Giulia" data-en-placeholder="E.g. Julia"></label>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <button class="btn btn-full" type="submit" data-en="Hold my seat">Tienimi il posto</button>
+      </form>
+      <div class="form-done" id="booking-done" hidden tabindex="-1">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5"/><path d="M11 14h18l-9 11zM20 25v6.500M15.500 31.500h9M20 19.500l6.500-9.500"/></svg>
+        <h3 id="done-title"></h3>
+        <p id="done-detail"></p>
+        <p class="done-note" data-en="This is a demo: nothing was sent, nothing was saved, and no seat was actually reserved.">Questa è una demo: nulla è stato inviato, nulla è stato salvato e nessun posto è stato davvero riservato.</p>
+        <button class="link" type="button" id="booking-reset" data-en="Try again">Riprova</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="foot-mark" aria-hidden="true"><span>Velvet</span> <em>Hour</em></p>
+  <div class="foot-row">
+    <p data-en="This Velvet Hour does not exist. It is a fictional design concept: name, address, prices and hours are invented, no data is collected, and there is no link to any real venue of the same name.">Questo Velvet Hour non esiste. È un concept di design di fantasia: nome, indirizzo, prezzi e orari sono inventati, non viene raccolto alcun dato e non c'è alcun legame con locali reali omonimi.</p>
+    <p><a href="/lab" data-en="Design &amp; code: Made by Paolo — back to the Creative Lab">Design e codice: Made by Paolo — torna al Creative Lab</a></p>
+    <p class="foot-credits" id="credits" data-en="3D scenes authored in code. Photographs in “The room”: Jason Leung, XinXin, Emanuel Haas and Doğu Tuncer, via Unsplash. They show other places, not this bar.">Scene 3D costruite in codice. Fotografie de «La sala»: Jason Leung, XinXin, Emanuel Haas e Doğu Tuncer, via Unsplash. Ritraggono altri luoghi, non questo bar.</p>
+  </div>
+</footer>
+
+<a class="concept" href="/lab" data-en="Concept by Made by Paolo"><i aria-hidden="true"></i>Concept di Made by Paolo</a>
+
+<dialog class="panel" id="panel" aria-labelledby="panel-title">
+  <div class="panel-in">
+    <div class="panel-head">
+      <h2 id="panel-title" data-en="The menu">La carta</h2>
+      <button type="button" class="panel-close" id="panel-close" aria-label="Chiudi" data-en-aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    </div>
+    <nav class="panel-nav" aria-label="Sezioni" data-en-aria-label="Sections">
+      <a href="#rituale" data-en="The ritual">Il rituale</a>
+      <a href="#carta" data-en="Full menu">Carta completa</a>
+      <a href="#sala" data-en="The room">La sala</a>
+      <a href="#visita" data-en="Visit">Visita</a>
+    </nav>
+    <div class="panel-menu" id="panel-menu"></div>
+    <a class="btn btn-full" href="#visita" data-en="Reserve a seat">Riserva un posto</a>
+  </div>
+</dialog>
+
+<div class="grain" aria-hidden="true"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

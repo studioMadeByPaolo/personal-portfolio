@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="it" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corte Viva — Osteria contemporanea · Concept di Made by Paolo</title>
+<meta name="description" content="Corte Viva è un concept di sito per un’osteria di famiglia immaginaria: menu illustrato da sfogliare, piatti del giorno e richiesta di disponibilità. Progetto dimostrativo di Made by Paolo, non un locale reale.">
+<meta name="theme-color" content="#F7E5BC">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Corte Viva — Osteria contemporanea (concept)">
+<meta property="og:description" content="Un’osteria di famiglia immaginaria, raccontata con un sistema editoriale audace. Concept di design di Made by Paolo.">
+<meta property="og:image" content="https://madebypaolo.it/lab/corte-viva-osteria/img/og-corte-viva.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bricolage-grotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/tavola-1200.webp" imagesrcset="img/tavola-760.webp 760w, img/tavola-1200.webp 1200w" imagesizes="(min-width: 1000px) 38vw, 92vw" fetchpriority="high">
+<link rel="stylesheet" href="css/corte.css">
+<script>document.documentElement.className='js';try{if(localStorage.getItem('corteviva-lang')==='en')document.documentElement.lang='en'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#contenuto" data-en="Skip to content">Vai al contenuto</a>
+
+<!-- shared illustration sprites: every drawing on the page is authored here -->
+<svg class="sprites" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="wob" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".028" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="wob-s" x="-10%" y="-20%" width="120%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <path id="p-fork" d="M12 16Q12 8 19 8Q26 8 26 16V118H36V16Q36 8 43 8Q50 8 50 16V118H60V16Q60 8 67 8Q74 8 74 16V118H84V16Q84 8 91 8Q98 8 98 16V150C98 196 70 200 64 226C68 320 72 420 70 486C69 512 41 512 40 486C38 420 42 320 46 226C40 200 12 196 12 150Z"/>
+    <path id="p-basil" d="M100 72C70 52 70 17 100 6C130 17 130 52 100 72ZM96 112C60 117 30 97 22 64C55 57 88 77 96 112ZM104 112C140 117 170 97 178 64C145 57 112 77 104 112ZM96 168C62 181 28 168 12 138C45 123 82 138 96 168ZM104 168C138 181 172 168 188 138C155 123 118 138 104 168Z"/>
+    <path id="p-tomato" d="M100 46C150 30 190 70 186 116C181 166 140 191 100 189C60 191 19 166 14 116C10 70 50 30 100 46Z"/>
+    <path id="p-calyx" d="M100 52L78 28L97 40L100 10L106 40L130 26L113 51L144 57L109 61L100 84L92 61L58 59Z"/>
+    <path id="p-chili" d="M40 40C82 18 152 40 208 98C152 96 80 102 46 76C30 64 28 48 40 40Z"/>
+    <path id="p-garlic" d="M80 14C84 44 90 56 112 76C152 108 140 166 80 169C20 166 8 108 48 76C70 56 76 44 80 14Z"/>
+    <path id="p-olive-l" d="M52 86C40 62 46 40 66 26C76 50 70 72 52 86ZM96 74C92 48 104 28 128 20C130 46 118 66 96 74ZM142 56C146 32 162 18 186 16C182 40 166 54 142 56ZM70 96C84 116 106 122 128 112C114 92 92 86 70 96ZM118 80C134 98 156 100 176 88C160 70 138 68 118 80Z"/>
+
+    <symbol id="i-fork" viewBox="-10 -6 130 532">
+      <use href="#p-fork" class="s-fill"/>
+      <use href="#p-fork" class="s-line" transform="translate(7 -4)"/>
+    </symbol>
+    <symbol id="i-basil" viewBox="-4 -6 208 232">
+      <path class="s-stroke" d="M100 222C97 176 103 122 100 62"/>
+      <use href="#p-basil" class="s-fill"/>
+      <g transform="translate(5 -4)">
+        <use href="#p-basil" class="s-line"/>
+        <path class="s-line" d="M100 62V20M90 104C70 94 50 82 34 72M110 104C130 94 150 82 166 72M88 160C66 156 44 150 26 142M112 160C134 156 156 150 174 142"/>
+      </g>
+    </symbol>
+    <symbol id="i-tomato" viewBox="-4 -2 208 200">
+      <use href="#p-tomato" class="s-fill"/>
+      <use href="#p-calyx" class="s-fill2"/>
+      <g transform="translate(6 -4)">
+        <use href="#p-tomato" class="s-line"/>
+        <path class="s-line" d="M42 104C44 82 56 68 72 62"/>
+      </g>
+    </symbol>
+    <symbol id="i-chili" viewBox="-4 0 222 120">
+      <path class="s-stroke2" d="M44 46C32 36 24 22 10 18"/>
+      <use href="#p-chili" class="s-fill"/>
+      <g transform="translate(5 -4)">
+        <use href="#p-chili" class="s-line"/>
+        <path class="s-line" d="M70 46C100 44 134 58 160 76"/>
+      </g>
+    </symbol>
+    <symbol id="i-garlic" viewBox="-4 0 168 182">
+      <use href="#p-garlic" class="s-fill"/>
+      <g transform="translate(5 -4)">
+        <use href="#p-garlic" class="s-line"/>
+        <path class="s-line" d="M80 58C66 96 66 132 78 166M82 58C96 96 96 132 84 166M46 150C40 158 30 162 22 162M116 150C122 158 132 162 140 162"/>
+      </g>
+    </symbol>
+    <symbol id="i-olive" viewBox="0 0 200 140">
+      <path class="s-stroke" d="M10 122C60 96 130 80 192 24"/>
+      <use href="#p-olive-l" class="s-fill"/>
+      <ellipse class="s-fill2" cx="42" cy="118" rx="11" ry="14" transform="rotate(-20 42 118)"/>
+      <ellipse class="s-fill2" cx="160" cy="62" rx="10" ry="13" transform="rotate(30 160 62)"/>
+      <use href="#p-olive-l" class="s-line" transform="translate(4 -4)"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 40 40">
+      <path d="M20 2C22 12 28 18 38 20C28 22 22 28 20 38C18 28 12 22 2 20C12 18 18 12 20 2Z"/>
+    </symbol>
+    <symbol id="i-under" viewBox="0 0 400 34" preserveAspectRatio="none">
+      <path class="s-hand" d="M6 22C70 6 128 28 206 14S330 8 394 20"/>
+    </symbol>
+    <symbol id="i-loop" viewBox="0 0 300 120" preserveAspectRatio="none">
+      <path class="s-hand" d="M34 70C22 26 226 2 268 44C306 86 84 124 40 92C8 66 96 14 214 18"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 120 90">
+      <path class="s-hand" d="M8 10C30 60 70 76 108 58M88 40L110 58L90 78"/>
+    </symbol>
+    <symbol id="i-arch" viewBox="0 0 44 44">
+      <path d="M6 41V22C6 11.5 13 5 22 5S38 11.5 38 22V41" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M22 41V27M22 31C17 30 15 26 15 22C19 22.500 22 25 22 31ZM22 27C27 26 29 22 29 18C25 18.500 22 21 22 27Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<p class="concept-strip">
+  <span data-en="Fictional restaurant, design concept.">Osteria di fantasia, concept di design.</span>
+  <a href="/lab"><span data-en="Concept by Made by Paolo">Concept di Made by Paolo</span> <span aria-hidden="true">↗</span></a>
+</p>
+
+<header class="top" id="top">
+  <a class="brand" href="#contenuto" aria-label="Corte Viva, torna all’inizio" data-en-label="Corte Viva, back to top">
+    <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><use href="#i-arch"/></svg>
+    <span class="brand-name">Corte Viva</span>
+    <span class="brand-sub" data-en="osteria">osteria</span>
+  </a>
+  <nav class="nav" aria-label="Sezioni" data-en-label="Sections">
+    <a href="#oggi" data-en="Today">Oggi in tavola</a>
+    <a href="#menu" data-en="Menu">Menu</a>
+    <a href="#storia" data-en="Our story">La storia</a>
+    <a href="#prenota" data-en="Hours &amp; contact">Orari e contatti</a>
+  </nav>
+  <div class="top-end">
+    <button type="button" class="lang" id="lang" aria-label="Switch to English" data-en-label="Passa all’italiano"><span class="lang-it" aria-hidden="true">IT</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-en" aria-hidden="true">EN</span></button>
+    <a class="btn btn-tomato btn-s" href="#prenota" data-en="Book">Prenota</a>
+  </div>
+</header>
+
+<main id="contenuto" tabindex="-1">
+
+  <!-- 01 HERO -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="status" aria-live="off">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="js-status" data-en="Tue–Sun · lunch and dinner">Mar–Dom · pranzo e cena</span>
+        </p>
+        <h1 id="hero-h">
+          <span class="h1-l" data-en="Sit down,">A tavola</span>
+          <span class="h1-l" data-en="you’re">come a</span>
+          <span class="h1-l h1-last"><span class="h1-loop"><span data-en="home.">casa.</span><svg class="loop" aria-hidden="true"><use href="#i-loop"/></svg></span></span>
+        </h1>
+        <p class="lede" data-en="Pasta rolled by hand every morning, a short menu that follows the market, and a courtyard where time slows down. Family-run in Bologna since 1968.">Sfoglia tirata a mano ogni mattina, un menu corto che segue il mercato e una corte dove il tempo rallenta. Osteria di famiglia a Bologna, dal 1968.</p>
+        <div class="cta-row">
+          <a class="btn btn-tomato" href="#prenota" data-en="Book a table">Prenota un tavolo</a>
+          <a class="btn btn-line" href="#menu" data-en="See the menu">Guarda il menu</a>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <figure class="arch hero-photo">
+          <img src="img/tavola-1200.webp" srcset="img/tavola-760.webp 760w, img/tavola-1200.webp 1200w" sizes="(min-width: 1000px) 38vw, 92vw" width="1200" height="1302" fetchpriority="high" decoding="async" alt="Tavolo di legno visto dall’alto: piatti da dividere, bicchieri di vino bianco, una candela accesa e mani che si servono" data-en-alt="Wooden table seen from above: sharing plates, glasses of white wine, a lit candle and hands helping themselves">
+        </figure>
+        <svg class="ill hero-fork" aria-hidden="true"><use href="#i-fork"/></svg>
+        <div class="plate-badge" aria-hidden="true">
+          <svg viewBox="0 0 220 220">
+            <defs><path id="badge-arc" d="M110 110m-82 0a82 82 0 1 1 164 0a82 82 0 1 1-164 0"/></defs>
+            <circle cx="110" cy="110" r="106" class="pb-rim"/>
+            <circle cx="110" cy="110" r="58" class="pb-well"/>
+            <g class="pb-spin">
+              <text class="pb-text"><textPath href="#badge-arc" textLength="508" data-en="FAMILY OSTERIA ✦ SINCE 1968 ✦ COURTYARD KITCHEN ✦">OSTERIA DI FAMIGLIA ✦ DAL 1968 ✦ CUCINA DI CORTE ✦</textPath></text>
+            </g>
+            <g class="pb-mid">
+              <use href="#i-arch" x="88" y="84" width="44" height="44"/>
+            </g>
+          </svg>
+        </div>
+        <p class="hand hero-note" aria-hidden="true"><svg><use href="#i-arrow"/></svg><span data-en="table six, every Sunday">il tavolo sei, ogni domenica</span></p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <dl class="info">
+        <div class="info-c">
+          <dt data-en="Today">Oggi</dt>
+          <dd class="js-today" data-en="Lunch 12:00–14:30 · Dinner 19:00–22:30">Pranzo 12:00–14:30 · Cena 19:00–22:30</dd>
+        </div>
+        <div class="info-c">
+          <dt data-en="Hours">Orari</dt>
+          <dd data-en="Tuesday to Sunday.<br>Closed on Mondays, like the barbers.">Da martedì a domenica.<br>Lunedì chiusi, come i barbieri.</dd>
+        </div>
+        <div class="info-c">
+          <dt data-en="Where">Dove</dt>
+          <dd data-en="Vicolo dei Gelsi 7, Bologna<br>ring the bell, the courtyard is at the back">Vicolo dei Gelsi 7, Bologna<br>suonate, la corte è in fondo</dd>
+        </div>
+        <div class="info-c">
+          <dt data-en="Phone">Telefono</dt>
+          <dd><span class="tel">051 555 0142</span><br><span data-en="we pick up, even at peak service">rispondiamo anche nei momenti di punta</span></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- brand phrase marquee (decorative only) -->
+  <div class="marquee" data-marquee>
+    <div class="marquee-track" aria-hidden="true">
+      <span class="mq"><span data-en="We eat close">Si mangia vicini</span><svg><use href="#i-star"/></svg><span data-en="we talk loud">si parla forte</span><svg><use href="#i-star"/></svg><span data-en="we come back">si torna</span><svg><use href="#i-star"/></svg></span>
+      <span class="mq"><span data-en="We eat close">Si mangia vicini</span><svg><use href="#i-star"/></svg><span data-en="we talk loud">si parla forte</span><svg><use href="#i-star"/></svg><span data-en="we come back">si torna</span><svg><use href="#i-star"/></svg></span>
+      <span class="mq"><span data-en="We eat close">Si mangia vicini</span><svg><use href="#i-star"/></svg><span data-en="we talk loud">si parla forte</span><svg><use href="#i-star"/></svg><span data-en="we come back">si torna</span><svg><use href="#i-star"/></svg></span>
+    </div>
+    <button type="button" class="mq-pause" aria-pressed="false" aria-label="Ferma la scritta scorrevole" data-en-label="Pause the scrolling text">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path class="ic-pause" d="M6 4v12M14 4v12"/><path class="ic-play" d="M6 4l10 6-10 6z"/></svg>
+    </button>
+  </div>
+
+  <!-- 02 OGGI IN TAVOLA -->
+  <section class="oggi" id="oggi" aria-labelledby="oggi-h">
+    <svg class="ill float f-tomato" aria-hidden="true"><use href="#i-tomato"/></svg>
+    <svg class="ill float f-basil" aria-hidden="true"><use href="#i-basil"/></svg>
+    <svg class="ill float f-chili" aria-hidden="true"><use href="#i-chili"/></svg>
+    <div class="wrap">
+      <header class="oggi-head">
+        <p class="sec-n" aria-hidden="true">02</p>
+        <h2 id="oggi-h"><span data-en="On the">Oggi in</span> <span class="h2-u"><span data-en="table today">tavola</span><svg class="under" aria-hidden="true"><use href="#i-under"/></svg></span></h2>
+        <p class="oggi-intro"><span class="hand oggi-date"><span class="js-date" data-en="today">oggi</span>,</span> <span data-en="written on the blackboard at 11:40. Three dishes that are there today and tomorrow, who knows.">scritto sulla lavagna alle 11:40. Tre piatti che ci sono oggi e domani chissà.</span></p>
+      </header>
+
+      <ol class="today">
+        <li class="today-i t1 rv">
+          <figure class="arch"><img src="img/tortelli-800.webp" srcset="img/tortelli-420.webp 420w, img/tortelli-800.webp 800w" sizes="(min-width: 1000px) 30vw, (min-width: 640px) 44vw, 86vw" width="800" height="1000" loading="lazy" decoding="async" alt="Tortelli di patate con crema al tartufo su un piatto bianco, bicchiere di vino rosso e cestino del pane" data-en-alt="Potato tortelli with truffle cream on a white plate, a glass of red wine and a bread basket"></figure>
+          <div class="today-t">
+            <span class="today-n hand" aria-hidden="true">n° 1</span>
+            <h3 data-en="Potato tortelli, black truffle">Tortelli di patate al tartufo nero</h3>
+            <p data-en="Closed by hand this morning by Marta. Butter, truffle from the hills, a crisp of polenta.">Chiusi a mano stamattina da Marta. Burro, tartufo dei colli, una cialda di polenta.</p>
+            <p class="today-p"><span class="eur">€</span> 16 <span class="hand" data-en="only 14 portions">solo 14 porzioni</span></p>
+          </div>
+        </li>
+        <li class="today-i t2 rv">
+          <svg class="ill float f-garlic" aria-hidden="true"><use href="#i-garlic"/></svg>
+          <figure class="arch"><img src="img/brasato-800.webp" srcset="img/brasato-420.webp 420w, img/brasato-800.webp 800w" sizes="(min-width: 1000px) 24vw, (min-width: 640px) 44vw, 86vw" width="800" height="1000" loading="lazy" decoding="async" alt="Guancia brasata con purè su un piatto bianco, forchetta e calice di vino bianco" data-en-alt="Braised beef cheek with mash on a white plate, a fork and a glass of white wine"></figure>
+          <div class="today-t">
+            <span class="today-n hand" aria-hidden="true">n° 2</span>
+            <h3 data-en="Beef cheek braised in Sangiovese">Guancia brasata al Sangiovese</h3>
+            <p data-en="In the pot since seven. It comes with mash and with silence at the table.">Nel tegame dalle sette. Arriva con il purè e con il silenzio a tavola.</p>
+            <p class="today-p"><span class="eur">€</span> 19</p>
+          </div>
+        </li>
+        <li class="today-i t3 rv">
+          <figure class="arch"><img src="img/tiramisu-800.webp" srcset="img/tiramisu-420.webp 420w, img/tiramisu-800.webp 800w" sizes="(min-width: 1000px) 24vw, (min-width: 640px) 44vw, 86vw" width="800" height="1000" loading="lazy" decoding="async" alt="Tiramisù in bicchiere con cacao, cucchiaino appoggiato su un tovagliolo verde" data-en-alt="Tiramisù in a glass dusted with cocoa, a teaspoon resting on a green napkin"></figure>
+          <div class="today-t">
+            <span class="today-n hand" aria-hidden="true">n° 3</span>
+            <h3 data-en="Tiramisù in a glass">Tiramisù al bicchiere</h3>
+            <p data-en="Twenty glasses a day. When they’re gone, there’s the rice cake — which is no consolation prize.">Venti bicchieri al giorno. Finiti quelli, c’è la torta di riso, che non è un ripiego.</p>
+            <p class="today-p"><span class="eur">€</span> 7</p>
+          </div>
+        </li>
+      </ol>
+
+      <p class="oggi-foot rv"><strong data-en="Workers’ lunch">Pranzo di lavoro</strong> <span data-en="Tuesday to Friday: pasta, a main, water and coffee for">dal martedì al venerdì: primo, secondo, acqua e caffè a</span> <span class="eur">€</span> 18. <a href="#menu" data-en="Browse the full menu">Sfoglia tutto il menu</a></p>
+    </div>
+  </section>
+
+  <!-- 03 MENU -->
+  <section class="menu" id="menu" aria-labelledby="menu-h">
+    <div class="menu-plate" aria-hidden="true">
+      <svg viewBox="0 0 600 600" class="js-plate">
+        <circle cx="300" cy="300" r="292" class="mp-rim"/>
+        <circle cx="300" cy="300" r="262" class="mp-dash"/>
+        <g class="mp-leaves">
+          <g id="mp-leaf"><path d="M300 22C314 34 314 54 300 66C286 54 286 34 300 22Z"/><circle cx="300" cy="80" r="5" class="mp-dot"/></g>
+          <use href="#mp-leaf" transform="rotate(30 300 300)"/><use href="#mp-leaf" transform="rotate(60 300 300)"/><use href="#mp-leaf" transform="rotate(90 300 300)"/><use href="#mp-leaf" transform="rotate(120 300 300)"/><use href="#mp-leaf" transform="rotate(150 300 300)"/><use href="#mp-leaf" transform="rotate(180 300 300)"/><use href="#mp-leaf" transform="rotate(210 300 300)"/><use href="#mp-leaf" transform="rotate(240 300 300)"/><use href="#mp-leaf" transform="rotate(270 300 300)"/><use href="#mp-leaf" transform="rotate(300 300 300)"/><use href="#mp-leaf" transform="rotate(330 300 300)"/>
+        </g>
+        <circle cx="300" cy="300" r="196" class="mp-well"/>
+        <circle cx="300" cy="300" r="184" class="mp-well2"/>
+      </svg>
+    </div>
+    <div class="wrap">
+      <header class="menu-head">
+        <p class="sec-n" aria-hidden="true">03</p>
+        <h2 id="menu-h" data-en="The menu">Il menu</h2>
+        <div class="menu-tools">
+          <div class="view" role="group" aria-label="Modalità di lettura" data-en-label="Reading mode">
+            <button type="button" class="view-b" data-view="sfoglia" aria-pressed="true" data-en="Browse">Sfoglia</button>
+            <button type="button" class="view-b" data-view="lista" aria-pressed="false" data-en="Full list">Lista completa</button>
+            <button type="button" class="view-b view-print" id="stampa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg><span data-en="Print">Stampa</span></button>
+          </div>
+          <p class="hand menu-hint" id="hint-foto"><svg aria-hidden="true"><use href="#i-arrow"/></svg><span data-en="tap a dish with a dot: its photo slides in">tocca un piatto col pallino: arriva la sua foto</span></p>
+        </div>
+      </header>
+
+      <div class="book" id="book">
+        <div class="tabs" role="tablist" aria-label="Portate" data-en-label="Courses">
+            <button class="tab" role="tab" id="tab-antipasti" aria-controls="panel-antipasti" aria-selected="true" tabindex="0" data-i="0"><span class="tab-n" aria-hidden="true">01</span><span data-en="Starters">Antipasti</span></button>
+            <button class="tab" role="tab" id="tab-primi" aria-controls="panel-primi" aria-selected="false" tabindex="-1" data-i="1"><span class="tab-n" aria-hidden="true">02</span><span data-en="Pasta">Primi</span></button>
+            <button class="tab" role="tab" id="tab-secondi" aria-controls="panel-secondi" aria-selected="false" tabindex="-1" data-i="2"><span class="tab-n" aria-hidden="true">03</span><span data-en="Mains">Secondi</span></button>
+            <button class="tab" role="tab" id="tab-dolci" aria-controls="panel-dolci" aria-selected="false" tabindex="-1" data-i="3"><span class="tab-n" aria-hidden="true">04</span><span data-en="Desserts">Dolci</span></button>
+        </div>
+        <div class="sheet">
+          <p class="print-title">Corte Viva — osteria · <span data-en="menu">menu</span></p>
+          <div class="pages">
+        <section class="page is-active" id="panel-antipasti" role="tabpanel" aria-labelledby="tab-antipasti" data-i="0">
+          <div class="page-inner">
+            <div class="rail-wrap">
+              <div class="rail" tabindex="0" role="group" aria-label="Foto dei piatti: Antipasti" data-en-label="Dish photos: Starters">
+            <figure class="card" data-card="0">
+              <div class="card-img"><img src="img/crocchette-800.webp" srcset="img/crocchette-420.webp 420w, img/crocchette-800.webp 800w" sizes="(min-width: 1000px) 26vw, 62vw" width="800" height="1000" loading="lazy" decoding="async" alt="Crocchette dorate su un piatto bianco con salsa allo zafferano" data-en-alt="Golden croquettes on a white plate with saffron sauce"></div>
+              <figcaption><span class="card-n" aria-hidden="true">1</span><span data-en="just fried, mind your fingers">appena fritte, occhio che scottano</span></figcaption>
+            </figure><figure class="card" data-card="1">
+              <div class="card-img"><img src="img/burrata-800.webp" srcset="img/burrata-420.webp 420w, img/burrata-800.webp 800w" sizes="(min-width: 1000px) 26vw, 62vw" width="800" height="1000" loading="lazy" decoding="async" alt="Burrata su pomodori confit con riduzione di balsamico" data-en-alt="Burrata on confit tomatoes with balsamic reduction"></div>
+              <figcaption><span class="card-n" aria-hidden="true">2</span><span data-en="the burrata arrives on Thursdays">la burrata arriva il giovedì</span></figcaption>
+            </figure><figure class="card" data-card="2">
+              <div class="card-img"><img src="img/bruschetta-800.webp" srcset="img/bruschetta-420.webp 420w, img/bruschetta-800.webp 800w" sizes="(min-width: 1000px) 26vw, 62vw" width="800" height="1000" loading="lazy" decoding="async" alt="Bruschette con pomodoro a cubetti e basilico fresco" data-en-alt="Bruschetta topped with diced tomato and fresh basil"></div>
+              <figcaption><span class="card-n" aria-hidden="true">3</span><span data-en="tomato, bread, nothing else">pomodoro, pane, basta così</span></figcaption>
+            </figure>
+              </div>
+              <div class="rail-ctl">
+                <button type="button" class="rail-btn" data-dir="-1" aria-label="Foto precedente" data-en-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <span class="rail-count" aria-hidden="true"><b>1</b> / 3</span>
+                <button type="button" class="rail-btn" data-dir="1" aria-label="Foto successiva" data-en-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+              </div>
+            </div>
+            <div class="page-list">
+              <header class="page-head">
+                <span class="page-n" aria-hidden="true">01</span>
+                <h3 data-en="Starters">Antipasti</h3>
+                <p class="hand" data-en="to start, to share">per cominciare, da dividere</p>
+              </header>
+              <ul class="dishes">
+              <li class="dish" data-card="0">
+                <div class="dish-head"><h4><button type="button" class="dish-see" data-card="0" aria-describedby="hint-foto"><span data-en="Potato and mortadella croquettes">Crocchette di patate e mortadella</span><svg class="dish-dot" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg></button></h4><span class="dish-rule" aria-hidden="true"></span><span class="price"><span class="eur">€</span> 9</span></div>
+                <p data-en="Fried to order, saffron mayonnaise.">Fritte al momento, maionese allo zafferano.</p>
+                <ul class="alg" aria-label="Allergeni" data-en-label="Allergens"><li><abbr title="Glutine" data-en-title="Gluten">Gl</abbr></li><li><abbr title="Latte" data-en-title="Milk">La</abbr></li><li><abbr title="Uova" data-en-title="Eggs">Uo</abbr></li></ul>
+              </li><li class="dish" data-card="1">
+                <div class="dish-head"><h4><button type="button" class="dish-see" data-card="1" aria-describedby="hint-foto"><span data-en="Burrata, confit tomatoes, basil">Burrata, pomodori confit e basilico</span><svg class="dish-dot" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg></button></h4><span class="dish-rule" aria-hidden="true"></span><span class="price"><span class="eur">€</span> 11</span></div>
+                <p data-en="Slow-cooked cherry tomatoes, good oil, warm bread.">Pomodorini cotti piano, olio buono, pane caldo.</p>
+                <ul class="alg" aria-label="Allergeni" data-en-label="Allergens"><li><abbr title="Latte" data-en-title="Milk">La</abbr></li><li><abbr title="Glutine" data-en-title="Gluten">Gl</abbr></li><li class="veg"><abbr title="Vegetariano" data-en-title="Vegetarian">V</abbr></li></ul>
+              </li><li class="dish" data-card="2">
+                <div class="dish-head"><h4><button type="button" class="dish-see" data-card="2" aria-describedby="hint-foto"><span data-en="Oxheart tomato bruschetta">Bruschette al cuore di bue</span><svg class="dish-dot" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg></button></h4><span class="dish-rule" aria-hidden="true"></span><span class="price"><span class="eur">€</span> 7</span></div>
+                <p data-en="Bread from the bakery across the street, garlic, garden basil.">Pane del forno di fronte, aglio, basilico dell’orto.</p>
+                <ul class="alg" aria-label="Allergeni" data-en-label="Allergens"><li><abbr title="Glutine" data-en-title="Gluten">Gl</abbr></li><li class="veg"><abbr title="Vegetariano" data-en-title="Vegetarian">V</abbr></li></ul>
+              </li><li class="dish">
+                <div class="dish-head"><h4><span data-en="The courtyard board">Tagliere della corte</span></h4><span class="dish-rule" aria-hidden="true"></span><span class="price"><span class="eur">€</span> 16</span></div>
+                <p data-en="Hill-cured meats, squacquerone cheese, warm crescentine. For two.">Salumi di collina, squacquerone, crescentine calde. Per due.</p>
+                <ul class="alg" aria-label="Allergeni" data-en-label="Allergens"><li><abbr title="Glutine" data-en-title="Gluten">Gl</abbr></li><li><abbr title="Latte" data-en-title="Milk">La</abbr></li></ul>
+              </li><li class="dish">
+                <div class="dish-head"><h4><span data-en="House pickled vegetables">Giardiniera di casa</span></h4><span class="dish-rule" aria-hidden="true"></span><span class="price"><span class="eur">€</span> 6</span></div>
+                <p data-en="Sweet-and-sour vegetables, jarred every September.">Verdure in agrodolce, messe sotto vetro a settembre.</p>
+                <ul class="alg" aria-label="Allergeni" data-en-label="Allergens"><li><abbr title="Sedano" data-en-title="Celery">Se</abbr></li><li><abbr title="Solfiti" data-en-title="Sulphites">So</abbr></li><li class="veg"><abbr title="Vegetariano" data-en-title="Vegetarian">V</abbr></li></ul>
+              </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section class="page" id="panel-primi" role="tabpanel" aria-labelledby="tab-primi" data-i="1">
+          <div class="page-inner">
+            <div class="rail-wrap">
+              <div class="rail" tabindex="0" role="group" aria-label="Foto dei piatti: Primi" data-en-label="Dish photos: Pasta">
+            <figure class="card" data-card="0">
+              <div class="card-img"><img src="img/tagliatelle-800.webp" srcset="img/tagliatelle-420.webp 420w, img/tagliatelle-800.webp 800w" sizes="(min-width: 1000px) 26vw, 62vw" width="800" height="1000" loading="lazy" decoding="async" alt="Tagliatelle al ragù sollevate con la forchetta da un piatto bianco" data-en-alt="Tagliatelle with ragù lifted with a fork from a white plate"></div>
+              <figcaption><span class="card-n" aria-hidden="true">1</span><span data-en="five hours of ragù, not one less">cinque ore di ragù, non una di meno</span></figcaption>
+            </figure><figure class="card" data-card="1">
+              <div class="card-img"><img src="img/paccheri-800.webp" srcset="img/paccheri-420.webp 420w, img/paccheri-800.webp 800w" sizes="(min-width: 1000px) 26vw, 62vw" width="800" height="1000" loading="lazy" decoding="async" alt="Paccheri al pomodoro con stracciatella e basilico" data-en-alt="Paccheri in tomato sauce with stracciatella and basil"></div>
+              <figcaption><span class="card-n" aria-hidden="true">2</span><span data-en="the right kind of red">il rosso giusto</span></figcaption>
+            </figure><figure class="card" data-card="2">
+              <div class="card-img"><img src="img/gnocchi-800.webp" srcset="img/gnocchi-420.webp 420w, img/gnocchi-800.webp 800w" sizes="(min-width: 1000px) 26vw, 62vw" width="800" height="1000" loading="lazy" decoding="async" alt="Gnocchi di patate con crema di parmigiano e scaglie di tartufo nero" data-en-alt="Potato gnocchi with parmesan cream and black truffle shavings"></div>
+              <figcaption><span class="card-n" aria-hidden="true">3</span><span data-en="Gino brings the truffle">il tartufo lo porta Gino</span></figcaption>
+            </figure>
+              </div>
+              <div class="rail-ctl">
+                <button type="button" class="rail-btn" data-dir="-1" aria-label="Foto precedente" data-en-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <span class="rail-count" aria-hidden="true"><b>1</b> / 3</span>
+                <button type="button" class="rail-btn" data-dir="1" aria-label="Foto successiva" data-en-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+              </div>
+            </div>
+            <div class="page-list">
+              <header class="page-head">
+                <span class="page-n" aria-hidden="true">02</span>
+                <h3 data-en="Pasta">Primi</h3>
+                <p class="hand" data-en="pasta rolled at seven every morning">la sfoglia si tira alle sette</p>
+              </header>
+              <ul class="dishes">
+              <li class="dish" data-card="0">
+                <div class="dish-head"><h4><button type="button" class="dish-see" data-card="0" aria-describedby="hint-foto"><span data-en="Tagliatelle with nonna Ines’ ragù">Tagliatelle al ragù di nonna Ines</span><svg class="dish-dot" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg></button></h4><span class="dish-rule" aria-hidden="true"></span><span class="price"><span class="eur">€</span> 14</span></div>
+                <p data-en="Egg pasta, ragù simmered for five hours. The recipe is not up for debate.">Sfoglia all’uovo, ragù cotto cinque ore. La ricetta non si tocca.</p>
+                <ul class="alg" aria-label="Allergeni" data-en-label="Allergens"><li><abbr title="Glutine" data-en-title="Gluten">Gl</abbr></li><li><abbr title="Uova" data-en-title="Eggs">Uo</abbr></li><li><abbr title="Sedano" data-en-title="Celery">Se</abbr></li><li><abbr title="Latte" data-en-title="Milk">La</abbr></li></ul>
+              </li><li class="dish" data-card="1">
+                <div class="dish-head"><h4><button type="button" class="dish-see" data-card="1" aria-describedby="hint-foto"><span data-en="Paccheri, tomato, stracciatella">Paccheri al pomodoro e stracciatella</span><svg class="dish-dot" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg></button></h4><span class="dish-rule" aria-hidden="true"></span><span class="price"><span class="eur">€</span> 13</span></div>
+                <p data-en="Fresh tomato, basil, coarsely ground black pepper.">Pomodoro fresco, basilico, pepe nero macinato largo.</p>
+                <ul class="alg" aria-label="Allergeni" data-en-label="Allergens"><li><abbr title="Glutine" data-en-title="Gluten">Gl</abbr></li><li><abbr title="Latte" data-en-title="Milk">La</abbr></li><li class="veg"><abbr title="Vegetariano" data-en-title="Vegetarian">V</abbr></li></ul>
+              </li><li class="dish" data-card="2">
+                <div class="dish-head"><h4><button type="button" class="dish-see" data-card="2" aria-describedby="hint-foto"><span data-en="Gnocchi, parmesan, black truffle">Gnocchi, parmigiano e tartufo nero</span><svg class="dish-dot" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg></button></h4><span class="dish-rule" aria-hidden="true"></span><span class="price"><span class="eur">€</span> 16</span></div>
+                <p data-en="Hand-rolled potato gnocchi, 30-month Parmigiano cream.">Gnocchi di patate fatti a mano, crema di Parmigiano 30 mesi.</p>
+                <ul class="alg" aria-label="Allergeni" data-en-label="Allergens"><li><abbr title="Glutine" data-en-title="Gluten">Gl</abbr></li><li><abbr title="Latte" data-en-title="Milk">La</abbr></li><li><abbr title="Uova" data-en-title="Eggs">Uo</abbr></li><li class="veg"><abbr title="Vegetariano" data-en-title="Vegetarian">V</abbr></li></ul>
+              </li><li class="dish">
+                <div class="dish-head"><h4><span data-en="Tortellini in capon broth">Tortellini in brodo di cappone</span></h4><span class="dish-rule" aria-hidden="true"></span><span class="price"><span class="eur">€</span> 15</span></div>
+                <p data-en="Folded around the little finger, as they should be. October to March only.">Chiusi sul mignolo, come si deve. Solo da ottobre a marzo.</p>
+                <ul class="alg" aria-label="Allergeni" data-en-label="Allergens"><li><abbr title="Glutine" data-en-title="Gluten">Gl</abbr></li><li><abbr title="Uova" data-en-title="Eggs">Uo</abbr></li><li><abbr title="Latte" data-en-title="Milk">La</abbr></li><li><abbr title="Sedano" data-en-title="Celery">Se</abbr></li></ul>
+              </li><li class="dish">
+                <div class="dish-head"><h4><span data-en="Passatelli with courgette and lemon">Passatelli asciutti, zucchine e limone</span></h4><span class="dish-rule" aria-hidden="true"></span><span class="price"><span class="eur">€</span> 13</span></div>
+                <p data-en="Bread, eggs and Parmigiano, tossed in the pan.">Pane, uova e Parmigiano, saltati in padella.</p>
+                <ul class="alg" aria-label="Allergeni" data-en-label="Allergens"><li><abbr title="Glutine" data-en-title="Gluten">Gl</abbr></li><li><abbr title="Uova" data-en-title="Eggs">Uo</abbr></li><li><abbr title="Latte" data-en-title="Milk">La</abbr></li><li class="veg"><abbr title="Vegetariano" data-en-title="Vegetarian">V</abbr></li></ul>
+              </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section class="page" id="panel-secondi" role="tabpanel" aria-labelledby="tab-secondi" data-i="2">
+          <div class="page-inner">
+            <div class="rail-wrap">
+              <div class="rail" tabindex="0" role="group" aria-label="Foto dei piatti: Secondi" data-en-label="Dish photos: Mains">
+            <figure class="card" data-card="0">
+              <div class="card-img"><img src="img/brasato-800.webp" srcset="img/brasato-420.webp 420w, img/brasato-800.webp 800w" sizes="(min-width: 1000px) 26vw, 62vw" width="800" height="1000" loading="lazy" decoding="async" alt="Guancia brasata con purè su un piatto bianco, tovaglia chiara" data-en-alt="Braised beef cheek with mash on a white plate, pale tablecloth"></div>
+              <figcaption><span class="card-n" aria-hidden="true">1</span><span data-en="you can cut it with a spoon">si taglia col cucchiaio</span></figcaption>
+            </figure><figure class="card" data-card="1">
+              <div class="card-img"><img src="img/tagliata-800.webp" srcset="img/tagliata-420.webp 420w, img/tagliata-800.webp 800w" sizes="(min-width: 1000px) 26vw, 62vw" width="800" height="1000" loading="lazy" decoding="async" alt="Tagliata di manzo al sangue tagliata su un tagliere di legno" data-en-alt="Rare sliced beef being cut on a wooden board"></div>
+              <figcaption><span class="card-n" aria-hidden="true">2</span><span data-en="rare — trust us">al sangue, fidatevi</span></figcaption>
+            </figure><figure class="card" data-card="2">
+              <div class="card-img"><img src="img/polenta-800.webp" srcset="img/polenta-420.webp 420w, img/polenta-800.webp 800w" sizes="(min-width: 1000px) 26vw, 62vw" width="800" height="1000" loading="lazy" decoding="async" alt="Polenta morbida con funghi, tartufo e una cialda croccante" data-en-alt="Soft polenta with mushrooms, truffle and a crisp wafer"></div>
+              <figcaption><span class="card-n" aria-hidden="true">3</span><span data-en="the dish for foggy days">il piatto dei giorni di nebbia</span></figcaption>
+            </figure>
+              </div>
+              <div class="rail-ctl">
+                <button type="button" class="rail-btn" data-dir="-1" aria-label="Foto precedente" data-en-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <span class="rail-count" aria-hidden="true"><b>1</b> / 3</span>
+                <button type="button" class="rail-btn" data-dir="1" aria-label="Foto successiva" data-en-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+              </div>
+            </div>
+            <div class="page-list">
+              <header class="page-head">
+                <span class="page-n" aria-hidden="true">03</span>
+                <h3 data-en="Mains">Secondi</h3>
+                <p class="hand" data-en="low heat, few words">fuoco lento, poche parole</p>
+              </header>
+              <ul class="dishes">
+              <li class="dish" data-card="0">
+                <div class="dish-head"><h4><button type="button" class="dish-see" data-card="0" aria-describedby="hint-foto"><span data-en="Beef cheek braised in Sangiovese">Guancia brasata al Sangiovese</span><svg class="dish-dot" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg></button></h4><span class="dish-rule" aria-hidden="true"></span><span class="price"><span class="eur">€</span> 19</span></div>
+                <p data-en="Six hours in the pot, butter-whipped mash.">Sei ore nel tegame, purè montato al burro.</p>
+                <ul class="alg" aria-label="Allergeni" data-en-label="Allergens"><li><abbr title="Latte" data-en-title="Milk">La</abbr></li><li><abbr title="Sedano" data-en-title="Celery">Se</abbr></li><li><abbr title="Solfiti" data-en-title="Sulphites">So</abbr></li></ul>
+              </li><li class="dish" data-card="1">
+                <div class="dish-head"><h4><button type="button" class="dish-see" data-card="1" aria-describedby="hint-foto"><span data-en="Sliced beef, coarse salt, rosemary">Tagliata di manzo, sale grosso e rosmarino</span><svg class="dish-dot" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg></button></h4><span class="dish-rule" aria-hidden="true"></span><span class="price"><span class="eur">€</span> 22</span></div>
+                <p data-en="Chargrilled heifer, served rare unless you say otherwise.">Scottona alla brace, al sangue se non dite altro.</p>
+                <ul class="alg" aria-label="Allergeni" data-en-label="Allergens"><li class="none" data-en="no listed allergens">nessun allergene in elenco</li></ul>
+              </li><li class="dish" data-card="2">
+                <div class="dish-head"><h4><button type="button" class="dish-see" data-card="2" aria-describedby="hint-foto"><span data-en="Soft polenta, mushrooms, truffle">Polenta morbida, funghi e tartufo</span><svg class="dish-dot" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg></button></h4><span class="dish-rule" aria-hidden="true"></span><span class="price"><span class="eur">€</span> 15</span></div>
+                <p data-en="Stone-ground cornmeal, porcini, corn crisp.">Farina macinata a pietra, porcini, cialda di mais.</p>
+                <ul class="alg" aria-label="Allergeni" data-en-label="Allergens"><li><abbr title="Latte" data-en-title="Milk">La</abbr></li><li class="veg"><abbr title="Vegetariano" data-en-title="Vegetarian">V</abbr></li></ul>
+              </li><li class="dish">
+                <div class="dish-head"><h4><span data-en="Cotoletta alla bolognese">Cotoletta alla bolognese</span></h4><span class="dish-rule" aria-hidden="true"></span><span class="price"><span class="eur">€</span> 20</span></div>
+                <p data-en="Veal, cured ham, Parmigiano, a ladle of broth.">Vitello, prosciutto crudo, Parmigiano, un mestolo di brodo.</p>
+                <ul class="alg" aria-label="Allergeni" data-en-label="Allergens"><li><abbr title="Glutine" data-en-title="Gluten">Gl</abbr></li><li><abbr title="Uova" data-en-title="Eggs">Uo</abbr></li><li><abbr title="Latte" data-en-title="Milk">La</abbr></li></ul>
+              </li><li class="dish">
+                <div class="dish-head"><h4><span data-en="Friggione with a soft egg">Friggione e uovo morbido</span></h4><span class="dish-rule" aria-hidden="true"></span><span class="price"><span class="eur">€</span> 12</span></div>
+                <p data-en="Onions and tomato stewed for three hours, slow-cooked egg.">Cipolle e pomodoro cotti tre ore, uovo a bassa temperatura.</p>
+                <ul class="alg" aria-label="Allergeni" data-en-label="Allergens"><li><abbr title="Uova" data-en-title="Eggs">Uo</abbr></li><li class="veg"><abbr title="Vegetariano" data-en-title="Vegetarian">V</abbr></li></ul>
+              </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section class="page" id="panel-dolci" role="tabpanel" aria-labelledby="tab-dolci" data-i="3">
+          <div class="page-inner">
+            <div class="rail-wrap">
+              <div class="rail" tabindex="0" role="group" aria-label="Foto dei piatti: Dolci" data-en-label="Dish photos: Desserts">
+            <figure class="card" data-card="0">
+              <div class="card-img"><img src="img/tiramisu-800.webp" srcset="img/tiramisu-420.webp 420w, img/tiramisu-800.webp 800w" sizes="(min-width: 1000px) 26vw, 62vw" width="800" height="1000" loading="lazy" decoding="async" alt="Tiramisù in bicchiere con cacao e un cucchiaino" data-en-alt="Tiramisù in a glass dusted with cocoa, with a teaspoon"></div>
+              <figcaption><span class="card-n" aria-hidden="true">1</span><span data-en="we make twenty a day">ne facciamo venti al giorno</span></figcaption>
+            </figure><figure class="card" data-card="1">
+              <div class="card-img"><img src="img/latteinpiedi-800.webp" srcset="img/latteinpiedi-420.webp 420w, img/latteinpiedi-800.webp 800w" sizes="(min-width: 1000px) 26vw, 62vw" width="800" height="1000" loading="lazy" decoding="async" alt="Budino al caramello in una fondina bianca con un cucchiaio" data-en-alt="Caramel pudding in a white bowl with a spoon"></div>
+              <figcaption><span class="card-n" aria-hidden="true">2</span><span data-en="Tommaso’s favourite">il preferito di Tommaso</span></figcaption>
+            </figure><figure class="card" data-card="2">
+              <div class="card-img"><img src="img/pannacotta-800.webp" srcset="img/pannacotta-420.webp 420w, img/pannacotta-800.webp 800w" sizes="(min-width: 1000px) 26vw, 62vw" width="800" height="1000" loading="lazy" decoding="async" alt="Panna cotta alla vaniglia in un vasetto di vetro su un piattino" data-en-alt="Vanilla panna cotta in a glass jar on a small plate"></div>
+              <figcaption><span class="card-n" aria-hidden="true">3</span><span data-en="in a jar, just like at home">nel vasetto, come a casa</span></figcaption>
+            </figure>
+              </div>
+              <div class="rail-ctl">
+                <button type="button" class="rail-btn" data-dir="-1" aria-label="Foto precedente" data-en-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <span class="rail-count" aria-hidden="true"><b>1</b> / 3</span>
+                <button type="button" class="rail-btn" data-dir="1" aria-label="Foto successiva" data-en-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+              </div>
+            </div>
+            <div class="page-list">
+              <header class="page-head">
+                <span class="page-n" aria-hidden="true">04</span>
+                <h3 data-en="Desserts">Dolci</h3>
+                <p class="hand" data-en="one spoon each (maybe)">un cucchiaio a testa (forse)</p>
+              </header>
+              <ul class="dishes">
+              <li class="dish" data-card="0">
+                <div class="dish-head"><h4><button type="button" class="dish-see" data-card="0" aria-describedby="hint-foto"><span data-en="Tiramisù in a glass">Tiramisù al bicchiere</span><svg class="dish-dot" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg></button></h4><span class="dish-rule" aria-hidden="true"></span><span class="price"><span class="eur">€</span> 7</span></div>
+                <p data-en="Mascarpone, house-made ladyfingers, moka coffee.">Mascarpone, savoiardi fatti in casa, caffè della moka.</p>
+                <ul class="alg" aria-label="Allergeni" data-en-label="Allergens"><li><abbr title="Glutine" data-en-title="Gluten">Gl</abbr></li><li><abbr title="Latte" data-en-title="Milk">La</abbr></li><li><abbr title="Uova" data-en-title="Eggs">Uo</abbr></li><li class="veg"><abbr title="Vegetariano" data-en-title="Vegetarian">V</abbr></li></ul>
+              </li><li class="dish" data-card="1">
+                <div class="dish-head"><h4><button type="button" class="dish-see" data-card="1" aria-describedby="hint-foto"><span data-en="Latte in piedi, dark caramel">Latte in piedi, caramello scuro</span><svg class="dish-dot" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg></button></h4><span class="dish-rule" aria-hidden="true"></span><span class="price"><span class="eur">€</span> 6</span></div>
+                <p data-en="The pudding of Emilian grandmothers: milk, eggs, patience.">Il budino delle nonne emiliane: latte, uova, pazienza.</p>
+                <ul class="alg" aria-label="Allergeni" data-en-label="Allergens"><li><abbr title="Latte" data-en-title="Milk">La</abbr></li><li><abbr title="Uova" data-en-title="Eggs">Uo</abbr></li><li class="veg"><abbr title="Vegetariano" data-en-title="Vegetarian">V</abbr></li></ul>
+              </li><li class="dish" data-card="2">
+                <div class="dish-head"><h4><button type="button" class="dish-see" data-card="2" aria-describedby="hint-foto"><span data-en="Vanilla panna cotta">Panna cotta alla vaniglia</span><svg class="dish-dot" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg></button></h4><span class="dish-rule" aria-hidden="true"></span><span class="price"><span class="eur">€</span> 6</span></div>
+                <p data-en="Served in a jar, with whatever the season brings.">Nel vasetto, con quello che dà la stagione.</p>
+                <ul class="alg" aria-label="Allergeni" data-en-label="Allergens"><li><abbr title="Latte" data-en-title="Milk">La</abbr></li><li class="veg"><abbr title="Vegetariano" data-en-title="Vegetarian">V</abbr></li></ul>
+              </li><li class="dish">
+                <div class="dish-head"><h4><span data-en="Sunday rice cake">Torta di riso della domenica</span></h4><span class="dish-rule" aria-hidden="true"></span><span class="price"><span class="eur">€</span> 6</span></div>
+                <p data-en="Rice, milk, almonds and a drop of liqueur.">Riso, latte, mandorle e un goccio di liquore.</p>
+                <ul class="alg" aria-label="Allergeni" data-en-label="Allergens"><li><abbr title="Latte" data-en-title="Milk">La</abbr></li><li><abbr title="Uova" data-en-title="Eggs">Uo</abbr></li><li><abbr title="Frutta a guscio" data-en-title="Tree nuts">Fg</abbr></li><li class="veg"><abbr title="Vegetariano" data-en-title="Vegetarian">V</abbr></li></ul>
+              </li><li class="dish">
+                <div class="dish-head"><h4><span data-en="Custard gelato, sour cherries">Gelato di crema e amarene</span></h4><span class="dish-rule" aria-hidden="true"></span><span class="price"><span class="eur">€</span> 6</span></div>
+                <p data-en="Churned to order, cherries preserved in-house.">Mantecato al momento, amarene sciroppate da noi.</p>
+                <ul class="alg" aria-label="Allergeni" data-en-label="Allergens"><li><abbr title="Latte" data-en-title="Milk">La</abbr></li><li><abbr title="Uova" data-en-title="Eggs">Uo</abbr></li><li class="veg"><abbr title="Vegetariano" data-en-title="Vegetarian">V</abbr></li></ul>
+              </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+          </div>
+          <footer class="sheet-foot">
+            <p class="legend"><strong data-en="Allergens">Allergeni</strong>
+              <span><abbr>Gl</abbr> <span data-en="gluten">glutine</span></span>
+              <span><abbr>La</abbr> <span data-en="milk">latte</span></span>
+              <span><abbr>Uo</abbr> <span data-en="eggs">uova</span></span>
+              <span><abbr>Se</abbr> <span data-en="celery">sedano</span></span>
+              <span><abbr>Fg</abbr> <span data-en="tree nuts">frutta a guscio</span></span>
+              <span><abbr>So</abbr> <span data-en="sulphites">solfiti</span></span>
+              <span class="veg"><abbr>V</abbr> <span data-en="vegetarian">vegetariano</span></span>
+            </p>
+            <p class="sheet-note" data-en="Bread and cover charge € 2.50. Sample prices for a fictional menu. Tell us about allergies and intolerances: the kitchen is small, and we talk to each other.">Pane e coperto € 2,50. Prezzi d’esempio di un menu immaginario. Diteci di allergie e intolleranze: la cucina è piccola, ci parliamo.</p>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 STORIA -->
+  <section class="storia" id="storia" aria-labelledby="storia-h">
+    <svg class="ill float f-olive" aria-hidden="true"><use href="#i-olive"/></svg>
+    <div class="wrap storia-grid">
+      <div class="storia-copy">
+        <p class="sec-n" aria-hidden="true">04</p>
+        <h2 id="storia-h"><span data-en="Six tables,">Sei tavoli,</span><br><span data-en="one courtyard,">una corte,</span><br><span data-en="three generations.">tre generazioni.</span></h2>
+        <div class="prose">
+          <p class="rv" data-en="In 1968 Ines Bassi set six tables in the courtyard behind her house: tagliatelle, broth and little else. There was no sign. The smell was enough.">Nel 1968 Ines Bassi apre sei tavoli nella corte dietro casa: tagliatelle, brodo e poco altro. Non c’era insegna, bastava il profumo.</p>
+          <p class="rv" data-en="Today her granddaughter Marta runs the kitchen and her grandson Tommaso the dining room. The menu has stayed short because we only cook what we can do well: the pasta is rolled at seven every morning, the ragù takes five hours, and when a dish runs out, it runs out.">Oggi in cucina c’è sua nipote Marta, in sala il fratello Tommaso. Il menu è rimasto corto perché cuciniamo solo quello che sappiamo fare bene: la sfoglia si tira ogni mattina alle sette, il ragù cuoce cinque ore, e quando un piatto finisce, finisce.</p>
+          <p class="rv" data-en="We are not an elegant restaurant. We are a place where you eat close, talk loud and come back.">Non siamo un ristorante elegante. Siamo un posto dove si mangia vicini, si parla forte e si torna.</p>
+          <p class="hand sign rv">Marta &amp; Tommaso</p>
+        </div>
+        <ul class="facts">
+          <li class="rv"><b>1968</b><span data-en="the first six tables">i primi sei tavoli</span></li>
+          <li class="rv"><b>7:00</b><span data-en="the pasta board comes out">si tira la sfoglia</span></li>
+          <li class="rv"><b>38</b><span data-en="seats, courtyard included">coperti, corte compresa</span></li>
+        </ul>
+      </div>
+      <div class="storia-art">
+        <figure class="arch s-a rv">
+          <img src="img/cucina-1000.webp" srcset="img/cucina-560.webp 560w, img/cucina-1000.webp 1000w" sizes="(min-width: 1000px) 30vw, 70vw" width="1000" height="1400" loading="lazy" decoding="async" alt="Un cuoco con grembiule di lino lascia cadere tagliatelle fresche in una nuvola di farina" data-en-alt="A cook in a linen apron drops fresh tagliatelle through a cloud of flour">
+          <figcaption class="hand" data-en="7:10 am, flour everywhere">ore 7:10, farina ovunque</figcaption>
+        </figure>
+        <figure class="arch s-b rv">
+          <img src="img/mani-560.webp" srcset="img/mani-560.webp 560w, img/mani-1000.webp 1000w" sizes="(min-width: 1000px) 20vw, 50vw" width="1000" height="1400" loading="lazy" decoding="async" alt="Mani che sollevano tagliatelle appena tagliate sopra un tagliere infarinato, accanto a uova e farina" data-en-alt="Hands lifting freshly cut tagliatelle over a floured board, next to eggs and flour">
+          <figcaption class="hand" data-en="six eggs per kilo of flour">sei uova per chilo di farina</figcaption>
+        </figure>
+        <svg class="ill s-fork" aria-hidden="true"><use href="#i-basil"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 PRENOTA -->
+  <section class="prenota" id="prenota" aria-labelledby="prenota-h">
+    <div class="wrap">
+      <header class="prenota-head">
+        <p class="sec-n" aria-hidden="true">05</p>
+        <h2 id="prenota-h"><span data-en="We’ll keep">Vi teniamo</span><br><span data-en="you a seat.">un posto.</span></h2>
+        <svg class="ill p-garlic" aria-hidden="true"><use href="#i-tomato"/></svg>
+      </header>
+
+      <div class="prenota-grid">
+        <div class="ticket" id="ticket">
+          <form class="form" id="form" novalidate>
+            <p class="form-kicker hand" data-en="ask if there’s room — we’ll answer by hand">chiedeteci se c’è posto, vi rispondiamo a mano</p>
+
+            <fieldset class="f-row f-people">
+              <legend data-en="How many of you?">In quanti siete?</legend>
+              <div class="stepper">
+                <button type="button" class="step" data-step="-1" aria-label="Una persona in meno" data-en-label="One person fewer">−</button>
+                <output id="people-out" for="people" aria-live="polite">2</output>
+                <button type="button" class="step" data-step="1" aria-label="Una persona in più" data-en-label="One more person">+</button>
+                <input type="hidden" id="people" name="people" value="2">
+              </div>
+              <p class="f-help" id="people-help" data-en="Up to 10. For bigger tables, give us a call.">Fino a 10. Per tavolate più grandi, una telefonata.</p>
+            </fieldset>
+
+            <div class="f-row">
+              <label for="date" data-en="Which day?">Che giorno?</label>
+              <input type="date" id="date" name="date" required>
+              <p class="f-help js-dayhelp" aria-live="polite"></p>
+            </div>
+
+            <fieldset class="f-row f-slots">
+              <legend data-en="What time?">A che ora?</legend>
+              <div class="slots" id="slots">
+                <p class="slots-g" data-en="Lunch">Pranzo</p>
+                <label class="slot"><input type="radio" name="time" value="12:30"><span>12:30</span></label>
+                <label class="slot"><input type="radio" name="time" value="13:00"><span>13:00</span></label>
+                <label class="slot"><input type="radio" name="time" value="13:30"><span>13:30</span></label>
+                <p class="slots-g" data-en="Dinner">Cena</p>
+                <label class="slot"><input type="radio" name="time" value="19:30"><span>19:30</span></label>
+                <label class="slot"><input type="radio" name="time" value="20:00"><span>20:00</span></label>
+                <label class="slot"><input type="radio" name="time" value="20:30"><span>20:30</span></label>
+                <label class="slot"><input type="radio" name="time" value="21:00"><span>21:00</span></label>
+              </div>
+              <p class="err" id="err-time" hidden></p>
+            </fieldset>
+
+            <div class="f-two">
+              <div class="f-row">
+                <label for="name" data-en="Name">Nome</label>
+                <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="err-name">
+                <p class="err" id="err-name" hidden></p>
+              </div>
+              <div class="f-row">
+                <label for="phone" data-en="Phone">Telefono</label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required aria-describedby="err-phone">
+                <p class="err" id="err-phone" hidden></p>
+              </div>
+            </div>
+
+            <div class="f-row">
+              <label for="note"><span data-en="Anything we should know?">Qualcosa da sapere?</span> <span class="opt" data-en="(optional)">(facoltativo)</span></label>
+              <textarea id="note" name="note" rows="2" placeholder="Un seggiolone, un compleanno, un’allergia…" data-en-ph="A high chair, a birthday, an allergy…"></textarea>
+            </div>
+
+            <div class="f-end">
+              <button type="submit" class="btn btn-tomato btn-l" data-en="Ask for availability">Chiedi disponibilità</button>
+              <p class="f-demo" data-en="Demo form: nothing is sent or stored.">Modulo dimostrativo: non viene inviato né salvato nulla.</p>
+            </div>
+          </form>
+
+          <div class="done" id="done" hidden>
+            <p class="done-k hand" data-en="order slip no. 27">comanda n° 27</p>
+            <h3 id="done-h" tabindex="-1" data-en="Table noted (for pretend).">Tavolo segnato (per finta).</h3>
+            <p class="done-sum" id="done-sum"></p>
+            <p class="done-note" data-en="<strong>Nothing was sent.</strong> Corte Viva is a design concept: this request never left your browser and no data was stored. In a real osteria, Tommaso would call you back within the hour.">
+              <strong>Non è stato inviato nulla.</strong> Corte Viva è un concept di design: questa richiesta non ha lasciato il tuo browser e nessun dato è stato salvato. In un’osteria vera, Tommaso richiamerebbe entro un’ora.</p>
+            <button type="button" class="btn btn-line" id="again" data-en="Start another request">Fai un’altra richiesta</button>
+            <svg class="ill done-ill" aria-hidden="true"><use href="#i-fork"/></svg>
+          </div>
+        </div>
+
+        <aside class="contact" aria-labelledby="contact-h">
+          <h3 id="contact-h" data-en="Or come by">Oppure passate</h3>
+          <table class="hours">
+            <caption class="sr" data-en="Opening hours">Orari di apertura</caption>
+            <tbody>
+              <tr data-day="1" class="closed"><th scope="row" data-en="Monday">Lunedì</th><td data-en="closed">chiuso</td></tr>
+              <tr data-day="2"><th scope="row" data-en="Tuesday">Martedì</th><td><span>12:00–14:30</span> · <span>19:00–22:30</span></td></tr>
+              <tr data-day="3"><th scope="row" data-en="Wednesday">Mercoledì</th><td><span>12:00–14:30</span> · <span>19:00–22:30</span></td></tr>
+              <tr data-day="4"><th scope="row" data-en="Thursday">Giovedì</th><td><span>12:00–14:30</span> · <span>19:00–22:30</span></td></tr>
+              <tr data-day="5"><th scope="row" data-en="Friday">Venerdì</th><td><span>12:00–14:30</span> · <span>19:00–22:30</span></td></tr>
+              <tr data-day="6"><th scope="row" data-en="Saturday">Sabato</th><td><span>12:00–15:00</span> · <span>19:00–23:00</span></td></tr>
+              <tr data-day="0"><th scope="row" data-en="Sunday">Domenica</th><td data-en="12:00–15:30 · lunch only">12:00–15:30 · solo pranzo</td></tr>
+            </tbody>
+          </table>
+          <address>
+            <span class="addr-l" data-en="Vicolo dei Gelsi 7, Bologna">Vicolo dei Gelsi 7, Bologna</span>
+            <span data-en="Third doorway on the left, under the arch. Bikes can come into the courtyard.">Terzo portone a sinistra, sotto l’arco. Le bici entrano in corte.</span>
+          </address>
+          <div class="call">
+            <button type="button" class="btn btn-basil" id="call" aria-expanded="false" aria-controls="call-note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+              <span><span data-en="Call">Chiama</span> 051 555 0142</span>
+            </button>
+            <p class="call-note" id="call-note" hidden data-en="It’s a made-up number: nobody will pick up, because Corte Viva doesn’t exist. Shame, we know.">È un numero di fantasia: non risponderà nessuno, perché Corte Viva non esiste. Peccato, lo sappiamo.</p>
+          </div>
+          <figure class="sala rv">
+            <img src="img/sala-760.webp" srcset="img/sala-760.webp 760w, img/sala-1400.webp 1400w" sizes="(min-width: 1000px) 36vw, 92vw" width="1400" height="933" loading="lazy" decoding="async" alt="Sala dell’osteria: tavolo con tovaglia bianca e sedie di legno curvato" data-en-alt="The dining room: a table with a white cloth and bentwood chairs">
+            <figcaption class="hand" data-en="the room, ten minutes before opening">la sala, dieci minuti prima di aprire</figcaption>
+          </figure>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-word" aria-hidden="true">Corte Viva</p>
+    <div class="foot-grid">
+      <p class="foot-c"><strong data-en="This place does not exist.">Questo posto non esiste.</strong> <span data-en="Corte Viva is a fictional osteria, designed as a demonstration project. Names, hours, prices, address and phone number are invented, and any resemblance to real venues is coincidental.">Corte Viva è un’osteria immaginaria, disegnata come progetto dimostrativo. Nomi, orari, prezzi, indirizzo e telefono sono inventati; ogni somiglianza con locali reali è casuale.</span></p>
+      <p class="foot-c"><span data-en="Photography from Unsplash (Unsplash Licence): A. Amelianovich, O. Falcone, H. Tong, P. Aggarwal, P. Kapoor, I. Bondar, J. I. Pompé, L. Milo, K. Rahmat, R. Renter, M. Jaszowska, G. C. Marino. Illustrations and brand mark drawn in code.">Fotografie da Unsplash (Unsplash Licence): A. Amelianovich, O. Falcone, H. Tong, P. Aggarwal, P. Kapoor, I. Bondar, J. I. Pompé, L. Milo, K. Rahmat, R. Renter, M. Jaszowska, G. C. Marino. Illustrazioni e marchio disegnati in codice.</span></p>
+      <p class="foot-c foot-by"><a href="/lab"><span data-en="Concept by Made by Paolo">Concept di Made by Paolo</span> <span aria-hidden="true">↗</span></a><span data-en="Want a site like this for a real restaurant? That’s the idea.">Vuoi un sito così per un locale vero? L’idea è quella.</span></p>
+    </div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <p class="mbar-s"><span class="status-dot" aria-hidden="true"></span><span class="js-status-short" data-en="Tue–Sun">Mar–Dom</span></p>
+  <a class="btn btn-tomato" href="#prenota" data-en="Book a table">Prenota un tavolo</a>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

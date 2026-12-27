@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pulse Yard — Concept di sito per uno studio di allenamento boutique | Made by Paolo</title>
+<meta name="description" content="Pulse Yard è un concept di design fittizio di Made by Paolo: sito per uno studio di personal training e classi a numero chiuso, con orario settimanale filtrabile e prenotazione di prova dimostrativa.">
+<meta name="theme-color" content="#141414">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pulse Yard — Concept per uno studio di allenamento boutique">
+<meta property="og:description" content="Concept di design fittizio di Made by Paolo. Orario filtrabile, programmi, coach e prova dimostrativa: nessun servizio reale.">
+<meta property="og:image" content="/lab/pulse-yard-fitness/img/og-pulse-yard.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/sofia-sans-xcond-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/hero-1000.webp" imagesrcset="img/hero-640.webp 640w, img/hero-1000.webp 1000w, img/hero-1400.webp 1400w" imagesizes="(min-width: 1024px) 52vw, 100vw" fetchpriority="high">
+<link rel="stylesheet" href="css/pulse.css">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('pulseyard-lang')==='en')document.documentElement.lang='en'}catch(e){}</script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
+  <symbol id="i-forza" viewBox="0 0 24 24"><path d="M2 12h20M6 6v12M18 6v12M3.5 9v6M20.5 9v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></symbol>
+  <symbol id="i-motore" viewBox="0 0 24 24"><path d="M1 13h5l3-8 5 15 3-7h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
+  <symbol id="i-boxe" viewBox="0 0 24 24"><path d="M7 20v-4l-3-3V8l4-4h7l4 4v6l-3 2v4zM7 16h9M4 10h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter"/></symbol>
+  <symbol id="i-mobilita" viewBox="0 0 24 24"><path d="M2 18c4 0 5-12 10-12s6 12 10 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="12" cy="17" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-corsa" viewBox="0 0 24 24"><path d="M3 5l7 7-7 7M10 5l7 7-7 7M17 5l5 7-5 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 40 40"><path d="M14 4H4v32h10M26 4h10v32H26" fill="none" stroke="currentColor" stroke-width="4"/><path d="M0 21h11l4-10 7 19 4-9h14" fill="none" stroke="#C4F64B" stroke-width="4" stroke-linejoin="miter"/></symbol>
+</svg>
+
+<a class="skip" href="#main" data-i18n="skip">Salta al contenuto</a>
+
+<p class="concept">
+  <span data-i18n="concept.text">Concept di <a href="/lab">Made by Paolo</a> — studio fittizio, nessun servizio reale</span>
+  <a class="concept__back" href="/lab" data-i18n="concept.back">← Creative Lab</a>
+</p>
+
+<header class="top" id="top">
+  <a class="brand" href="#top" aria-label="Pulse Yard, inizio pagina" data-i18n-attr="aria-label:brand.aria">
+    <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#i-mark"></use></svg>
+    <span class="brand__word">Pulse<b>Yard</b></span>
+  </a>
+
+  <nav class="nav" id="nav" aria-label="Sezioni" data-i18n-attr="aria-label:nav.aria">
+    <a href="#programmi" data-i18n="nav.programs">Programmi</a>
+    <a href="#orario" data-i18n="nav.schedule">Orario</a>
+    <a href="#coach" data-i18n="nav.coaches">Coach</a>
+    <a href="#abbonamenti" data-i18n="nav.plans">Abbonamenti</a>
+    <div class="lang" role="group" aria-label="Lingua" data-i18n-attr="aria-label:lang.aria">
+      <button type="button" data-lang="it" aria-pressed="true" lang="it" aria-label="Italiano">IT</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
+    </div>
+  </nav>
+
+  <div class="top__tools">
+    <div class="lap" aria-hidden="true">
+      <svg viewBox="0 0 56 28" class="lap__svg" focusable="false">
+        <rect x="2" y="2" width="52" height="24" rx="12" class="lap__lane"/>
+        <rect x="2" y="2" width="52" height="24" rx="12" class="lap__run" pathLength="1"/>
+      </svg>
+      <span class="lap__txt"><span data-i18n="lap">Giro</span> <b id="lapNum">01</b>/05</span>
+    </div>
+    <a class="btn btn--lime btn--sm top__cta" href="#prova"><span data-i18n="cta.trial.short">Prova gratuita</span></a>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="nav" aria-label="Apri il menu" data-i18n-attr="aria-label:menu.open"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 01 · HERO -->
+<section class="hero" data-lap="1" aria-labelledby="hero-title">
+  <div class="hero__media">
+    <div class="hero__slash" aria-hidden="true"></div>
+    <div class="hero__photo">
+      <img src="img/hero-1000.webp" srcset="img/hero-640.webp 640w, img/hero-1000.webp 1000w, img/hero-1400.webp 1400w" sizes="(min-width: 1024px) 52vw, 100vw" width="1000" height="1300" alt="Atleta in posizione di partenza, mani a terra, ripreso in bianco e nero su un pavimento lucido" data-i18n-attr="alt:hero.alt" fetchpriority="high" decoding="async">
+    </div>
+    <span class="hero__lane" aria-hidden="true">08</span>
+    <p class="hero__tag" aria-hidden="true"><span data-i18n="hero.tag1">Corsia 08</span><span data-i18n="hero.tag2">Prima sessione in prova</span></p>
+  </div>
+
+  <div class="hero__copy">
+    <p class="kicker"><span class="kicker__dot" aria-hidden="true"></span><span data-i18n="hero.kicker">Studio di allenamento · classi da dodici</span></p>
+    <h1 class="hero__title" id="hero-title">
+      <span class="ln ln--1"><span data-i18n="hero.l1">Ai vostri posti.</span></span>
+      <span class="ln ln--2"><span data-i18n="hero.l2">Pronti.</span></span>
+      <span class="ln ln--3"><span data-i18n="hero.l3">Via.</span></span>
+    </h1>
+    <div class="hero__foot">
+      <p class="hero__lead" data-i18n="hero.lead">Forza, boxe, corsa e mobilità in un cortile coperto, con un coach che ti vede davvero. La prima sessione è in prova: scegli l’orario e presentati.</p>
+      <div class="hero__cta">
+        <a class="btn btn--lime" href="#prova"><span data-i18n="cta.trial">Prenota la sessione di prova</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a>
+        <a class="btn btn--ghost" href="#orario"><span data-i18n="cta.schedule">Orario settimanale</span></a>
+      </div>
+    </div>
+  </div>
+
+  <dl class="facts">
+    <div><dt data-i18n="facts.a.k">Classi a settimana</dt><dd>39</dd></div>
+    <div><dt data-i18n="facts.b.k">Persone per classe</dt><dd><small data-i18n="facts.b.pre">max</small> 12</dd></div>
+    <div><dt data-i18n="facts.c.k">Pista nel cortile</dt><dd>60 <small>m</small></dd></div>
+    <div><dt data-i18n="facts.d.k">Primo turno</dt><dd>06:30</dd></div>
+  </dl>
+</section>
+
+<!-- 02 · PROGRAMMI -->
+<section class="sec programs" id="programmi" data-lap="2" aria-labelledby="prog-title">
+  <header class="sec__head">
+    <p class="sec__no" aria-hidden="true"><b>02</b><span data-i18n="prog.no">Programmi</span></p>
+    <h2 class="sec__title" id="prog-title" data-i18n-html="prog.title">Cinque discipline.<br><em>Una regola:</em> tecnica prima.</h2>
+    <p class="sec__lead" data-i18n="prog.lead">Ogni classe ha un livello dichiarato e un numero chiuso. Puoi restare su una disciplina o mescolarle: l’orario è pensato perché si incastrino.</p>
+  </header>
+
+  <div class="progwrap">
+  <ol class="proglist" id="proglist">
+    <li class="prog is-active" data-type="forza">
+      <span class="prog__no" aria-hidden="true">01</span>
+      <div class="prog__main">
+        <h3 class="prog__name" data-i18n="p.forza.n">Forza</h3>
+        <p class="prog__desc" data-i18n="p.forza.d">Bilanciere e kettlebell in gruppi da tre per pedana. Si impara il gesto, poi si aggiunge il carico.</p>
+      </div>
+      <div class="prog__meta">
+        <span>60–75′</span><span data-i18n="p.forza.m">Tre livelli</span>
+        <button type="button" class="link" data-goto-type="forza"><span data-i18n="prog.see">Vedi in orario</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button>
+      </div>
+      <figure class="prog__fig"><img src="img/forza-560.webp" srcset="img/forza-560.webp 560w, img/forza-1000.webp 1000w" sizes="(min-width: 1024px) 34vw, (min-width: 640px) 44vw, 100vw" width="1000" height="750" loading="lazy" decoding="async" alt="Mani che impugnano un bilanciere a terra prima di uno stacco" data-i18n-attr="alt:p.forza.alt"></figure>
+    </li>
+    <li class="prog" data-type="motore">
+      <span class="prog__no" aria-hidden="true">02</span>
+      <div class="prog__main">
+        <h3 class="prog__name" data-i18n="p.motore.n">Motore</h3>
+        <p class="prog__desc" data-i18n="p.motore.d">Lavoro a intervalli con slitta, corde e vogatore sulla pista del cortile. Ogni stazione ha due versioni.</p>
+      </div>
+      <div class="prog__meta">
+        <span>45–60′</span><span data-i18n="p.motore.m">Aperto a tutti</span>
+        <button type="button" class="link" data-goto-type="motore"><span data-i18n="prog.see">Vedi in orario</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button>
+      </div>
+      <figure class="prog__fig"><img src="img/motore-560.webp" srcset="img/motore-560.webp 560w, img/motore-1000.webp 1000w" sizes="(min-width: 1024px) 34vw, (min-width: 640px) 44vw, 100vw" width="1000" height="750" loading="lazy" decoding="async" alt="Atleta che muove una corda pesante davanti a un muro bianco" data-i18n-attr="alt:p.motore.alt"></figure>
+    </li>
+    <li class="prog" data-type="boxe">
+      <span class="prog__no" aria-hidden="true">03</span>
+      <div class="prog__main">
+        <h3 class="prog__name" data-i18n="p.boxe.n">Boxe</h3>
+        <p class="prog__desc" data-i18n="p.boxe.d">Sacco, colpitori e gioco di gambe. Nessun contatto tra persone, a qualsiasi livello.</p>
+      </div>
+      <div class="prog__meta">
+        <span>50–60′</span><span data-i18n="p.boxe.m">Tre livelli</span>
+        <button type="button" class="link" data-goto-type="boxe"><span data-i18n="prog.see">Vedi in orario</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button>
+      </div>
+      <figure class="prog__fig"><img src="img/boxe-560.webp" srcset="img/boxe-560.webp 560w, img/boxe-1000.webp 1000w" sizes="(min-width: 1024px) 34vw, (min-width: 640px) 44vw, 100vw" width="1000" height="750" loading="lazy" decoding="async" alt="Sagoma di una persona che colpisce un sacco pesante in controluce" data-i18n-attr="alt:p.boxe.alt"></figure>
+    </li>
+    <li class="prog" data-type="mobilita">
+      <span class="prog__no" aria-hidden="true">04</span>
+      <div class="prog__main">
+        <h3 class="prog__name" data-i18n="p.mob.n">Mobilità</h3>
+        <p class="prog__desc" data-i18n="p.mob.d">Anche, spalle e colonna a ritmo lento. La classe dove il telefono resta nell’armadietto.</p>
+      </div>
+      <div class="prog__meta">
+        <span>45–60′</span><span data-i18n="p.mob.m">Aperta a tutti</span>
+        <button type="button" class="link" data-goto-type="mobilita"><span data-i18n="prog.see">Vedi in orario</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button>
+      </div>
+      <figure class="prog__fig"><img src="img/mobilita-560.webp" srcset="img/mobilita-560.webp 560w, img/mobilita-1000.webp 1000w" sizes="(min-width: 1024px) 34vw, (min-width: 640px) 44vw, 100vw" width="1000" height="750" loading="lazy" decoding="async" alt="Donna in allungamento su un tappetino, una gamba distesa" data-i18n-attr="alt:p.mob.alt"></figure>
+    </li>
+    <li class="prog" data-type="corsa">
+      <span class="prog__no" aria-hidden="true">05</span>
+      <div class="prog__main">
+        <h3 class="prog__name" data-i18n="p.corsa.n">Corsa</h3>
+        <p class="prog__desc" data-i18n="p.corsa.d">Tecnica e ripetute sui sessanta metri del cortile, più un lungo di gruppo il sabato mattina.</p>
+      </div>
+      <div class="prog__meta">
+        <span>50–75′</span><span data-i18n="p.corsa.m">Gruppi per passo</span>
+        <button type="button" class="link" data-goto-type="corsa"><span data-i18n="prog.see">Vedi in orario</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button>
+      </div>
+      <figure class="prog__fig"><img src="img/corsa-560.webp" srcset="img/corsa-560.webp 560w, img/corsa-1000.webp 1000w" sizes="(min-width: 1024px) 34vw, (min-width: 640px) 44vw, 100vw" width="1000" height="750" loading="lazy" decoding="async" alt="Gambe di una persona in corsa su una pista di atletica" data-i18n-attr="alt:p.corsa.alt"></figure>
+    </li>
+    <li class="prog prog--pt" data-type="personal">
+      <span class="prog__no" aria-hidden="true">1:1</span>
+      <div class="prog__main">
+        <h3 class="prog__name" data-i18n="p.pt.n">Personal</h3>
+        <p class="prog__desc" data-i18n="p.pt.d">Un’ora con un coach e un piano scritto per te. Su appuntamento, fuori dall’orario delle classi.</p>
+      </div>
+      <div class="prog__meta">
+        <span>60′</span><span data-i18n="p.pt.m">Su appuntamento</span>
+        <a class="link" href="#abbonamenti"><span data-i18n="prog.seept">Vedi le formule</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a>
+      </div>
+      <figure class="prog__fig"><img src="img/personal-560.webp" srcset="img/personal-560.webp 560w, img/personal-1000.webp 1000w" sizes="(min-width: 1024px) 34vw, (min-width: 640px) 44vw, 100vw" width="1000" height="750" loading="lazy" decoding="async" alt="Mano coperta di magnesite che afferra un kettlebell" data-i18n-attr="alt:p.pt.alt"></figure>
+    </li>
+  </ol>
+  <div class="progstage" aria-hidden="true">
+    <img data-type="forza" class="is-on" src="img/forza-1000.webp" width="1000" height="750" loading="lazy" decoding="async" alt="">
+    <img data-type="motore" src="img/motore-1000.webp" width="1000" height="750" loading="lazy" decoding="async" alt="">
+    <img data-type="boxe" src="img/boxe-1000.webp" width="1000" height="750" loading="lazy" decoding="async" alt="">
+    <img data-type="mobilita" src="img/mobilita-1000.webp" width="1000" height="750" loading="lazy" decoding="async" alt="">
+    <img data-type="corsa" src="img/corsa-1000.webp" width="1000" height="750" loading="lazy" decoding="async" alt="">
+    <img data-type="personal" src="img/personal-1000.webp" width="1000" height="750" loading="lazy" decoding="async" alt="">
+    <span class="progstage__no">01</span>
+  </div>
+  </div>
+</section>
+
+<div class="track" data-track aria-hidden="true">
+  <svg viewBox="0 0 1440 200" preserveAspectRatio="none" focusable="false">
+    <path class="track__lane" d="M-10,22 C 380,22 420,132 720,132 S 1060,22 1450,22"/>
+    <path class="track__lane" d="M-10,38 C 380,38 420,148 720,148 S 1060,38 1450,38"/>
+    <path class="track__lane" d="M-10,54 C 380,54 420,164 720,164 S 1060,54 1450,54"/>
+    <path class="track__lane" d="M-10,70 C 380,70 420,180 720,180 S 1060,70 1450,70"/>
+    <path class="track__run" pathLength="1" d="M-10,46 C 380,46 420,156 720,156 S 1060,46 1450,46"/>
+  </svg>
+  <span class="track__dot"></span>
+  <span class="track__label track__label--a">02 → 03</span>
+</div>
+
+<!-- 03 · ORARIO -->
+<section class="sec schedule" id="orario" data-lap="3" aria-labelledby="sch-title">
+  <header class="sec__head">
+    <p class="sec__no" aria-hidden="true"><b>03</b><span data-i18n="sch.no">Orario</span></p>
+    <h2 class="sec__title" id="sch-title" data-i18n-html="sch.title">La settimana,<br><em>corsia per corsia.</em></h2>
+    <p class="sec__lead" data-i18n="sch.lead">Filtra per disciplina, livello e giorno. Tocca una classe per vedere durata, coach e cosa portare.</p>
+  </header>
+
+  <div class="filters" id="filters">
+    <div class="fgroup" role="group" aria-labelledby="f-type">
+      <span class="fgroup__label" id="f-type" data-i18n="f.type">Disciplina</span>
+      <div class="chips">
+        <button type="button" class="chip" data-f="type" data-v="all" aria-pressed="true" data-i18n="f.all.f">Tutte</button>
+        <button type="button" class="chip" data-f="type" data-v="forza" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-forza"></use></svg><span data-i18n="p.forza.n">Forza</span></button>
+        <button type="button" class="chip" data-f="type" data-v="motore" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-motore"></use></svg><span data-i18n="p.motore.n">Motore</span></button>
+        <button type="button" class="chip" data-f="type" data-v="boxe" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-boxe"></use></svg><span data-i18n="p.boxe.n">Boxe</span></button>
+        <button type="button" class="chip" data-f="type" data-v="mobilita" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mobilita"></use></svg><span data-i18n="p.mob.n">Mobilità</span></button>
+        <button type="button" class="chip" data-f="type" data-v="corsa" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-corsa"></use></svg><span data-i18n="p.corsa.n">Corsa</span></button>
+      </div>
+    </div>
+    <div class="fgroup" role="group" aria-labelledby="f-level">
+      <span class="fgroup__label" id="f-level" data-i18n="f.level">Livello</span>
+      <div class="chips">
+        <button type="button" class="chip" data-f="level" data-v="all" aria-pressed="true" data-i18n="f.all.m">Tutti</button>
+        <button type="button" class="chip" data-f="level" data-v="base" aria-pressed="false"><span class="lvl" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span data-i18n="l.base">Base</span></button>
+        <button type="button" class="chip" data-f="level" data-v="inter" aria-pressed="false"><span class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span data-i18n="l.inter">Intermedio</span></button>
+        <button type="button" class="chip" data-f="level" data-v="avanz" aria-pressed="false"><span class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><span data-i18n="l.avanz">Avanzato</span></button>
+      </div>
+    </div>
+    <div class="fgroup" role="group" aria-labelledby="f-day">
+      <span class="fgroup__label" id="f-day" data-i18n="f.day">Giorno</span>
+      <div class="chips chips--days">
+        <button type="button" class="chip" data-f="day" data-v="all" aria-pressed="true" data-i18n="f.week">Settimana</button>
+        <button type="button" class="chip" data-f="day" data-v="lun" aria-pressed="false" data-i18n="d.lun">Lun</button>
+        <button type="button" class="chip" data-f="day" data-v="mar" aria-pressed="false" data-i18n="d.mar">Mar</button>
+        <button type="button" class="chip" data-f="day" data-v="mer" aria-pressed="false" data-i18n="d.mer">Mer</button>
+        <button type="button" class="chip" data-f="day" data-v="gio" aria-pressed="false" data-i18n="d.gio">Gio</button>
+        <button type="button" class="chip" data-f="day" data-v="ven" aria-pressed="false" data-i18n="d.ven">Ven</button>
+        <button type="button" class="chip" data-f="day" data-v="sab" aria-pressed="false" data-i18n="d.sab">Sab</button>
+      </div>
+    </div>
+    <div class="filters__status">
+      <p class="count" id="count" role="status" aria-live="polite"><b>39</b> <span>classi</span></p>
+      <button type="button" class="link link--reset" id="reset" hidden><span data-i18n="f.reset">Azzera i filtri</span></button>
+      <p class="filters__note" data-i18n="f.note">Le classi «aperte a tutti» compaiono con qualsiasi livello.</p>
+    </div>
+  </div>
+
+  <div class="board" id="board" data-day="all">
+<!--BOARD:START-->
+<section class="day" data-day="lun" aria-labelledby="day-lun"><h3 class="day__head" id="day-lun"><span class="day__name">Lunedì</span><span class="day__today" hidden>Oggi</span><span class="day__count" aria-hidden="true">07</span></h3><ol class="day__list"><li class="slot" data-id="lun-0630" data-type="forza" data-level="base" data-day="lun"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">06:30</span><span class="slot__main"><span class="slot__name">Ferro Base</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-forza"></use></svg>Forza<span class="slot__sep" aria-hidden="true">/</span>60′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span class="slot__level">Base</span><span class="slot__coach">con Luca</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="lun-0730" data-type="motore" data-level="all" data-day="lun"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">07:30</span><span class="slot__main"><span class="slot__name">Motore 45</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-motore"></use></svg>Motore<span class="slot__sep" aria-hidden="true">/</span>45′</span></span><span class="slot__side"><span class="lvl lvl--all" aria-hidden="true"><i></i><i></i><i></i></span><span class="slot__level">Aperta a tutti</span><span class="slot__coach">con Marta</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="lun-1245" data-type="mobilita" data-level="all" data-day="lun"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">12:45</span><span class="slot__main"><span class="slot__name">Sblocco</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mobilita"></use></svg>Mobilità<span class="slot__sep" aria-hidden="true">/</span>45′</span></span><span class="slot__side"><span class="lvl lvl--all" aria-hidden="true"><i></i><i></i><i></i></span><span class="slot__level">Aperta a tutti</span><span class="slot__coach">con Luca</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="lun-1800" data-type="boxe" data-level="base" data-day="lun"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">18:00</span><span class="slot__main"><span class="slot__name">Guantoni Base</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-boxe"></use></svg>Boxe<span class="slot__sep" aria-hidden="true">/</span>50′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span class="slot__level">Base</span><span class="slot__coach">con Dario</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="lun-1830" data-type="forza" data-level="inter" data-day="lun"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">18:30</span><span class="slot__main"><span class="slot__name">Ferro</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-forza"></use></svg>Forza<span class="slot__sep" aria-hidden="true">/</span>60′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="slot__level">Intermedio</span><span class="slot__coach">con Irene</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="lun-1930" data-type="motore" data-level="inter" data-day="lun"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">19:30</span><span class="slot__main"><span class="slot__name">Motore Lungo</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-motore"></use></svg>Motore<span class="slot__sep" aria-hidden="true">/</span>60′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="slot__level">Intermedio</span><span class="slot__coach">con Marta</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="lun-2015" data-type="boxe" data-level="avanz" data-day="lun"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">20:15</span><span class="slot__main"><span class="slot__name">Round 12</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-boxe"></use></svg>Boxe<span class="slot__sep" aria-hidden="true">/</span>60′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="slot__level">Avanzato</span><span class="slot__coach">con Dario</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li></ol><p class="day__empty" hidden>Nessuna classe con questi filtri</p></section>
+<section class="day" data-day="mar" aria-labelledby="day-mar"><h3 class="day__head" id="day-mar"><span class="day__name">Martedì</span><span class="day__today" hidden>Oggi</span><span class="day__count" aria-hidden="true">07</span></h3><ol class="day__list"><li class="slot" data-id="mar-0630" data-type="corsa" data-level="base" data-day="mar"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">06:30</span><span class="slot__main"><span class="slot__name">Yard Run Tecnica</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-corsa"></use></svg>Corsa<span class="slot__sep" aria-hidden="true">/</span>50′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span class="slot__level">Base</span><span class="slot__coach">con Marta</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="mar-0730" data-type="forza" data-level="base" data-day="mar"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">07:30</span><span class="slot__main"><span class="slot__name">Ferro Base</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-forza"></use></svg>Forza<span class="slot__sep" aria-hidden="true">/</span>60′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span class="slot__level">Base</span><span class="slot__coach">con Luca</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="mar-1245" data-type="motore" data-level="all" data-day="mar"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">12:45</span><span class="slot__main"><span class="slot__name">Motore 45</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-motore"></use></svg>Motore<span class="slot__sep" aria-hidden="true">/</span>45′</span></span><span class="slot__side"><span class="lvl lvl--all" aria-hidden="true"><i></i><i></i><i></i></span><span class="slot__level">Aperta a tutti</span><span class="slot__coach">con Marta</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="mar-1800" data-type="forza" data-level="avanz" data-day="mar"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">18:00</span><span class="slot__main"><span class="slot__name">Ferro Pesante</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-forza"></use></svg>Forza<span class="slot__sep" aria-hidden="true">/</span>75′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="slot__level">Avanzato</span><span class="slot__coach">con Irene</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="mar-1830" data-type="boxe" data-level="inter" data-day="mar"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">18:30</span><span class="slot__main"><span class="slot__name">Sacco &amp; Colpitori</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-boxe"></use></svg>Boxe<span class="slot__sep" aria-hidden="true">/</span>50′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="slot__level">Intermedio</span><span class="slot__coach">con Dario</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="mar-1930" data-type="mobilita" data-level="all" data-day="mar"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">19:30</span><span class="slot__main"><span class="slot__name">Sblocco</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mobilita"></use></svg>Mobilità<span class="slot__sep" aria-hidden="true">/</span>45′</span></span><span class="slot__side"><span class="lvl lvl--all" aria-hidden="true"><i></i><i></i><i></i></span><span class="slot__level">Aperta a tutti</span><span class="slot__coach">con Luca</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="mar-2000" data-type="corsa" data-level="inter" data-day="mar"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">20:00</span><span class="slot__main"><span class="slot__name">Ripetute</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-corsa"></use></svg>Corsa<span class="slot__sep" aria-hidden="true">/</span>50′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="slot__level">Intermedio</span><span class="slot__coach">con Marta</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li></ol><p class="day__empty" hidden>Nessuna classe con questi filtri</p></section>
+<section class="day" data-day="mer" aria-labelledby="day-mer"><h3 class="day__head" id="day-mer"><span class="day__name">Mercoledì</span><span class="day__today" hidden>Oggi</span><span class="day__count" aria-hidden="true">07</span></h3><ol class="day__list"><li class="slot" data-id="mer-0630" data-type="motore" data-level="all" data-day="mer"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">06:30</span><span class="slot__main"><span class="slot__name">Motore 45</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-motore"></use></svg>Motore<span class="slot__sep" aria-hidden="true">/</span>45′</span></span><span class="slot__side"><span class="lvl lvl--all" aria-hidden="true"><i></i><i></i><i></i></span><span class="slot__level">Aperta a tutti</span><span class="slot__coach">con Marta</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="mer-0730" data-type="forza" data-level="inter" data-day="mer"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">07:30</span><span class="slot__main"><span class="slot__name">Ferro</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-forza"></use></svg>Forza<span class="slot__sep" aria-hidden="true">/</span>60′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="slot__level">Intermedio</span><span class="slot__coach">con Irene</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="mer-1245" data-type="boxe" data-level="base" data-day="mer"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">12:45</span><span class="slot__main"><span class="slot__name">Guantoni Base</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-boxe"></use></svg>Boxe<span class="slot__sep" aria-hidden="true">/</span>50′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span class="slot__level">Base</span><span class="slot__coach">con Dario</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="mer-1800" data-type="corsa" data-level="base" data-day="mer"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">18:00</span><span class="slot__main"><span class="slot__name">Yard Run Tecnica</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-corsa"></use></svg>Corsa<span class="slot__sep" aria-hidden="true">/</span>50′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span class="slot__level">Base</span><span class="slot__coach">con Marta</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="mer-1830" data-type="motore" data-level="avanz" data-day="mer"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">18:30</span><span class="slot__main"><span class="slot__name">Slitta &amp; Corde</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-motore"></use></svg>Motore<span class="slot__sep" aria-hidden="true">/</span>45′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="slot__level">Avanzato</span><span class="slot__coach">con Marta</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="mer-1930" data-type="forza" data-level="base" data-day="mer"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">19:30</span><span class="slot__main"><span class="slot__name">Ferro Base</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-forza"></use></svg>Forza<span class="slot__sep" aria-hidden="true">/</span>60′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span class="slot__level">Base</span><span class="slot__coach">con Luca</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="mer-2015" data-type="mobilita" data-level="inter" data-day="mer"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">20:15</span><span class="slot__main"><span class="slot__name">Mobilità Profonda</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mobilita"></use></svg>Mobilità<span class="slot__sep" aria-hidden="true">/</span>60′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="slot__level">Intermedio</span><span class="slot__coach">con Luca</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li></ol><p class="day__empty" hidden>Nessuna classe con questi filtri</p></section>
+<section class="day" data-day="gio" aria-labelledby="day-gio"><h3 class="day__head" id="day-gio"><span class="day__name">Giovedì</span><span class="day__today" hidden>Oggi</span><span class="day__count" aria-hidden="true">07</span></h3><ol class="day__list"><li class="slot" data-id="gio-0630" data-type="forza" data-level="inter" data-day="gio"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">06:30</span><span class="slot__main"><span class="slot__name">Ferro</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-forza"></use></svg>Forza<span class="slot__sep" aria-hidden="true">/</span>60′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="slot__level">Intermedio</span><span class="slot__coach">con Irene</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="gio-0730" data-type="mobilita" data-level="all" data-day="gio"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">07:30</span><span class="slot__main"><span class="slot__name">Sblocco</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mobilita"></use></svg>Mobilità<span class="slot__sep" aria-hidden="true">/</span>45′</span></span><span class="slot__side"><span class="lvl lvl--all" aria-hidden="true"><i></i><i></i><i></i></span><span class="slot__level">Aperta a tutti</span><span class="slot__coach">con Luca</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="gio-1245" data-type="motore" data-level="all" data-day="gio"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">12:45</span><span class="slot__main"><span class="slot__name">Motore 45</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-motore"></use></svg>Motore<span class="slot__sep" aria-hidden="true">/</span>45′</span></span><span class="slot__side"><span class="lvl lvl--all" aria-hidden="true"><i></i><i></i><i></i></span><span class="slot__level">Aperta a tutti</span><span class="slot__coach">con Marta</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="gio-1800" data-type="boxe" data-level="inter" data-day="gio"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">18:00</span><span class="slot__main"><span class="slot__name">Sacco &amp; Colpitori</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-boxe"></use></svg>Boxe<span class="slot__sep" aria-hidden="true">/</span>50′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="slot__level">Intermedio</span><span class="slot__coach">con Dario</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="gio-1830" data-type="forza" data-level="avanz" data-day="gio"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">18:30</span><span class="slot__main"><span class="slot__name">Ferro Pesante</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-forza"></use></svg>Forza<span class="slot__sep" aria-hidden="true">/</span>75′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="slot__level">Avanzato</span><span class="slot__coach">con Irene</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="gio-1930" data-type="corsa" data-level="inter" data-day="gio"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">19:30</span><span class="slot__main"><span class="slot__name">Ripetute</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-corsa"></use></svg>Corsa<span class="slot__sep" aria-hidden="true">/</span>50′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="slot__level">Intermedio</span><span class="slot__coach">con Marta</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="gio-2015" data-type="boxe" data-level="base" data-day="gio"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">20:15</span><span class="slot__main"><span class="slot__name">Guantoni Base</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-boxe"></use></svg>Boxe<span class="slot__sep" aria-hidden="true">/</span>50′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span class="slot__level">Base</span><span class="slot__coach">con Dario</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li></ol><p class="day__empty" hidden>Nessuna classe con questi filtri</p></section>
+<section class="day" data-day="ven" aria-labelledby="day-ven"><h3 class="day__head" id="day-ven"><span class="day__name">Venerdì</span><span class="day__today" hidden>Oggi</span><span class="day__count" aria-hidden="true">06</span></h3><ol class="day__list"><li class="slot" data-id="ven-0630" data-type="motore" data-level="all" data-day="ven"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">06:30</span><span class="slot__main"><span class="slot__name">Motore 45</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-motore"></use></svg>Motore<span class="slot__sep" aria-hidden="true">/</span>45′</span></span><span class="slot__side"><span class="lvl lvl--all" aria-hidden="true"><i></i><i></i><i></i></span><span class="slot__level">Aperta a tutti</span><span class="slot__coach">con Marta</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="ven-0730" data-type="forza" data-level="base" data-day="ven"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">07:30</span><span class="slot__main"><span class="slot__name">Ferro Base</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-forza"></use></svg>Forza<span class="slot__sep" aria-hidden="true">/</span>60′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span class="slot__level">Base</span><span class="slot__coach">con Luca</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="ven-1245" data-type="mobilita" data-level="all" data-day="ven"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">12:45</span><span class="slot__main"><span class="slot__name">Sblocco</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mobilita"></use></svg>Mobilità<span class="slot__sep" aria-hidden="true">/</span>45′</span></span><span class="slot__side"><span class="lvl lvl--all" aria-hidden="true"><i></i><i></i><i></i></span><span class="slot__level">Aperta a tutti</span><span class="slot__coach">con Luca</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="ven-1730" data-type="boxe" data-level="avanz" data-day="ven"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">17:30</span><span class="slot__main"><span class="slot__name">Round 12</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-boxe"></use></svg>Boxe<span class="slot__sep" aria-hidden="true">/</span>60′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="slot__level">Avanzato</span><span class="slot__coach">con Dario</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="ven-1830" data-type="forza" data-level="inter" data-day="ven"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">18:30</span><span class="slot__main"><span class="slot__name">Ferro</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-forza"></use></svg>Forza<span class="slot__sep" aria-hidden="true">/</span>60′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="slot__level">Intermedio</span><span class="slot__coach">con Irene</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="ven-1930" data-type="motore" data-level="inter" data-day="ven"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">19:30</span><span class="slot__main"><span class="slot__name">Motore Lungo</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-motore"></use></svg>Motore<span class="slot__sep" aria-hidden="true">/</span>60′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="slot__level">Intermedio</span><span class="slot__coach">con Marta</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li></ol><p class="day__empty" hidden>Nessuna classe con questi filtri</p></section>
+<section class="day" data-day="sab" aria-labelledby="day-sab"><h3 class="day__head" id="day-sab"><span class="day__name">Sabato</span><span class="day__today" hidden>Oggi</span><span class="day__count" aria-hidden="true">05</span></h3><ol class="day__list"><li class="slot" data-id="sab-0900" data-type="corsa" data-level="all" data-day="sab"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">09:00</span><span class="slot__main"><span class="slot__name">Lungo del Sabato</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-corsa"></use></svg>Corsa<span class="slot__sep" aria-hidden="true">/</span>75′</span></span><span class="slot__side"><span class="lvl lvl--all" aria-hidden="true"><i></i><i></i><i></i></span><span class="slot__level">Aperta a tutti</span><span class="slot__coach">con Marta</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="sab-0930" data-type="forza" data-level="base" data-day="sab"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">09:30</span><span class="slot__main"><span class="slot__name">Ferro Base</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-forza"></use></svg>Forza<span class="slot__sep" aria-hidden="true">/</span>60′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span class="slot__level">Base</span><span class="slot__coach">con Luca</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="sab-1030" data-type="motore" data-level="all" data-day="sab"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">10:30</span><span class="slot__main"><span class="slot__name">Motore 45</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-motore"></use></svg>Motore<span class="slot__sep" aria-hidden="true">/</span>45′</span></span><span class="slot__side"><span class="lvl lvl--all" aria-hidden="true"><i></i><i></i><i></i></span><span class="slot__level">Aperta a tutti</span><span class="slot__coach">con Marta</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="sab-1100" data-type="boxe" data-level="base" data-day="sab"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">11:00</span><span class="slot__main"><span class="slot__name">Guantoni Base</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-boxe"></use></svg>Boxe<span class="slot__sep" aria-hidden="true">/</span>50′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span class="slot__level">Base</span><span class="slot__coach">con Dario</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li><li class="slot" data-id="sab-1145" data-type="mobilita" data-level="inter" data-day="sab"><button type="button" class="slot__btn" aria-haspopup="dialog"><span class="slot__time">11:45</span><span class="slot__main"><span class="slot__name">Mobilità Profonda</span><span class="slot__meta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mobilita"></use></svg>Mobilità<span class="slot__sep" aria-hidden="true">/</span>60′</span></span><span class="slot__side"><span class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="slot__level">Intermedio</span><span class="slot__coach">con Luca</span></span><svg class="slot__go" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button></li></ol><p class="day__empty" hidden>Nessuna classe con questi filtri</p></section>
+<!--BOARD:END-->
+  </div>
+  <div class="noresult" id="noresult" hidden>
+    <p class="noresult__big" data-i18n="f.none.t">Corsia vuota.</p>
+    <p data-i18n="f.none.d">Nessuna classe corrisponde a questa combinazione. Prova ad allargare livello o giorno.</p>
+    <button type="button" class="btn btn--ghost" id="reset2"><span data-i18n="f.reset">Azzera i filtri</span></button>
+  </div>
+  <p class="fineprint" data-i18n="sch.fine">Orari, nomi e disponibilità sono dati dimostrativi: Pulse Yard non esiste.</p>
+</section>
+
+<!-- 04 · COACH -->
+<section class="sec coaches" id="coach" data-lap="4" aria-labelledby="coach-title">
+  <header class="sec__head">
+    <p class="sec__no" aria-hidden="true"><b>04</b><span data-i18n="co.no">Coach</span></p>
+    <h2 class="sec__title" id="coach-title" data-i18n-html="co.title">Quattro coach.<br><em>Nessun urlo.</em></h2>
+    <p class="sec__lead" data-i18n="co.lead">Correggono a bassa voce e ricordano il tuo nome dalla seconda volta. Profili inventati per questo concept.</p>
+  </header>
+
+  <ul class="coachgrid">
+    <li class="coach">
+      <figure class="coach__fig"><img src="img/c2-420.webp" srcset="img/c2-420.webp 420w, img/c2-760.webp 760w" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 44vw, 42vw" width="760" height="952" loading="lazy" decoding="async" alt="Atleta di spalle con il bilanciere appoggiato sulle spalle" data-i18n-attr="alt:co.1.alt"></figure>
+      <div class="coach__body">
+        <p class="coach__role" data-i18n="co.1.r">Forza</p>
+        <h3 class="coach__name">Irene <span>Sala</span></h3>
+        <p class="coach__bio" data-i18n="co.1.b">Ex pesista, oggi insegna a sollevare a chi non ha mai toccato un bilanciere. Tiene un quaderno per ogni persona.</p>
+        <p class="coach__tags"><span data-i18n="co.1.t1">Ferro</span><span data-i18n="co.1.t2">Ferro Pesante</span></p>
+      </div>
+    </li>
+    <li class="coach">
+      <figure class="coach__fig"><img src="img/c3-420.webp" srcset="img/c3-420.webp 420w, img/c3-760.webp 760w" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 44vw, 42vw" width="760" height="950" loading="lazy" decoding="async" alt="Profilo di un pugile in controluce, visto di spalle" data-i18n-attr="alt:co.2.alt"></figure>
+      <div class="coach__body">
+        <p class="coach__role" data-i18n="co.2.r">Boxe</p>
+        <h3 class="coach__name">Dario <span>Conti</span></h3>
+        <p class="coach__bio" data-i18n="co.2.b">Vent’anni di palestra di quartiere. Ti fa ripetere il jab finché non suona giusto, poi passa al resto.</p>
+        <p class="coach__tags"><span data-i18n="co.2.t1">Guantoni Base</span><span>Round 12</span></p>
+      </div>
+    </li>
+    <li class="coach">
+      <figure class="coach__fig"><img src="img/c4-420.webp" srcset="img/c4-420.webp 420w, img/c4-760.webp 760w" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 44vw, 42vw" width="760" height="952" loading="lazy" decoding="async" alt="Atleta in penombra che spinge un manubrio in avanti" data-i18n-attr="alt:co.3.alt"></figure>
+      <div class="coach__body">
+        <p class="coach__role" data-i18n="co.3.r">Motore · Corsa</p>
+        <h3 class="coach__name">Marta <span>Rinaldi</span></h3>
+        <p class="coach__bio" data-i18n="co.3.b">Mezzofondista, cronometro sempre al collo. Divide i gruppi per passo e chiude lei la fila.</p>
+        <p class="coach__tags"><span data-i18n="co.3.t1">Motore 45</span><span data-i18n="co.3.t2">Ripetute</span></p>
+      </div>
+    </li>
+    <li class="coach">
+      <figure class="coach__fig"><img src="img/c1-420.webp" srcset="img/c1-420.webp 420w, img/c1-760.webp 760w" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 44vw, 42vw" width="760" height="950" loading="lazy" decoding="async" alt="Coach a braccia conserte in maglia tecnica, inquadrato dal mento in giù" data-i18n-attr="alt:co.4.alt"></figure>
+      <div class="coach__body">
+        <p class="coach__role" data-i18n="co.4.r">Mobilità · Personal</p>
+        <h3 class="coach__name">Luca <span>Ferri</span></h3>
+        <p class="coach__bio" data-i18n="co.4.b">Ha fondato il cortile. Segue le sessioni individuali e la classe più lenta dell’orario.</p>
+        <p class="coach__tags"><span data-i18n="co.4.t1">Sblocco</span><span>Personal 1:1</span></p>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<div class="track track--flip" data-track aria-hidden="true">
+  <svg viewBox="0 0 1440 200" preserveAspectRatio="none" focusable="false">
+    <path class="track__lane" d="M-10,22 C 380,22 420,132 720,132 S 1060,22 1450,22"/>
+    <path class="track__lane" d="M-10,38 C 380,38 420,148 720,148 S 1060,38 1450,38"/>
+    <path class="track__lane" d="M-10,54 C 380,54 420,164 720,164 S 1060,54 1450,54"/>
+    <path class="track__lane" d="M-10,70 C 380,70 420,180 720,180 S 1060,70 1450,70"/>
+    <path class="track__run" pathLength="1" d="M-10,46 C 380,46 420,156 720,156 S 1060,46 1450,46"/>
+  </svg>
+  <span class="track__dot"></span>
+  <span class="track__label track__label--a">04 → 05</span>
+</div>
+
+<!-- 05 · ABBONAMENTI + PROVA -->
+<section class="join" id="abbonamenti" data-lap="5" aria-labelledby="join-title">
+  <div class="join__inner">
+    <header class="sec__head sec__head--dark">
+      <p class="sec__no" aria-hidden="true"><b>05</b><span data-i18n="jo.no">Abbonamenti</span></p>
+      <h2 class="sec__title" id="join-title" data-i18n-html="jo.title">Entra dal cortile.<br><em>Poi decidi.</em></h2>
+      <p class="sec__lead" data-i18n="jo.lead">Nessuna quota d’iscrizione, nessun vincolo annuale. Prezzi di fantasia, come tutto il resto.</p>
+    </header>
+
+    <div class="join__grid">
+      <ul class="plans">
+        <li class="plan">
+          <div class="plan__head"><h3 class="plan__name" data-i18n="pl.1.n">Ingresso singolo</h3><p class="plan__price">18 €</p></div>
+          <p class="plan__desc" data-i18n="pl.1.d">Una classe a scelta, quando vuoi. Prenoti fino a un’ora prima.</p>
+        </li>
+        <li class="plan">
+          <div class="plan__head"><h3 class="plan__name" data-i18n="pl.2.n">Carnet 10</h3><p class="plan__price">150 €</p></div>
+          <p class="plan__desc" data-i18n="pl.2.d">Dieci ingressi da usare in quattro mesi, su qualsiasi disciplina.</p>
+        </li>
+        <li class="plan plan--main">
+          <div class="plan__head"><h3 class="plan__name" data-i18n="pl.3.n">Yard illimitato</h3><p class="plan__price">119 € <small data-i18n="pl.month">/ mese</small></p></div>
+          <p class="plan__desc" data-i18n="pl.3.d">Tutte le classi, prenotazione aperta sette giorni prima, disdetta mensile.</p>
+          <p class="plan__flag" data-i18n="pl.3.f">La formula più scelta nel nostro mondo immaginario</p>
+        </li>
+        <li class="plan">
+          <div class="plan__head"><h3 class="plan__name">Personal 1:1</h3><p class="plan__price"><small data-i18n="pl.from">da</small> 55 €</p></div>
+          <p class="plan__desc" data-i18n="pl.4.d">Sessione individuale da sessanta minuti. Pacchetti da cinque e da dieci.</p>
+        </li>
+      </ul>
+
+      <div class="trial" id="prova">
+        <div class="trial__bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <form class="trial__form" id="trialForm" novalidate>
+          <h3 class="trial__title" data-i18n="tr.title">Sessione di prova</h3>
+          <p class="trial__lead" data-i18n="tr.lead">Una classe gratuita, senza impegno. Questo modulo è una dimostrazione: nulla viene inviato.</p>
+
+          <div class="field">
+            <label for="t-name" data-i18n="tr.name">Nome</label>
+            <input id="t-name" name="name" type="text" autocomplete="given-name" required maxlength="40" aria-describedby="t-name-e">
+            <p class="field__err" id="t-name-e" hidden></p>
+          </div>
+          <div class="field">
+            <label for="t-email">Email</label>
+            <input id="t-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="80" aria-describedby="t-email-e">
+            <p class="field__err" id="t-email-e" hidden></p>
+          </div>
+          <div class="field">
+            <label for="t-class" data-i18n="tr.class">Classe</label>
+            <div class="selectwrap">
+              <select id="t-class" name="class" required aria-describedby="t-class-e">
+<!--OPTIONS:START-->
+<option value="">Scegli una classe</option><optgroup label="Lunedì"><option value="lun-0630">Lun 06:30 · Ferro Base</option><option value="lun-0730">Lun 07:30 · Motore 45</option><option value="lun-1245">Lun 12:45 · Sblocco</option><option value="lun-1800">Lun 18:00 · Guantoni Base</option><option value="lun-1830">Lun 18:30 · Ferro</option><option value="lun-1930">Lun 19:30 · Motore Lungo</option><option value="lun-2015">Lun 20:15 · Round 12</option></optgroup><optgroup label="Martedì"><option value="mar-0630">Mar 06:30 · Yard Run Tecnica</option><option value="mar-0730">Mar 07:30 · Ferro Base</option><option value="mar-1245">Mar 12:45 · Motore 45</option><option value="mar-1800">Mar 18:00 · Ferro Pesante</option><option value="mar-1830">Mar 18:30 · Sacco &amp; Colpitori</option><option value="mar-1930">Mar 19:30 · Sblocco</option><option value="mar-2000">Mar 20:00 · Ripetute</option></optgroup><optgroup label="Mercoledì"><option value="mer-0630">Mer 06:30 · Motore 45</option><option value="mer-0730">Mer 07:30 · Ferro</option><option value="mer-1245">Mer 12:45 · Guantoni Base</option><option value="mer-1800">Mer 18:00 · Yard Run Tecnica</option><option value="mer-1830">Mer 18:30 · Slitta &amp; Corde</option><option value="mer-1930">Mer 19:30 · Ferro Base</option><option value="mer-2015">Mer 20:15 · Mobilità Profonda</option></optgroup><optgroup label="Giovedì"><option value="gio-0630">Gio 06:30 · Ferro</option><option value="gio-0730">Gio 07:30 · Sblocco</option><option value="gio-1245">Gio 12:45 · Motore 45</option><option value="gio-1800">Gio 18:00 · Sacco &amp; Colpitori</option><option value="gio-1830">Gio 18:30 · Ferro Pesante</option><option value="gio-1930">Gio 19:30 · Ripetute</option><option value="gio-2015">Gio 20:15 · Guantoni Base</option></optgroup><optgroup label="Venerdì"><option value="ven-0630">Ven 06:30 · Motore 45</option><option value="ven-0730">Ven 07:30 · Ferro Base</option><option value="ven-1245">Ven 12:45 · Sblocco</option><option value="ven-1730">Ven 17:30 · Round 12</option><option value="ven-1830">Ven 18:30 · Ferro</option><option value="ven-1930">Ven 19:30 · Motore Lungo</option></optgroup><optgroup label="Sabato"><option value="sab-0900">Sab 09:00 · Lungo del Sabato</option><option value="sab-0930">Sab 09:30 · Ferro Base</option><option value="sab-1030">Sab 10:30 · Motore 45</option><option value="sab-1100">Sab 11:00 · Guantoni Base</option><option value="sab-1145">Sab 11:45 · Mobilità Profonda</option></optgroup>
+<!--OPTIONS:END-->
+              </select>
+            </div>
+            <p class="field__err" id="t-class-e" hidden></p>
+          </div>
+          <fieldset class="field field--radio">
+            <legend data-i18n="tr.exp">Quanto ti alleni oggi?</legend>
+            <div class="radios">
+              <label><input type="radio" name="exp" value="mai" checked><span data-i18n="tr.exp1">Quasi mai</span></label>
+              <label><input type="radio" name="exp" value="tanto"><span data-i18n="tr.exp2">Ogni tanto</span></label>
+              <label><input type="radio" name="exp" value="spesso"><span data-i18n="tr.exp3">Ogni settimana</span></label>
+            </div>
+          </fieldset>
+          <button type="submit" class="btn btn--lime btn--full"><span data-i18n="tr.submit">Riserva il mio posto</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button>
+          <p class="trial__fine" data-i18n="tr.fine">Demo locale: i dati restano in questa pagina e spariscono al ricaricamento.</p>
+        </form>
+
+        <div class="bib" id="bib" hidden tabindex="-1" aria-labelledby="bib-title">
+          <p class="bib__top"><span data-i18n="bib.top">Pettorale di prova</span><span>Pulse Yard</span></p>
+          <p class="bib__num" id="bibNum" aria-hidden="true">008</p>
+          <h3 class="bib__title" id="bib-title"><span data-i18n="bib.hi">Ci siamo,</span> <span id="bibName"></span>.</h3>
+          <dl class="bib__list">
+            <div><dt data-i18n="tr.class">Classe</dt><dd id="bibClass"></dd></div>
+            <div><dt data-i18n="bib.when">Quando</dt><dd id="bibWhen"></dd></div>
+            <div><dt data-i18n="bib.where">Dove</dt><dd id="bibWhere"></dd></div>
+          </dl>
+          <p class="bib__note"><strong data-i18n="bib.note1">Questa è una demo: nessuna prenotazione è stata inviata né salvata.</strong> <span data-i18n="bib.note2">In un sito reale qui arriverebbero la conferma via email e il promemoria il giorno prima.</span></p>
+          <button type="button" class="btn btn--dark" id="bibReset"><span data-i18n="bib.reset">Ricomincia</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot__word" aria-hidden="true">Pulse Yard</p>
+  <div class="foot__grid">
+    <div>
+      <h2 class="foot__h" data-i18n="ft.where">Dove</h2>
+      <p data-i18n-html="ft.addr">Via del Cortile 8, Milano<br>ingresso dal portone verde<br><small>(indirizzo inventato)</small></p>
+    </div>
+    <div>
+      <h2 class="foot__h" data-i18n="ft.hours">Orari</h2>
+      <p data-i18n-html="ft.hrs">Lun–Ven 06:15–21:30<br>Sabato 08:30–13:00<br>Domenica: si riposa</p>
+    </div>
+    <div>
+      <h2 class="foot__h" data-i18n="ft.nav">Sezioni</h2>
+      <ul class="foot__nav">
+        <li><a href="#programmi" data-i18n="nav.programs">Programmi</a></li>
+        <li><a href="#orario" data-i18n="nav.schedule">Orario</a></li>
+        <li><a href="#coach" data-i18n="nav.coaches">Coach</a></li>
+        <li><a href="#abbonamenti" data-i18n="nav.plans">Abbonamenti</a></li>
+      </ul>
+    </div>
+    <div class="foot__concept">
+      <h2 class="foot__h" data-i18n="ft.concept">Concept</h2>
+      <p data-i18n-html="ft.ctext">Pulse Yard è un progetto dimostrativo di <a href="/lab">Made by Paolo</a>. Studio, persone, prezzi e orari non esistono; moduli e prenotazioni non inviano nulla.</p>
+      <p class="foot__credits" data-i18n="ft.credits">Fotografie da Unsplash (Licenza Unsplash), convertite in bianco e nero.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Dettaglio classe -->
+<dialog class="drawer" id="drawer" aria-labelledby="dr-name">
+  <div class="drawer__panel">
+    <div class="drawer__top">
+      <p class="drawer__type"><svg class="ico" aria-hidden="true" focusable="false"><use id="dr-ico" href="#i-forza"></use></svg><span id="dr-type"></span></p>
+      <button type="button" class="drawer__close" id="dr-close" aria-label="Chiudi il dettaglio" data-i18n-attr="aria-label:dr.close"><svg aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button>
+    </div>
+    <p class="drawer__day" id="dr-day"></p>
+    <p class="drawer__time"><span id="dr-start"></span><i aria-hidden="true"></i><span id="dr-end"></span></p>
+    <h2 class="drawer__name" id="dr-name" tabindex="-1"></h2>
+    <p class="drawer__desc" id="dr-desc"></p>
+    <dl class="drawer__list">
+      <div><dt data-i18n="dr.dur">Durata</dt><dd id="dr-dur"></dd></div>
+      <div><dt data-i18n="f.level">Livello</dt><dd id="dr-level"></dd></div>
+      <div><dt>Coach</dt><dd id="dr-coach"></dd></div>
+      <div><dt data-i18n="bib.where">Dove</dt><dd id="dr-area"></dd></div>
+      <div><dt data-i18n="dr.bring">Cosa portare</dt><dd id="dr-bring"></dd></div>
+      <div><dt data-i18n="dr.spots">Posti</dt><dd><span id="dr-spots"></span><span class="meter" aria-hidden="true"><i id="dr-meter"></i></span></dd></div>
+    </dl>
+    <div class="drawer__foot">
+      <button type="button" class="btn btn--lime btn--full" id="dr-book"><span data-i18n="dr.book">Prova questa classe</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button>
+      <p class="drawer__fine" data-i18n="dr.fine">Disponibilità dimostrativa, non aggiornata in tempo reale.</p>
+    </div>
+  </div>
+</dialog>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

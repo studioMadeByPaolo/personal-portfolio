@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Materia — Concept di ristorante fine dining · Made by Paolo</title>
+<meta name="description" content="Materia è un concept di design per un ristorante fine dining immaginario: un percorso di degustazione raccontato dalla materia prima al piatto, con un piatto 3D che si scompone nei suoi ingredienti. Progetto dimostrativo di Made by Paolo.">
+<meta name="theme-color" content="#F5F0E6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Materia — Concept di ristorante fine dining">
+<meta property="og:description" content="Un percorso di degustazione raccontato dalla materia prima al piatto. Concept dimostrativo di Made by Paolo: il ristorante non esiste.">
+<meta property="og:image" content="img/og-materia.jpg">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="fonts/shippori-mincho-400-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/instrument-sans-latin.woff2" crossorigin>
+<link rel="preload" as="image" href="img/plate-inverno.webp" fetchpriority="high">
+<link rel="stylesheet" href="css/materia.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content">Vai al contenuto</a>
+
+<header class="top" id="top-bar">
+  <a class="mark" href="#top" aria-label="Materia — inizio pagina">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="9.2" cy="13.2" r="3.1" fill="currentColor"/></svg>
+    <span>materia</span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Sezioni">
+    <a href="#composizione" data-en="Composition">Composizione</a>
+    <a href="#percorso" data-en="Tasting menu">Percorso</a>
+    <a href="#filosofia" data-en="Philosophy">Filosofia</a>
+    <a href="#sala" data-en="Private room">Sala privata</a>
+    <a href="#info" data-en="Information">Informazioni</a>
+  </nav>
+  <div class="top-tools">
+    <button class="lang" type="button" id="lang" aria-label="Switch to English" data-en-aria-label="Passa all'italiano"><span class="on">IT</span><span aria-hidden="true">/</span><span>EN</span></button>
+    <a class="book" href="#prenota" data-en="Book">Prenota</a>
+    <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Apri il menu di navigazione" data-en-aria-label="Open navigation menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="opening" id="top">
+
+  <!-- 01 — Hero -->
+  <section class="hero" aria-labelledby="h-hero">
+    <p class="vert" aria-hidden="true"><span data-en="Winter · menu no. 14">Inverno · menù n. 14</span></p>
+    <div class="hero-copy">
+      <p class="eyebrow"><span data-en="Tasting table">Tavola di degustazione</span><i></i><span data-en="Twenty-four seats">Ventiquattro coperti</span></p>
+      <h1 id="h-hero"><span class="line"><span>Materia</span></span></h1>
+      <p class="lede" data-en="A tasting menu told as it is built: from the raw ingredient to the plate, one gesture at a time.">Un percorso di degustazione raccontato come viene costruito: dalla materia prima al piatto, un gesto alla volta.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#prenota"><span data-en="Book a table">Prenota un tavolo</span><svg viewBox="0 0 28 10" width="28" height="10" aria-hidden="true"><path d="M0 5h26M22 1l4 4-4 4" fill="none" stroke="currentColor"/></svg></a>
+        <a class="link" href="#composizione" data-en="See how the dish is composed">Guarda come nasce il piatto</a>
+      </div>
+    </div>
+    <dl class="hero-meta">
+      <div><dt data-en="On the plate">Nel piatto</dt><dd id="dish-name">Capasanta, zafferano, oliva</dd></div>
+      <div><dt data-en="Tasting menu">Percorso</dt><dd data-en="Seven courses · € 165">Sette passaggi · € 165</dd></div>
+      <div><dt data-en="Open">Aperto</dt><dd data-en="Wed – Sun">Mer – Dom</dd></div>
+    </dl>
+  </section>
+
+  <!-- The plate: one stage shared by hero and composition -->
+  <div class="stage" id="stage">
+    <div class="stage-inner">
+      <figure class="plate" id="plate-figure">
+        <img class="poster poster-a" id="poster-a" src="img/plate-inverno.webp" width="1200" height="1200" alt="Piatto di stagione: tre capesante scottate su crema di zafferano, perle di olio d'oliva, acetosella e una cialda di riso, su un piatto in gres grafite." data-en-alt="Seasonal dish: three seared scallops on saffron cream, olive oil pearls, wood sorrel and a rice wafer, on a graphite stoneware plate." fetchpriority="high" decoding="async">
+        <img class="poster poster-b" id="poster-b" alt="" width="1200" height="1200" decoding="async" hidden>
+        <canvas id="plate-canvas" aria-hidden="true"></canvas>
+        <div class="labels" id="labels" aria-hidden="true">
+          <span class="lab"><i>01</i><b></b></span><span class="lab"><i>02</i><b></b></span><span class="lab"><i>03</i><b></b></span><span class="lab"><i>04</i><b></b></span><span class="lab"><i>05</i><b></b></span>
+        </div>
+      </figure>
+      <div class="stage-ui">
+        <div class="seasons" role="group" aria-label="Piatto di stagione" data-en-aria-label="Seasonal dish">
+          <button type="button" class="js-season" data-season="inverno" aria-pressed="true" data-en="Winter">Inverno</button>
+          <button type="button" class="js-season" data-season="primavera" aria-pressed="false" data-en="Spring">Primavera</button>
+          <button type="button" class="js-season" data-season="autunno" aria-pressed="false" data-en="Autumn">Autunno</button>
+        </div>
+        <div class="stage-tools">
+          <button type="button" id="explode" aria-pressed="false"><span data-en="Take apart">Scomponi</span></button>
+          <button type="button" id="pause" aria-pressed="false" hidden><span data-en="Pause">Pausa</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 — Composition -->
+  <section class="comp" id="composizione" aria-labelledby="h-comp">
+    <header class="sec-head">
+      <p class="num">02</p>
+      <h2 id="h-comp"><span class="line"><span data-en="Composition">Composizione</span></span></h2>
+      <p class="intro" data-en="A dish is a small architecture. Scroll and it comes apart, from the base to the last thing laid on top; then it settles back, ready for the table.">Un piatto è una piccola architettura. Scorrendo si scompone, dalla base all'ultima cosa posata; poi torna insieme, pronto per la tavola.</p>
+    </header>
+
+    <div class="swap">
+      <ol class="parts is-active" data-season="inverno" data-dish="Capasanta, zafferano, oliva" data-dish-en="Scallop, saffron, olive" data-vert="Inverno · menù n. 14" data-vert-en="Winter · menu no. 14">
+        <li data-short="Zafferano" data-short-en="Saffron"><span class="n">01</span><h3 data-en="Saffron">Zafferano</h3><p class="from" data-en="Navelli plateau, hand-picked threads">Piana di Navelli, pistilli raccolti a mano</p><p data-en="A warm cream of whole threads, whisked with a light fish stock and mountain butter. It is the floor everything else stands on.">Crema tiepida di pistilli interi, montata con un fumetto leggero e burro d'alpeggio. È il pavimento su cui poggia tutto il resto.</p></li>
+        <li data-short="Capasanta" data-short-en="Scallop"><span class="n">02</span><h3 data-en="Scallop">Capasanta</h3><p class="from" data-en="Upper Adriatic, diver-caught">Alto Adriatico, pesca subacquea</p><p data-en="Seared on one side only, in a very hot iron pan: a dark crust above, a heart that stays barely translucent.">Scottata da un solo lato, su ferro molto caldo: sopra una crosta scura, dentro un cuore che resta appena traslucido.</p></li>
+        <li data-short="Oliva" data-short-en="Olive"><span class="n">03</span><h3 data-en="Olive">Oliva</h3><p class="from" data-en="Taggiasca, western Liguria">Taggiasca, Riviera di Ponente</p><p data-en="Pearls of new-season oil. They burst cold against the warmth of the cream — the fat in the dish, in the form of a surprise.">Perle di olio nuovo. Scoppiano fredde contro il calore della crema: il grasso del piatto, in forma di sorpresa.</p></li>
+        <li data-short="Acetosella" data-short-en="Wood sorrel"><span class="n">04</span><h3 data-en="Wood sorrel">Acetosella</h3><p class="from" data-en="Picked in the morning, from the garden behind the kitchen">Raccolta al mattino, nell'orto dietro la cucina</p><p data-en="Small, sharp leaves. A point of acidity that reopens the palate between one bite and the next.">Foglie piccole e acide. Una punta di freschezza che riapre il palato tra un boccone e l'altro.</p></li>
+        <li data-short="Riso" data-short-en="Rice"><span class="n">05</span><h3 data-en="Rice">Riso</h3><p class="from" data-en="Carnaroli from the Baraggia, overcooked on purpose">Carnaroli di Baraggia, stracotto apposta</p><p data-en="A puffed wafer, thin as lace. The last thing to be laid down and the first to break.">Una cialda soffiata, sottile come un pizzo. L'ultima cosa che si posa e la prima che si rompe.</p></li>
+      </ol>
+
+      <ol class="parts" data-season="primavera" data-dish="Piselli, ricotta, menta" data-dish-en="Peas, ricotta, mint" data-vert="Primavera · menù n. 15" data-vert-en="Spring · menu no. 15">
+        <li data-short="Piselli" data-short-en="Peas"><span class="n">01</span><h3 data-en="Pea velouté">Vellutata di piselli</h3><p class="from" data-en="Pods and peas, from the garden">Baccelli e piselli, dall'orto</p><p data-en="Served cold, bound with new oil only. The pods give the colour, the peas the sweetness.">Servita fredda, legata solo con olio nuovo. I baccelli danno il colore, i piselli la dolcezza.</p></li>
+        <li data-short="Ricotta" data-short-en="Ricotta"><span class="n">02</span><h3 data-en="Sheep's ricotta">Ricotta di pecora</h3><p class="from" data-en="Apennine pastures, drained overnight">Pascoli d'Appennino, sgocciolata una notte</p><p data-en="Shaped with a spoon at the last moment. Dense, milky, barely salted.">Lavorata a cucchiaio all'ultimo momento. Densa, lattica, appena salata.</p></li>
+        <li data-short="Piselli crudi" data-short-en="Raw peas"><span class="n">03</span><h3 data-en="Raw peas">Piselli crudi</h3><p class="from" data-en="Shelled to order">Sgranati al momento</p><p data-en="Dressed with salt and nothing else. They crunch where the velouté yields.">Conditi con il sale e nient'altro. Croccano dove la vellutata cede.</p></li>
+        <li data-short="Menta" data-short-en="Mint"><span class="n">04</span><h3 data-en="Mint and marigold">Menta e calendula</h3><p class="from" data-en="Young leaves and petals">Foglie giovani e petali</p><p data-en="The scent arrives before the taste: that is their whole job.">Il profumo arriva prima del gusto: è tutto il loro mestiere.</p></li>
+        <li data-short="Pane" data-short-en="Bread"><span class="n">05</span><h3 data-en="Bread">Pane</h3><p class="from" data-en="Sourdough, six years old">Lievito madre, sei anni di vita</p><p data-en="A wafer of yesterday's loaf, toasted in clarified butter until it rings.">Una cialda del pane di ieri, tostata nel burro chiarificato finché non suona.</p></li>
+      </ol>
+
+      <ol class="parts" data-season="autunno" data-dish="Zucca, nocciola, salvia" data-dish-en="Pumpkin, hazelnut, sage" data-vert="Autunno · menù n. 13" data-vert-en="Autumn · menu no. 13">
+        <li data-short="Burro nocciola" data-short-en="Brown butter"><span class="n">01</span><h3 data-en="Brown butter">Burro nocciola</h3><p class="from" data-en="Delica pumpkin and its own butter">Zucca delica e il suo burro</p><p data-en="A cream of pumpkin whisked with butter taken to hazelnut colour. Sweet, round, slightly smoky.">Crema di zucca montata con burro portato al color nocciola. Dolce, rotonda, appena affumicata.</p></li>
+        <li data-short="Zucca" data-short-en="Pumpkin"><span class="n">02</span><h3 data-en="Pumpkin">Zucca</h3><p class="from" data-en="Mantua plain, roasted for three hours">Pianura mantovana, tre ore di forno</p><p data-en="A fondant roasted slowly and burnt on the surface, so that the bitter keeps the sweet in check.">Un fondente arrostito lentamente e bruciato in superficie, perché l'amaro tenga a bada il dolce.</p></li>
+        <li data-short="Nocciola" data-short-en="Hazelnut"><span class="n">03</span><h3 data-en="Hazelnut">Nocciola</h3><p class="from" data-en="Tonda Gentile, Langhe">Tonda gentile, Langhe</p><p data-en="Toasted whole and then crumbled: the same ingredient twice, once to bite and once to scatter.">Tostata intera e poi sbriciolata: la stessa materia due volte, una da mordere e una da spargere.</p></li>
+        <li data-short="Salvia" data-short-en="Sage"><span class="n">04</span><h3 data-en="Sage">Salvia</h3><p class="from" data-en="Fried for an instant">Fritta per un istante</p><p data-en="Crisp, almost bitter. It smells of the kitchen at home, and it is there on purpose.">Croccante, quasi amara. Profuma di cucina di casa, ed è lì apposta.</p></li>
+        <li data-short="Grano saraceno" data-short-en="Buckwheat"><span class="n">05</span><h3 data-en="Buckwheat">Grano saraceno</h3><p class="from" data-en="Valtellina, stone-ground">Valtellina, macinato a pietra</p><p data-en="A dark wafer toasted to the limit. It closes the dish with a dry, earthy note.">Una cialda scura, tostata fino al limite. Chiude il piatto con una nota asciutta, di terra.</p></li>
+      </ol>
+    </div>
+    <div class="comp-end"><p class="big" data-en="Five elements. Then it is laid down, and left alone.">Cinque elementi. Poi si posa, e lo si lascia stare.</p><a class="link" href="#prenota" data-en="Taste it at the table — book">Assaggialo a tavola — prenota</a></div>
+  </section>
+</div>
+
+<!-- 03 — Tasting experience -->
+<section class="menu" id="percorso" aria-labelledby="h-menu">
+  <div class="menu-side">
+    <p class="num">03</p>
+    <h2 id="h-menu"><span class="line"><span data-en="The tasting">Il percorso</span></span></h2>
+    <p class="intro" data-en="One menu, for the whole table, rewritten at every change of season. Below is a sample: the market decides the rest.">Un solo menù, per tutto il tavolo, riscritto a ogni cambio di stagione. Qui sotto un esempio: il resto lo decide il mercato.</p>
+    <div class="seasons seasons-dark" role="group" aria-label="Menù di stagione" data-en-aria-label="Seasonal menu">
+      <button type="button" class="js-season" data-season="inverno" aria-pressed="true" data-en="Winter">Inverno</button>
+      <button type="button" class="js-season" data-season="primavera" aria-pressed="false" data-en="Spring">Primavera</button>
+      <button type="button" class="js-season" data-season="autunno" aria-pressed="false" data-en="Autumn">Autunno</button>
+    </div>
+    <dl class="prices">
+      <div><dt><span data-en="Materia menu">Percorso Materia</span><small data-en="Seven courses · about 2 h 40">Sette passaggi · circa 2 h 40</small></dt><dd>€ 165</dd></div>
+      <div><dt><span data-en="Short menu">Percorso breve</span><small data-en="Five courses · about 1 h 50 · lunch only">Cinque passaggi · circa 1 h 50 · solo a pranzo</small></dt><dd>€ 120</dd></div>
+      <div><dt><span data-en="Wine pairing">Abbinamento vini</span><small data-en="Six glasses, small growers">Sei calici, piccoli produttori</small></dt><dd>€ 95</dd></div>
+      <div><dt><span data-en="Alcohol-free pairing">Abbinamento senza alcol</span><small data-en="Infusions, ferments, juices">Infusi, fermentati, estratti</small></dt><dd>€ 60</dd></div>
+    </dl>
+    <p class="fine" data-en="Sample prices per person, cover and water included. A vegetarian menu is available on request when booking.">Prezzi d'esempio a persona, coperto e acqua inclusi. Su richiesta, alla prenotazione, il percorso è disponibile in versione vegetariana.</p>
+    <a class="btn btn-light" href="#prenota"><span data-en="Book the tasting">Prenota il percorso</span><svg viewBox="0 0 28 10" width="28" height="10" aria-hidden="true"><path d="M0 5h26M22 1l4 4-4 4" fill="none" stroke="currentColor"/></svg></a>
+  </div>
+
+  <div class="swap menu-lists" aria-live="polite">
+    <ol class="courses is-active" data-season="inverno" aria-label="Menù d'inverno" data-en-aria-label="Winter menu">
+      <li><span class="n">I</span><h3 data-en="Welcome">Benvenuto</h3><p data-en="burnt onion broth, rye bread, cultured butter">brodo di cipolla bruciata, pane di segale, burro acido</p></li>
+      <li><span class="n">II</span><h3 data-en="Root">Radice</h3><p data-en="salt-baked celeriac, green apple, lovage">sedano rapa al sale, mela verde, levistico</p></li>
+      <li class="signature"><span class="n">III</span><h3 data-en="Scallop">Capasanta</h3><p data-en="saffron, Taggiasca olive, puffed rice">zafferano, oliva taggiasca, riso soffiato</p><em data-en="the dish above">il piatto qui sopra</em></li>
+      <li><span class="n">IV</span><h3 data-en="Rice">Riso</h3><p data-en="Carnaroli, burnt lemon, caper powder">Carnaroli, limone bruciato, polvere di cappero</p></li>
+      <li><span class="n">V</span><h3 data-en="Pigeon">Piccione</h3><p data-en="breast and leg, chicory, juniper">petto e coscia, cicoria, ginepro</p></li>
+      <li><span class="n">VI</span><h3 data-en="Citrus">Agrume</h3><p data-en="late mandarin, goat's yoghurt, bay">mandarino tardivo, yogurt di capra, alloro</p></li>
+      <li><span class="n">VII</span><h3 data-en="Chestnut">Castagna</h3><p data-en="hay ice cream, bitter honey, salt">gelato al fieno, miele amaro, sale</p></li>
+    </ol>
+    <ol class="courses" data-season="primavera" aria-label="Menù di primavera" data-en-aria-label="Spring menu">
+      <li><span class="n">I</span><h3 data-en="Welcome">Benvenuto</h3><p data-en="green tomato water, olive oil focaccia">acqua di pomodoro verde, focaccia all'olio</p></li>
+      <li><span class="n">II</span><h3 data-en="Asparagus">Asparago</h3><p data-en="white and green, cured yolk, wild garlic">bianco e verde, tuorlo marinato, aglio orsino</p></li>
+      <li class="signature"><span class="n">III</span><h3 data-en="Peas">Piselli</h3><p data-en="sheep's ricotta, mint, bread">ricotta di pecora, menta, pane</p><em data-en="the dish above">il piatto qui sopra</em></li>
+      <li><span class="n">IV</span><h3 data-en="Bottoni">Bottoni</h3><p data-en="field herbs, sour butter, lemon">erbe di campo, burro acido, limone</p></li>
+      <li><span class="n">V</span><h3 data-en="Lamb">Agnello</h3><p data-en="saddle, ember-roasted artichoke, anchovy">sella, carciofo alla brace, acciuga</p></li>
+      <li><span class="n">VI</span><h3 data-en="Rhubarb">Rabarbaro</h3><p data-en="almond milk, pink pepper">latte di mandorla, pepe rosa</p></li>
+      <li><span class="n">VII</span><h3 data-en="Strawberry">Fragola</h3><p data-en="wild strawberries, hay panna cotta, aged vinegar">fragole di bosco, panna cotta al fieno, aceto vecchio</p></li>
+    </ol>
+    <ol class="courses" data-season="autunno" aria-label="Menù d'autunno" data-en-aria-label="Autumn menu">
+      <li><span class="n">I</span><h3 data-en="Welcome">Benvenuto</h3><p data-en="mushroom broth, spelt bread">brodo di funghi, pane al farro</p></li>
+      <li><span class="n">II</span><h3 data-en="Porcino">Porcino</h3><p data-en="raw and roasted, hazelnut, parsley">crudo e arrostito, nocciola, prezzemolo</p></li>
+      <li class="signature"><span class="n">III</span><h3 data-en="Pumpkin">Zucca</h3><p data-en="brown butter, sage, buckwheat">burro nocciola, salvia, grano saraceno</p><em data-en="the dish above">il piatto qui sopra</em></li>
+      <li><span class="n">IV</span><h3 data-en="Tortello">Tortello</h3><p data-en="chestnut, Parmigiano broth, black truffle">castagna, brodo di Parmigiano, tartufo nero</p></li>
+      <li><span class="n">V</span><h3 data-en="Venison">Cervo</h3><p data-en="loin, beetroot, fermented blueberry">lombo, rapa rossa, mirtillo fermentato</p></li>
+      <li><span class="n">VI</span><h3 data-en="Pear">Pera</h3><p data-en="hay-baked pear, goat's cheese, walnut">pera cotta nel fieno, caprino, noce</p></li>
+      <li><span class="n">VII</span><h3 data-en="Persimmon">Cachi</h3><p data-en="sorbet, bitter cocoa, new oil">sorbetto, cacao amaro, olio nuovo</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 04 — Philosophy -->
+<section class="philo" id="filosofia" aria-labelledby="h-philo">
+  <p class="num">04</p>
+  <figure class="ph ph-a reveal-mask">
+    <img src="img/chef-ritratto-640.webp" srcset="img/chef-ritratto-640.webp 640w, img/chef-ritratto-1200.webp 1200w" sizes="(min-width: 1024px) 38vw, 88vw" width="1200" height="1800" loading="lazy" decoding="async" alt="Lo chef in cucina, in camicia verde oliva e grembiule di lino chiaro, con lo sguardo abbassato sul lavoro." data-en-alt="The chef in the kitchen, in an olive green shirt and pale linen apron, looking down at his work.">
+    <figcaption data-en="In the kitchen, an hour before service.">In cucina, un'ora prima del servizio.</figcaption>
+  </figure>
+  <div class="philo-text">
+    <h2 id="h-philo"><span class="line"><span data-en="Take away,">Togliere,</span></span> <span class="line"><span data-en="until only the">finché resta</span></span> <span class="line"><span data-en="ingredient is left.">la materia.</span></span></h2>
+    <p data-en="Elia Corradi grew up between an Apennine vegetable garden and the kitchens of others. When he opened Materia he gave himself one rule: no more than five elements on a plate, and each one must be recognisable for what it is.">Elia Corradi è cresciuto tra un orto d'Appennino e le cucine degli altri. Quando ha aperto Materia si è dato una regola sola: non più di cinque elementi nel piatto, e ognuno deve restare riconoscibile per quello che è.</p>
+    <p data-en="So the work happens earlier: in choosing the grower, in waiting for the right week, in deciding what to leave out. At the pass, very little is added. Something is laid down, and it stops there.">Il lavoro, allora, si fa prima: nello scegliere chi coltiva, nell'aspettare la settimana giusta, nel decidere cosa lasciare fuori. Al passe si aggiunge pochissimo. Si posa, e ci si ferma.</p>
+    <blockquote><p data-en="“If I have to explain an ingredient, I have already cooked it too much.”">«Se devo spiegare un ingrediente, l'ho già cucinato troppo.»</p></blockquote>
+  </div>
+  <figure class="ph ph-b reveal-mask">
+    <img src="img/chef-mani-gres-640.webp" srcset="img/chef-mani-gres-640.webp 640w, img/chef-mani-gres-1200.webp 1200w" sizes="(min-width: 1024px) 26vw, 70vw" width="1200" height="1800" loading="lazy" decoding="async" alt="Le mani dello chef sfiorano una pila di ciotole in gres nero, tornite a mano." data-en-alt="The chef's hands resting on a stack of hand-thrown black stoneware bowls.">
+    <figcaption data-en="Black stoneware, thrown by hand: no two pieces alike, like no two services.">Gres nero tornito a mano: nessun pezzo è uguale all'altro, come nessun servizio.</figcaption>
+  </figure>
+</section>
+
+<!-- 05 — Private dining and booking -->
+<section class="book-sec" id="sala" aria-labelledby="h-sala">
+  <div class="sala">
+    <p class="num">05</p>
+    <h2 id="h-sala"><span class="line"><span data-en="The room">La stanza</span></span> <span class="line"><span data-en="next door">accanto</span></span></h2>
+    <p data-en="A single oak table for six to twelve guests, a door that closes, and the pass in view. The menu is agreed with the kitchen in advance, and the evening follows your pace.">Un tavolo unico in rovere per sei–dodici ospiti, una porta che si chiude e il passe a vista. Il menù si concorda prima con la cucina, e la serata segue il vostro passo.</p>
+    <ul class="facts">
+      <li><b>6 – 12</b><span data-en="guests, one table">ospiti, un solo tavolo</span></li>
+      <li><b data-en="from € 190">da € 190</b><span data-en="per person, pairing included">a persona, abbinamento incluso</span></li>
+      <li><b data-en="Lunch & dinner">Pranzo e cena</b><span data-en="on every opening day">in tutti i giorni di apertura</span></li>
+    </ul>
+    <p class="fine" data-en="To request it, tick “Private room” in the form.">Per richiederla, seleziona «Sala privata» nel modulo.</p>
+  </div>
+
+  <div class="booking" id="prenota" tabindex="-1" aria-labelledby="h-book">
+    <h2 id="h-book" class="h-sm" data-en="Book a table">Prenota un tavolo</h2>
+    <form id="book-form" novalidate>
+      <div class="row two">
+        <label class="f"><span data-en="Date">Data</span><input type="date" name="date" id="f-date" required></label>
+        <label class="f"><span data-en="Time">Orario</span>
+          <select name="time" id="f-time" required>
+            <option value="" data-en="Choose">Scegli</option>
+            <optgroup label="Pranzo · sab e dom" data-en-label="Lunch · Sat and Sun"><option>12:30</option><option>13:00</option><option>13:30</option></optgroup>
+            <optgroup label="Cena · mer – dom" data-en-label="Dinner · Wed – Sun"><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option></optgroup>
+          </select>
+        </label>
+      </div>
+      <div class="row two">
+        <div class="f f-step"><span id="l-guests" data-en="Guests">Ospiti</span>
+          <div class="stepper"><button type="button" id="g-minus" aria-label="Un ospite in meno" data-en-aria-label="One guest fewer">−</button><input type="number" name="guests" id="f-guests" min="1" max="12" value="2" inputmode="numeric" aria-labelledby="l-guests" required><button type="button" id="g-plus" aria-label="Un ospite in più" data-en-aria-label="One more guest">+</button></div>
+        </div>
+        <fieldset class="f f-radio"><legend data-en="Menu">Percorso</legend>
+          <label><input type="radio" name="menu" value="Percorso Materia" checked><span data-en="Materia · 7">Materia · 7</span></label>
+          <label><input type="radio" name="menu" value="Percorso breve"><span data-en="Short · 5">Breve · 5</span></label>
+        </fieldset>
+      </div>
+      <label class="check"><input type="checkbox" name="private" id="f-private"><span data-en="Private room (6–12 guests)">Sala privata (6–12 ospiti)</span></label>
+      <div class="row two">
+        <label class="f"><span data-en="Name">Nome e cognome</span><input type="text" name="name" id="f-name" autocomplete="name" required></label>
+        <label class="f"><span>Email</span><input type="email" name="email" id="f-email" autocomplete="email" required></label>
+      </div>
+      <label class="f"><span data-en="Allergies, intolerances, occasions (optional)">Allergie, intolleranze, ricorrenze (facoltativo)</span><textarea name="notes" id="f-notes" rows="2"></textarea></label>
+      <p class="form-msg" id="form-msg" role="alert"></p>
+      <div class="form-end">
+        <button class="btn" type="submit"><span data-en="Request the table">Richiedi il tavolo</span><svg viewBox="0 0 28 10" width="28" height="10" aria-hidden="true"><path d="M0 5h26M22 1l4 4-4 4" fill="none" stroke="currentColor"/></svg></button>
+        <p class="fine" data-en="Demo form: nothing is sent or stored.">Modulo dimostrativo: nulla viene inviato né salvato.</p>
+      </div>
+    </form>
+    <div class="done" id="book-done" hidden tabindex="-1" role="status">
+      <p class="done-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor"/><circle cx="9.2" cy="13.2" r="3.1" fill="currentColor"/></svg></p>
+      <h3 data-en="The table is set — only here, though.">Il tavolo è apparecchiato. Ma solo qui.</h3>
+      <p id="done-sum"></p>
+      <p class="done-note" data-en="This is a design concept: Materia does not exist, no request has been sent and no data has left your browser.">Questo è un concept di design: Materia non esiste, nessuna richiesta è stata inviata e nessun dato ha lasciato il tuo browser.</p>
+      <button type="button" class="link" id="book-again" data-en="Try another booking">Prova un'altra prenotazione</button>
+    </div>
+  </div>
+</section>
+
+<!-- 06 — Practical information -->
+<section class="info" id="info" aria-labelledby="h-info">
+  <p class="num">06</p>
+  <h2 id="h-info" class="h-sm" data-en="Information">Informazioni</h2>
+  <div class="info-grid">
+    <div><h3 data-en="Hours">Orari</h3>
+      <p><span data-en="Dinner, Wednesday to Sunday">Cena, da mercoledì a domenica</span><br>19:30 – 21:00</p>
+      <p><span data-en="Lunch, Saturday and Sunday">Pranzo, sabato e domenica</span><br>12:30 – 13:30</p>
+      <p data-en="Closed on Monday and Tuesday.">Chiuso lunedì e martedì.</p></div>
+    <div><h3 data-en="Where">Dove</h3>
+      <p>Corte della Fornace 4<br><span data-en="Old town, ground floor">Centro storico, piano terra</span></p>
+      <p data-en="Step-free entrance. Covered parking 200 m away.">Ingresso senza gradini. Parcheggio coperto a 200 m.</p></div>
+    <div><h3 data-en="Contact">Contatti</h3>
+      <p>tavola@materia.example<br>+39 000 000 0000</p>
+      <p data-en="The phone is answered from 10:00 to 16:00.">Al telefono rispondiamo dalle 10:00 alle 16:00.</p></div>
+    <div><h3 data-en="Good to know">Da sapere</h3>
+      <p data-en="The table is yours for the whole evening. Children are welcome at lunch; cancellations are free up to 48 hours before.">Il tavolo è vostro per tutta la sera. I bambini sono benvenuti a pranzo; la disdetta è gratuita fino a 48 ore prima.</p></div>
+  </div>
+  <aside class="allergens" aria-labelledby="h-all">
+    <h3 id="h-all" data-en="Allergens">Allergeni</h3>
+    <p data-en="Tell us about allergies and intolerances when you book: the menu is adapted course by course. Our kitchen handles all fourteen allergens listed in EU Regulation 1169/2011, so we cannot guarantee the absence of traces. The full list for each dish is available at the table.">Segnalate allergie e intolleranze al momento della prenotazione: il percorso viene adattato piatto per piatto. In cucina lavoriamo tutti i quattordici allergeni indicati dal Regolamento UE 1169/2011 e non possiamo garantire l'assenza di tracce. L'elenco completo, piatto per piatto, è disponibile al tavolo.</p>
+  </aside>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="foot-word" aria-hidden="true">materia</p>
+  <div class="foot-row">
+    <p data-en="Materia is an imaginary restaurant: address, prices, hours, people and contacts are invented, and there is no connection with any real business of the same name.">Materia è un ristorante immaginario: indirizzo, prezzi, orari, persone e contatti sono inventati, e non c'è alcun legame con attività reali dallo stesso nome.</p>
+    <p><span data-en="Photographs">Fotografie</span>: cottonbro studio / Pexels. <span data-en="Dish modelled and rendered in code.">Piatto modellato e renderizzato in codice.</span></p>
+    <p><a href="#prenota" data-en="Book a table">Prenota un tavolo</a> · <a href="/lab" data-en="Back to the Lab">Torna al Lab</a></p>
+  </div>
+</footer>
+
+<a class="concept" href="/lab"><span data-en="A concept by">Concept di</span> <b>Made by Paolo</b></a>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

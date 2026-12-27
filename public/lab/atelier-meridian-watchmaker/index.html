@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atelier Meridian — Orologeria artigianale · Concept di Made by Paolo</title>
+<meta name="description" content="Atelier Meridian è un concept di sito per una bottega di orologeria immaginaria: un orologio meccanico originale, modellato in 3D, da smontare pezzo per pezzo come in una teca da museo. Progetto dimostrativo di Made by Paolo, non un'azienda reale.">
+<meta name="theme-color" content="#101B24">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Atelier Meridian — Concept di orologeria artigianale">
+<meta property="og:description" content="Un orologio meccanico di fantasia esposto come un pezzo da museo, con vista esplosa interattiva. Concept di design di Made by Paolo.">
+<meta property="og:image" content="img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/cormorant-garamond-latin-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cormorant-garamond-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-mono-latin-7.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content">Vai al contenuto</a>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="tags" class="tags" aria-hidden="true"></div>
+
+<header class="bar" id="bar">
+  <a class="brand" href="#top" aria-label="Atelier Meridian, inizio pagina">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1"/><ellipse cx="16" cy="16" rx="6" ry="14.5" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M16 1.5v29" stroke="var(--champagne)" stroke-width="1.1"/><circle cx="16" cy="16" r="1.6" fill="var(--champagne)"/></svg>
+    <span>Atelier Meridian</span>
+  </a>
+  <nav class="nav" aria-label="Sezioni">
+    <a href="#anatomia" data-en="Anatomy">Anatomia</a>
+    <a href="#finiture" data-en="Finishes">Finiture</a>
+    <a href="#atelier" data-en="Atelier">Atelier</a>
+    <a href="#collezione" data-en="Collection">Collezione</a>
+  </nav>
+  <div class="bar-end">
+    <button class="lang" id="lang" type="button" aria-label="Switch to English"><span class="on">IT</span><i>/</i><span>EN</span></button>
+    <a class="bar-cta" href="#richiesta" data-en="Enquire">Richiedi</a>
+  </div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- 01 HERO -->
+<section class="hero" aria-labelledby="h-hero">
+  <div class="hero-lines" aria-hidden="true">
+    <svg viewBox="-500 -500 1000 1000" preserveAspectRatio="xMidYMid meet">
+      <g fill="none" stroke="currentColor">
+        <circle r="330" stroke-width=".6" opacity=".5"/>
+        <circle r="392" stroke-width=".5" stroke-dasharray="1 7.21" opacity=".9"/>
+        <circle r="470" stroke-width=".5" opacity=".28"/>
+        <path d="M-500 0H-345M345 0H500M0-500V-345M0 345V500" stroke-width=".5" opacity=".4"/>
+        <path d="M0-470a470 470 0 0 1 407 235" stroke="var(--champagne)" stroke-width="1" opacity=".9"/>
+      </g>
+      <g fill="currentColor" font-family="'IBM Plex Mono',monospace" font-size="11" letter-spacing="2" opacity=".55">
+        <text x="-486" y="-10">N 45°04′</text><text x="404" y="-10">E 07°41′</text>
+      </g>
+    </svg>
+  </div>
+  <div class="stage stage-hero" data-stage="hero"></div>
+  <div class="hero-copy">
+    <p class="eyebrow"><span>Sala 01</span><span data-en="Meridiano 38 — steel, leather">Meridiano 38 — acciaio, pelle</span></p>
+    <h1 id="h-hero" data-en-html="A mechanical watch, <em>exhibited</em> piece by piece.">Un orologio meccanico, <em>esposto</em> pezzo per pezzo.</h1>
+    <p class="lede" data-en="Atelier Meridian is an imaginary workshop that builds a single watch, the Meridiano 38, in numbered series. Here you can study it like a museum piece: complete, opened up, taken apart.">Atelier Meridian è una bottega immaginaria che costruisce un solo orologio, il Meridiano 38, in serie numerate. Qui lo puoi osservare come un pezzo da museo: intero, aperto, smontato.</p>
+    <div class="actions">
+      <a class="btn" href="#collezione"><span data-en="See the collection">Scopri la collezione</span></a>
+      <a class="link" href="#richiesta"><span data-en="Request information">Richiedi informazioni</span> <i aria-hidden="true">→</i></a>
+    </div>
+  </div>
+  <p class="plate hero-plate"><b>Fig. 01</b> <span data-en="The hands show your local time.">Le lancette segnano la tua ora locale.</span> <span class="clock" id="clock" aria-hidden="true">--:--:--</span></p>
+  <a class="scrollcue" href="#anatomia"><span data-en="Take it apart">Smontalo</span><i aria-hidden="true"></i></a>
+</section>
+
+<!-- 02 ANATOMY -->
+<section class="anatomy" id="anatomia" aria-labelledby="h-anat">
+  <div class="anat-pin">
+    <header class="anat-head">
+      <p class="eyebrow"><span>Sala 02</span><span data-en="Anatomy">Anatomia</span></p>
+      <h2 id="h-anat" data-en-html="Eight parts, <em>one axis</em>.">Otto parti, <em>un solo asse</em>.</h2>
+      <p class="anat-intro" data-en="Scroll to pull the assemblies apart along the axis of the watch, then see them return. The model is a simplified illustration: it shows what each part is for, not a working calibre.">Scorri per separare i gruppi lungo l’asse dell’orologio, poi guardali tornare al loro posto. Il modello è un’illustrazione semplificata: mostra a cosa serve ogni parte, non un calibro funzionante.</p>
+    </header>
+
+    <div class="stage stage-anat" data-stage="anatomy">
+      <img class="fallback-img" data-fallback="img/still-exploded.webp" alt="" width="1600" height="800" hidden>
+    </div>
+
+    <div class="anat-foot">
+      <div class="specimen" id="specimen">
+        <div class="stepper" id="stepper" hidden>
+          <button type="button" id="prev" aria-label="Componente precedente" data-en-label="Previous part">←</button>
+          <output id="count" aria-live="off">00 / 08</output>
+          <button type="button" id="next" aria-label="Componente successivo" data-en-label="Next part">→</button>
+        </div>
+        <ol class="parts" id="parts">
+          <li data-part="overview" class="is-active">
+            <h3><span class="num">00</span><span data-en="The whole">L’insieme</span></h3>
+            <p data-en="Eight assemblies stacked on a single axis, from the crystal to the case back. Assembled, the watch is just over a centimetre thick.">Otto gruppi impilati su un unico asse, dal vetro al fondello. Montato, l’orologio è spesso poco più di un centimetro.</p>
+          </li>
+          <li data-part="crystal">
+            <h3><span class="num">01</span><span data-en="Domed crystal">Vetro bombato</span></h3>
+            <p data-en="Seals the dial against dust and knocks. The gentle dome lifts reflections away from the hands, so the time stays readable at an angle.">Chiude il quadrante a polvere e urti. La leggera bombatura allontana i riflessi dalle lancette e lascia leggere l’ora anche di sbieco.</p>
+          </li>
+          <li data-part="bezel">
+            <h3><span class="num">02</span><span data-en="Bezel">Lunetta</span></h3>
+            <p data-en="The polished ring that holds the crystal on the case. It is the first surface to catch the light, which is why it is the only one polished to a mirror.">L’anello lucido che trattiene il vetro sulla cassa. È la prima superficie a prendere la luce: per questo è l’unica lucidata a specchio.</p>
+          </li>
+          <li data-part="hands">
+            <h3><span class="num">03</span><span data-en="Hands">Lancette</span></h3>
+            <p data-en="Hours, minutes and small seconds. Each hand has two facets: one always catches the light, the other stays in shadow, so they never disappear against the dial.">Ore, minuti e piccoli secondi. Ogni lancetta ha due facce inclinate: una prende sempre luce, l’altra resta in ombra, così non spariscono mai sul quadrante.</p>
+          </li>
+          <li data-part="dial">
+            <h3><span class="num">04</span><span data-en="Dial">Quadrante</span></h3>
+            <p data-en="The face of the watch. Applied indices, a minute track with technical numerals, and the meridian line that runs from twelve to the small seconds.">Il volto dell’orologio. Indici applicati, minuteria con numeri tecnici e la linea del meridiano, che scende dalle dodici ai piccoli secondi.</p>
+          </li>
+          <li data-part="case">
+            <h3><span class="num">05</span><span data-en="Case and crown">Cassa e corona</span></h3>
+            <p data-en="The brushed steel case holds everything together and carries the lugs for the strap. The crown, on the right, is used to wind the watch and set the time.">La carrure in acciaio satinato tiene insieme tutto e porta le anse per il cinturino. La corona, a destra, serve a caricare l’orologio e regolare l’ora.</p>
+          </li>
+          <li data-part="plate" data-back>
+            <h3><span class="num">06</span><span data-en="Main plate and wheels">Platina e ruote</span></h3>
+            <p data-en="The foundation of the movement: a plate that carries the barrel, the wheels and the balance. Shown here in simplified form, without the smaller components.">La base del movimento: una platina su cui poggiano bariletto, ruote e bilanciere. Qui è rappresentata in forma semplificata, senza i componenti più minuti.</p>
+          </li>
+          <li data-part="bridges" data-back>
+            <h3><span class="num">07</span><span data-en="Bridges">Ponti</span></h3>
+            <p data-en="They close the movement from above and hold the wheels in line with jewelled bearings. The striped finish is the part the owner sees through the case back.">Chiudono il movimento dall’alto e tengono le ruote in asse con i rubini. La finitura a righe è la parte che il proprietario vede dal fondello.</p>
+          </li>
+          <li data-part="back" data-back>
+            <h3><span class="num">08</span><span data-en="Case back">Fondello</span></h3>
+            <p data-en="A steel ring with a glazed window. It carries the engraved series number and leaves the bridges on show.">Un anello d’acciaio con una finestra in vetro. Porta inciso il numero di serie e lascia a vista i ponti.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="anat-ctrl" id="anat-ctrl" hidden>
+        <button type="button" class="chip" id="t-explode" aria-pressed="false"><span data-en="Exploded view">Vista esplosa</span></button>
+        <button type="button" class="chip" id="t-back" aria-pressed="false"><span data-en="Rear side">Lato fondello</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 FINISHES -->
+<section class="finish" id="finiture" aria-labelledby="h-fin">
+  <div class="stage stage-fin" data-stage="finishes">
+    <img class="fallback-img" id="fin-fallback" data-fallback="img/v-notte-blu.webp" alt="" width="900" height="900" hidden>
+    <p class="plate drag-hint" id="drag-hint" hidden><b>Fig. 03</b> <span data-en="Drag to turn the watch.">Trascina per ruotare l’orologio.</span></p>
+  </div>
+  <div class="fin-copy">
+    <p class="eyebrow"><span>Sala 03</span><span data-en="Finishes and straps">Finiture e cinturini</span></p>
+    <h2 id="h-fin" data-en-html="Four dials, <em>four leathers</em>.">Quattro quadranti, <em>quattro pelli</em>.</h2>
+    <p data-en="The case never changes. The character does: choose a dial and a strap and the watch on display changes with you.">La cassa non cambia mai. Cambia il carattere: scegli un quadrante e un cinturino e l’orologio in mostra cambia con te.</p>
+    <form class="config" id="config" aria-label="Configurazione" onsubmit="return false">
+      <fieldset>
+        <legend data-en="Dial">Quadrante</legend>
+        <div class="swatches">
+          <label><input type="radio" name="dial" value="notte" checked><span class="sw" style="--c:#16242f;--r:#caa875"></span><span data-en="Night">Notte</span></label>
+          <label><input type="radio" name="dial" value="porcellana"><span class="sw" style="--c:#f3efe4;--r:#23468c"></span><span data-en="Porcelain">Porcellana</span></label>
+          <label><input type="radio" name="dial" value="champagne"><span class="sw" style="--c:#cfb083;--r:#3a4046"></span><span>Champagne</span></label>
+          <label><input type="radio" name="dial" value="argento"><span class="sw" style="--c:#c3cbcc;--r:#23468c"></span><span data-en="Silver">Argento</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend data-en="Strap">Cinturino</legend>
+        <div class="swatches">
+          <label><input type="radio" name="strap" value="blu" checked><span class="sw sq" style="--c:#1b2a3b;--r:#c9d0d1"></span><span data-en="Night blue">Blu notte</span></label>
+          <label><input type="radio" name="strap" value="cuoio"><span class="sw sq" style="--c:#8b5830;--r:#ead9bd"></span><span data-en="Tan">Cuoio</span></label>
+          <label><input type="radio" name="strap" value="pietra"><span class="sw sq" style="--c:#8f8b82;--r:#eeeae0"></span><span data-en="Stone">Pietra</span></label>
+          <label><input type="radio" name="strap" value="nero"><span class="sw sq" style="--c:#17191b;--r:#55595c"></span><span data-en="Black">Nero</span></label>
+        </div>
+      </fieldset>
+      <p class="config-out" aria-live="polite"><span class="mono" data-en="On display">In mostra</span> <strong id="config-name">Meridiano 38 · Notte · Blu notte</strong></p>
+      <a class="link" href="#richiesta" id="config-cta"><span data-en="Enquire about this configuration">Chiedi di questa configurazione</span> <i aria-hidden="true">→</i></a>
+    </form>
+  </div>
+</section>
+
+<!-- 04 ATELIER -->
+<section class="essay" id="atelier" aria-labelledby="h-ess">
+  <header class="essay-head">
+    <p class="eyebrow"><span>Sala 04</span><span data-en="The atelier">L’atelier</span></p>
+    <h2 id="h-ess" data-en-html="A bench, a lamp, <em>thirty-eight pieces a year</em>.">Un banco, una lampada, <em>trentotto pezzi l’anno</em>.</h2>
+    <div class="essay-cols">
+      <p data-en="Atelier Meridian exists only on this page, but we imagined it the way a workshop like this would really be: two people, a first-floor room, the window facing north so the light never changes during the day.">Atelier Meridian esiste solo in questa pagina, ma lo abbiamo immaginato come sarebbe davvero una bottega così: due persone, una stanza al primo piano, la finestra a nord perché la luce non cambi durante il giorno.</p>
+      <p data-en="Every watch is assembled by one person from start to finish. Whoever starts it signs it. It is not romanticism: it is the only way to know who to ask when something, years later, needs to be looked at again.">Ogni orologio viene montato da una sola persona, dall’inizio alla fine. Chi lo comincia lo firma. Non è romanticismo: è l’unico modo per sapere a chi chiedere quando, dopo anni, qualcosa andrà rivisto.</p>
+    </div>
+  </header>
+  <div class="essay-grid">
+    <figure class="ph ph-a"><img src="img/atelier-01.webp" alt="Orologiaio con lente a clip che lavora un piccolo ingranaggio con le pinzette" data-en-alt="Watchmaker with a clip-on loupe working on a small wheel with tweezers" width="1200" height="1600" loading="lazy" decoding="async"><figcaption><b>Fig. 04</b> <span data-en="The loupe stays on all day. You stop noticing it.">La lente resta su tutto il giorno. Dopo un po’ non la senti più.</span></figcaption></figure>
+    <figure class="ph ph-b ph-fade">
+      <div class="fade-pair"><img src="img/atelier-02.webp" alt="Orologiaio chino su un movimento fissato nel portamovimento" data-en-alt="Watchmaker bent over a movement fixed in its holder" width="1600" height="1200" loading="lazy" decoding="async"><img class="macro" src="img/atelier-03.webp" alt="Dettaglio ravvicinato di bilanciere, rubini e ruote di un movimento" data-en-alt="Close detail of a movement's balance, jewels and wheels" width="1600" height="1200" loading="lazy" decoding="async"></div>
+      <figcaption><b>Fig. 05</b> <span data-en="From the bench to the detail: what the loupe sees.">Dal banco al dettaglio: quello che vede la lente.</span></figcaption>
+    </figure>
+    <blockquote class="pull"><p data-en="“We don’t make watches to be quick. We make them so they can be opened again.”">«Non facciamo orologi per fare in fretta. Li facciamo perché si possano riaprire.»</p><footer class="mono" data-en="Workshop notebook, imaginary">Quaderno di bottega, immaginario</footer></blockquote>
+    <figure class="ph ph-c"><img src="img/atelier-04.webp" alt="Macro in bianco e nero di un piccolo movimento: ruote, bilanciere e ponte" data-en-alt="Black-and-white macro of a small movement: wheels, balance and bridge" width="1200" height="1600" loading="lazy" decoding="async"><figcaption><b>Fig. 06</b> <span data-en="Every wheel has one place, and only one.">Ogni ruota ha un posto, e uno solo.</span></figcaption></figure>
+    <figure class="ph ph-d"><img src="img/atelier-05.webp" alt="Macro di ponti incisi e ruote dorate di un movimento meccanico" data-en-alt="Macro of engraved bridges and gilt wheels in a mechanical movement" width="1600" height="1067" loading="lazy" decoding="async"><figcaption><b>Fig. 07</b> <span data-en="The finish nobody sees is the one that takes longest.">La finitura che nessuno vede è quella che richiede più tempo.</span></figcaption></figure>
+    <div class="essay-note">
+      <h3 data-en="How we work">Come lavoriamo</h3>
+      <dl>
+        <div><dt>01</dt><dd data-en="A single model, refined year after year instead of replaced.">Un solo modello, corretto anno dopo anno invece che sostituito.</dd></div>
+        <div><dt>02</dt><dd data-en="Numbered series of thirty-eight, like the diameter of the case.">Serie numerate di trentotto, come il diametro della cassa.</dd></div>
+        <div><dt>03</dt><dd data-en="Every piece leaves with the name of the person who assembled it.">Ogni pezzo esce con il nome di chi lo ha montato.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 05 COLLECTION -->
+<section class="coll" id="collezione" aria-labelledby="h-coll">
+  <header class="coll-head">
+    <p class="eyebrow"><span>Sala 05</span><span data-en="The collection">La collezione</span></p>
+    <h2 id="h-coll" data-en-html="One watch, <em>three temperaments</em>.">Un orologio, <em>tre temperamenti</em>.</h2>
+    <p data-en="The pieces on display this season. Names, numbers and prices are invented, like everything else here.">I pezzi in teca questa stagione. Nomi, numeri e prezzi sono inventati, come tutto il resto.</p>
+  </header>
+  <ul class="cases">
+    <li class="case">
+      <div class="case-img"><img src="img/c-notte.webp" alt="Meridiano 38 con quadrante blu notte e cinturino blu" data-en-alt="Meridiano 38 with night-blue dial and blue strap" width="900" height="1100" loading="lazy" decoding="async"></div>
+      <p class="mono case-no">Inv. 001</p>
+      <h3>Meridiano 38 <em>Notte</em></h3>
+      <p data-en="Sunray blue-black dial, champagne hands, night-blue leather.">Quadrante blu-nero soleil, lancette champagne, pelle blu notte.</p>
+      <p class="case-foot"><span class="mono price" data-en="from € 6,400">da € 6.400</span><a class="link" href="#richiesta" data-model="Meridiano 38 Notte"><span data-en="Enquire">Richiedi</span> <i aria-hidden="true">→</i></a></p>
+    </li>
+    <li class="case">
+      <div class="case-img"><img src="img/c-porcellana.webp" alt="Meridiano 38 con quadrante porcellana e cinturino cuoio" data-en-alt="Meridiano 38 with porcelain dial and tan strap" width="900" height="1100" loading="lazy" decoding="async"></div>
+      <p class="mono case-no">Inv. 002</p>
+      <h3>Meridiano 38 <em>Porcellana</em></h3>
+      <p data-en="Matt porcelain-white dial, blued hands, tan leather.">Quadrante bianco porcellana opaco, lancette azzurrate, pelle cuoio.</p>
+      <p class="case-foot"><span class="mono price" data-en="from € 6,900">da € 6.900</span><a class="link" href="#richiesta" data-model="Meridiano 38 Porcellana"><span data-en="Enquire">Richiedi</span> <i aria-hidden="true">→</i></a></p>
+    </li>
+    <li class="case">
+      <div class="case-img"><img src="img/c-champagne.webp" alt="Meridiano 38 con quadrante champagne e cinturino nero" data-en-alt="Meridiano 38 with champagne dial and black strap" width="900" height="1100" loading="lazy" decoding="async"></div>
+      <p class="mono case-no">Inv. 003</p>
+      <h3>Meridiano 38 <em>Champagne</em></h3>
+      <p data-en="Sunray champagne dial, dark hands, black leather.">Quadrante champagne soleil, lancette brunite, pelle nera.</p>
+      <p class="case-foot"><span class="mono price" data-en="from € 6,400">da € 6.400</span><a class="link" href="#richiesta" data-model="Meridiano 38 Champagne"><span data-en="Enquire">Richiedi</span> <i aria-hidden="true">→</i></a></p>
+    </li>
+  </ul>
+
+  <div class="enquiry" id="richiesta">
+    <div class="enq-copy">
+      <p class="eyebrow"><span data-en="Enquiry">Richiesta</span><span data-en="Demo form">Modulo dimostrativo</span></p>
+      <h2 data-en-html="Ask about <em>a piece</em>.">Chiedi di <em>un pezzo</em>.</h2>
+      <p data-en="In a real atelier we would reply within two working days. Here the form is a simulation: you can fill it in and see how it would behave, but nothing leaves your browser.">In un vero atelier risponderemmo entro due giorni lavorativi. Qui il modulo è una simulazione: puoi compilarlo e vedere come si comporterebbe, ma nulla esce dal tuo browser.</p>
+    </div>
+    <form class="enq-form" id="enq" novalidate>
+      <div class="field"><label for="f-name" data-en="Name">Nome</label><input id="f-name" name="name" type="text" autocomplete="name" required><p class="err" id="e-name" hidden data-en="Please tell us your name.">Scrivi il tuo nome.</p></div>
+      <div class="field"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email" required><p class="err" id="e-mail" hidden data-en="Please enter a valid email address.">Inserisci un indirizzo email valido.</p></div>
+      <div class="field"><label for="f-model" data-en="Piece">Pezzo</label>
+        <select id="f-model" name="model">
+          <option>Meridiano 38 Notte</option><option>Meridiano 38 Porcellana</option><option>Meridiano 38 Champagne</option>
+          <option value="config" id="opt-config" data-en="My configuration">La mia configurazione</option>
+        </select></div>
+      <div class="field wide"><label for="f-msg" data-en="Message (optional)">Messaggio (facoltativo)</label><textarea id="f-msg" name="msg" rows="3"></textarea></div>
+      <div class="field wide submit"><button class="btn" type="submit"><span data-en="Send enquiry (simulated)">Invia richiesta (simulata)</span></button><p class="mono small" data-en="No data is sent or stored.">Nessun dato viene inviato o salvato.</p></div>
+    </form>
+    <div class="enq-done" id="enq-done" hidden tabindex="-1" role="status">
+      <p class="mono" data-en="Simulation complete">Simulazione completata</p>
+      <h3 data-en="Nothing was sent.">Non è stato inviato nulla.</h3>
+      <p><span data-en="This is a design concept: your enquiry for">Questo è un concept di design: la richiesta per</span> <strong id="done-model"></strong> <span data-en="never left this page and was not saved anywhere. In a real project, this is where you would get a confirmation and a reply time.">non ha lasciato questa pagina e non è stata salvata da nessuna parte. In un progetto reale, qui riceveresti una conferma e i tempi di risposta.</span></p>
+      <button class="link" type="button" id="enq-again"><span data-en="Fill it in again">Compila di nuovo</span> <i aria-hidden="true">↺</i></button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-brand">
+    <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1"/><ellipse cx="16" cy="16" rx="6" ry="14.5" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M16 1.5v29" stroke="var(--champagne)" stroke-width="1.1"/><circle cx="16" cy="16" r="1.6" fill="var(--champagne)"/></svg>
+    <p>Atelier Meridian</p>
+  </div>
+  <p class="foot-note" data-en="Atelier Meridian is a fictional brand. Watches, prices, series numbers and people are invented and any resemblance to real businesses is unintentional. The watch is an original 3D model made for this page; workshop photographs come from Unsplash under the Unsplash License.">Atelier Meridian è un marchio di fantasia. Orologi, prezzi, numeri di serie e persone sono inventati e ogni somiglianza con aziende reali è involontaria. L’orologio è un modello 3D originale creato per questa pagina; le fotografie di bottega provengono da Unsplash con licenza Unsplash.</p>
+  <p class="foot-concept"><a href="/lab"><span data-en="Concept by Made by Paolo">Concept di Made by Paolo</span> <i aria-hidden="true">↗</i></a></p>
+</footer>
+
+<a class="concept" href="/lab"><span data-en="Concept by Made by Paolo">Concept di Made by Paolo</span></a>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
