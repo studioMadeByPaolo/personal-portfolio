@@ -21,8 +21,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23150D15'/%3E%3Ccircle cx='20' cy='20' r='14' fill='%23D19B58'/%3E%3Cpath d='M12 14h16l-8 10zM20 24v6M16 30h8' fill='none' stroke='%23150D15' stroke-width='1.8'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo-narrow-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/hero-1.webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
-<link rel="preload" as="image" href="img/hero-1-p.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-1.webp?v=2" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-1-p.webp?v=2" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
 <link rel="stylesheet" href="css/velvet.css">
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
@@ -56,16 +56,16 @@
   <div class="hero-stage">
     <div class="hero-media" aria-hidden="true">
       <picture class="still still-1">
-        <source media="(max-aspect-ratio: 4/5)" srcset="img/hero-1-p.webp" width="900" height="1600">
-        <img src="img/hero-1.webp" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
+        <source media="(max-aspect-ratio: 4/5)" srcset="img/hero-1-p.webp?v=2" width="900" height="1600">
+        <img src="img/hero-1.webp?v=2" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
       </picture>
       <picture class="still still-2">
-        <source media="(max-aspect-ratio: 4/5)" data-srcset="img/hero-2-p.webp" width="900" height="1600">
-        <img data-src="img/hero-2.webp" width="1920" height="1080" alt="" decoding="async">
+        <source media="(max-aspect-ratio: 4/5)" data-srcset="img/hero-2-p.webp?v=2" width="900" height="1600">
+        <img data-src="img/hero-2.webp?v=2" width="1920" height="1080" alt="" decoding="async">
       </picture>
       <picture class="still still-3">
-        <source media="(max-aspect-ratio: 4/5)" data-srcset="img/hero-3-p.webp" width="900" height="1600">
-        <img data-src="img/hero-3.webp" width="1920" height="1080" alt="" decoding="async">
+        <source media="(max-aspect-ratio: 4/5)" data-srcset="img/hero-3-p.webp?v=2" width="900" height="1600">
+        <img data-src="img/hero-3.webp?v=2" width="1920" height="1080" alt="" decoding="async">
       </picture>
       <canvas id="bar-canvas"></canvas>
     </div>
@@ -120,7 +120,7 @@
   <div class="ritual-grid">
     <div class="ritual-stage">
       <div class="ritual-frame">
-        <img id="ritual-poster" src="img/ritual-velluto.webp" width="800" height="1000" alt="Ora di Velluto servito in coppa, con scorza d'arancia e amarena" loading="lazy" decoding="async">
+        <img id="ritual-poster" src="img/ritual-velluto.webp?v=2" width="800" height="1000" alt="Ora di Velluto servito in coppa, con scorza d'arancia e amarena" loading="lazy" decoding="async">
         <canvas id="ritual-canvas" aria-hidden="true"></canvas>
       </div>
       <div class="ritual-meta">
@@ -243,7 +243,7 @@
 <!-- 04 ─────────────────────────────────────────────── -->
 <section class="room" id="sala" aria-labelledby="room-title">
   <figure class="room-wide">
-    <div class="room-wide-img"><img src="img/sala-wide.webp" srcset="img/sala-wide-1100.webp 1100w, img/sala-wide.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Un lungo bancone in penombra, con lampade di vetro ambrate e sgabelli rossi" data-en-alt="A long, dim bar counter with amber glass pendants and red stools" loading="lazy" decoding="async"></div>
+    <div class="room-wide-img"><img src="img/sala-wide.webp?v=2" srcset="img/sala-wide-1100.webp?v=2 1100w, img/sala-wide.webp?v=2 1920w" sizes="100vw" width="1920" height="1080" alt="Un lungo bancone in penombra, con lampade di vetro ambrate e sgabelli rossi" data-en-alt="A long, dim bar counter with amber glass pendants and red stools" loading="lazy" decoding="async"></div>
     <div class="room-wide-text">
       <p class="eyebrow" data-en="04 — The room">04 — La sala</p>
       <h2 id="room-title" data-en="Thirty-four seats. &lt;em&gt;No hurry at all.&lt;/em&gt;">Trentaquattro posti. <em>Nessuna fretta.</em></h2>
@@ -260,9 +260,9 @@
         <li><b>93</b><span data-en="bottles, no labels">bottiglie, zero etichette</span></li>
       </ul>
     </div>
-    <figure class="room-fig f-a"><img src="img/sala-1.webp" width="900" height="1200" alt="Un divanetto di velluto rosso sotto una lampada da parete" data-en-alt="A red velvet booth under a wall lamp" loading="lazy" decoding="async"><figcaption data-en="Booth no. 3">Divanetto n° 3</figcaption></figure>
-    <figure class="room-fig f-b"><img src="img/sala-2.webp" width="1200" height="800" alt="Sagome di bottiglie in controluce su uno scaffale rosso" data-en-alt="Bottle silhouettes back-lit on a red shelf" loading="lazy" decoding="async"><figcaption data-en="The shelf, back-lit">Lo scaffale, in controluce</figcaption></figure>
-    <figure class="room-fig f-c"><img src="img/sala-3.webp" width="900" height="1200" alt="Due mani rifiniscono un cocktail rosso con un cucchiaio da bar" data-en-alt="Two hands finishing a red cocktail with a bar spoon" loading="lazy" decoding="async"><figcaption data-en="The gesture">Il gesto</figcaption></figure>
+    <figure class="room-fig f-a"><img src="img/sala-1.webp?v=2" width="900" height="1200" alt="Un divanetto di velluto rosso sotto una lampada da parete" data-en-alt="A red velvet booth under a wall lamp" loading="lazy" decoding="async"><figcaption data-en="Booth no. 3">Divanetto n° 3</figcaption></figure>
+    <figure class="room-fig f-b"><img src="img/sala-2.webp?v=2" width="1200" height="800" alt="Sagome di bottiglie in controluce su uno scaffale rosso" data-en-alt="Bottle silhouettes back-lit on a red shelf" loading="lazy" decoding="async"><figcaption data-en="The shelf, back-lit">Lo scaffale, in controluce</figcaption></figure>
+    <figure class="room-fig f-c"><img src="img/sala-3.webp?v=2" width="900" height="1200" alt="Due mani rifiniscono un cocktail rosso con un cucchiaio da bar" data-en-alt="Two hands finishing a red cocktail with a bar spoon" loading="lazy" decoding="async"><figcaption data-en="The gesture">Il gesto</figcaption></figure>
   </div>
 </section>
 
@@ -356,6 +356,6 @@
 </dialog>
 
 <div class="grain" aria-hidden="true"></div>
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/main.js?v=2"></script>
 </body>
 </html>

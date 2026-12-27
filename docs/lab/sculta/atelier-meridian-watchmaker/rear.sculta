@@ -1,0 +1,96 @@
+# Atelier Meridian, "Meridiano 38": the movement and the case back. Millimetres.
+# Drawn as the watchmaker sees it, from the back: x to the right, y to 12 o'clock, z towards
+# the viewer, z=0 under the dial. pack.mjs turns it half a turn about Y into the watch frame of
+# front.sculta. Groups: plate (main plate, going train, escapement, balance), bridges, back.
+units("mm")
+smooth(38)
+
+def perlage(m) = m | mat("perlage", color=(0.82,0.84,0.84), metallic=1, roughness=0.36)
+def cotes(m) = m | mat("cotes", color=(0.84,0.86,0.86), metallic=1, roughness=0.26)
+def gilt(m) = m | mat("gilt", color=(0.8,0.6,0.3), metallic=1, roughness=0.28)
+def polished(m) = m | mat("polished", color=(0.86,0.88,0.88), metallic=1, roughness=0.07)
+def satin(m) = m | mat("satin", color=(0.8,0.82,0.83), metallic=1, roughness=0.22)
+def blued(m) = m | mat("blued", color=(0.05,0.12,0.42), metallic=1, roughness=0.18)
+def ruby(m) = m | mat("ruby", color=(0.55,0.02,0.08), roughness=0.08)
+def chaton(m) = m | mat("chaton", color=(0.83,0.66,0.4), metallic=1, roughness=0.16)
+def glass(m) = m | mat("glass", color=(0.9,0.95,1,0.2), roughness=0.03, transmission=0.9)
+def caseback(m) = m | mat("caseback", color=(0.78,0.8,0.81), metallic=1, roughness=0.3)
+
+# pivots of the train, seen from the back
+CX = 0
+CY = 0
+TX = -3.46
+TY = -4.02
+FX = 0
+FY = -6.9
+EX = 3.74
+EY = -6.24
+BX = 7.6
+BY = -7.2
+MX = 3
+MY = 7.5
+WX = -4.66
+WY = 4.9
+
+def arc(R, a0, a1, n) = [(R*cos((a0+(a1-a0)*i/n)*pi/180), R*sin((a0+(a1-a0)*i/n)*pi/180)) for i in range(n+1)]
+def teeth(n, ro, ri) = [((ri if i%3==0 else ro)*cos((i//3 + [0,0.36,0.64][i%3])*2*pi/n), (ri if i%3==0 else ro)*sin((i//3 + [0,0.36,0.64][i%3])*2*pi/n)) for i in range(3*n)]
+# window between two spokes: inner arc out, outer arc back
+def win(k, ns, r0, r1, w) = [(r0*cos(2*pi*k/ns + asin(w/r0) + (2*pi/ns - 2*asin(w/r0))*j/3), r0*sin(2*pi*k/ns + asin(w/r0) + (2*pi/ns - 2*asin(w/r0))*j/3)) for j in range(4)] + [(r1*cos(2*pi*(k+1)/ns - asin(w/r1) - (2*pi/ns - 2*asin(w/r1))*j/6), r1*sin(2*pi*(k+1)/ns - asin(w/r1) - (2*pi/ns - 2*asin(w/r1))*j/6)) for j in range(7)]
+def wheel(n, ro, h, ns) = extrude2d(teeth(n, ro, ro - 0.32), 0, h, holes=[win(k, ns, ro*0.26, ro - 0.8, 0.2) for k in range(ns)])
+def arbor(rp, h) = union([cyl(0.22, h, segs=8, z0=0), extrude2d(teeth(8, rp, rp*0.62), 0.15, 0.6)])
+
+# ---------- 06 main plate, pillars, going train
+_plate = revolve(fillet2d([(0,0.2),(15.25,0.2),(15.4,0.35),(15.4,1.15),(15.25,1.3),(0,1.3)], segs=1, closed=false), segs=60)
+plate_main = perlage(_plate | cut(cyl(4.9, 0.7, segs=32) | move(BX,BY,1.3)) | cut(cyl(7.6, 0.3, segs=40) | move(MX,MY,1.3)))
+plate_pillars = satin(union([cyl(1.0, 0.9, segs=10, z0=1.3) | move(p) for p in [(-11.0,3.6,0),(11.6,4.4,0),(-4.6,10.9,0),(-10.6,-5.2,0),(-4.0,-11.2,0),(11.6,-4.6,0),(3.7,-11.9,0)]]))
+_barrel = union([cyl(6.6, 0.75, segs=40, z0=1.1), extrude2d(teeth(60, 7.2, 6.86), 1.15, 1.35)])
+plate_wheels = gilt(union([_barrel | move(MX,MY,0), wheel(56, 4.6, 0.15, 5) | move(CX,CY,1.95), wheel(48, 3.9, 0.15, 5) | rot(0,0,17) | move(TX,TY,1.4)])) | smooth(80)
+plate_fourth = gilt(wheel(44, 3.3, 0.15, 5)) | smooth(80) | move(FX,FY,1.65) | pivot((FX,FY,1.65))
+plate_arbors = polished(union([arbor(0.9, 0.9) | move(CX,CY,1.3), arbor(0.7, 0.9) | move(TX,TY,1.3), arbor(0.6, 0.9) | move(FX,FY,1.3), arbor(0.5, 0.9) | move(EX,EY,1.3), cyl(0.16, 1.5, segs=8, z0=0.75) | move(BX,BY,0), cyl(1.1, 1.0, segs=12, z0=1.3) | move(MX,MY,0)])) | smooth(80)
+# escapement: club-toothed escape wheel, pallet fork
+_esc = extrude2d([(([1.55,2.2,2.12,1.6][i%4])*cos((i//4 + [0,0.5,0.66,0.8][i%4])*2*pi/15), ([1.55,2.2,2.12,1.6][i%4])*sin((i//4 + [0,0.5,0.66,0.8][i%4])*2*pi/15)) for i in range(60)], 0, 0.12, holes=[win(k, 4, 0.5, 1.25, 0.14) for k in range(4)])
+plate_escape = satin(_esc) | move(EX,EY,1.4) | pivot((EX,EY,1.4))
+plate_pallet = polished(extrude2d([(4.5,-5.2),(4.95,-5.15),(5.75,-6.55),(6.85,-6.9),(6.75,-7.3),(5.6,-7.1),(5.25,-7.95),(4.8,-7.85),(5.15,-6.85)], 1.54, 1.6))
+# balance: screwed rim on two arms, flat hairspring
+_rim = revolve([(3.7,0),(4.2,0),(4.2,0.36),(3.7,0.36),(3.7,0)], segs=40)
+_arm = box(7.6, 0.55, 0.2) | move(0,0,0.1)
+_bscrew = cyl(0.2, 0.5, segs=6, axis=x) | move(4.3,0,0.18)
+plate_balance = gilt(union([_rim, _arm, cyl(0.7, 0.3, segs=14, z0=0)] + [_bscrew | rot(0,0,18 + 36*i) for i in range(10)])) | move(BX,BY,1.62) | pivot((BX,BY,1.62))
+plate_balance__spring = blued(tube([((0.45 + 2.0*i/80)*cos(i*2*pi/16), (0.45 + 2.0*i/80)*sin(i*2*pi/16), 0.42) for i in range(81)], r=0.035, segs=6)) | move(BX,BY,1.62) | pivot((BX,BY,1.62))
+
+# ---------- 07 bridges with bevelled edges, jewels in gold chatons, blued screws, winding wheels
+_sa = [(-11.0,3.6),(11.6,4.4),(-4.6,10.9),(9.8,8.6)]
+_sb = [(-10.6,-5.2),(-4.0,-11.2)]
+_sc = [(11.6,-4.6)]
+_sd = [(3.7,-11.9)]
+def sink(pts, r) = [(p[0], p[1], 3.0) for p in pts]
+def bridge(outline) = extrude2d(outline, 2.2, 3.0) | bevel(top_rim, 0.16, segs=2)
+_ba = bridge(fillet2d(arc(14.8,5,175,26) + [(-10.5,1.0,2.5),(-6.0,-0.6,3),(-2.6,-2.3,1.5),(2.2,-2.3,2),(4.6,0.9,3),(10.5,1.2,3)], segs=4))
+_bb = bridge(fillet2d(arc(14.8,183,262,12) + [(1.6,-11.6,2),(2.1,-6.9,1.6),(1.1,-4.3,1.5),(-1.4,-3.5,1.2),(-5.6,-1.8,2.5),(-10.5,-0.4,2.5)], segs=4))
+_bc = bridge(fillet2d(arc(14.8,-28,-6,5) + [(11.2,-2.2,1.5),(8.6,-5.0,2),(6.2,-5.6,1.6),(5.6,-8.4,1.6),(8.4,-9.2,1.6),(10.8,-7.6,2.5)], segs=4))
+_bd = bridge(fillet2d(arc(14.8,276,292,4) + [(4.9,-10.5,1),(4.85,-5.3,1),(2.7,-5.3,1),(2.65,-10.5,1)], segs=4))
+_jsink = cyl(0.8, 0.3, segs=14)
+_ssink = cyl(1.0, 0.5, segs=14)
+bridges_barrel = cotes(_ba | cut(_ssink, at=sink(_sa, 1)) | cut(_jsink, at=[(CX,CY,3.0)]))
+bridges_train = cotes(_bb | cut(_ssink, at=sink(_sb, 1)) | cut(_jsink, at=[(TX,TY,3.0),(FX,FY,3.0)]))
+bridges_balance = cotes(_bc | cut(_ssink, at=sink(_sc, 1)) | cut(cyl(1.25, 0.3, segs=16), at=[(BX,BY,3.0)]))
+bridges_escape = cotes(_bd | cut(_ssink, at=sink(_sd, 1)) | cut(_jsink, at=[(EX,EY,3.0)]))
+
+_chaton = revolve([(0.4,0),(0.76,0),(0.76,0.1),(0.68,0.17),(0.4,0.17),(0.4,0)], segs=12)
+_stone = revolve([(0,0),(0.42,0),(0.42,0.14),(0.2,0.2),(0.1,0.12),(0,0.1)], segs=10)
+_jw = [(CX,CY,2.85),(TX,TY,2.85),(FX,FY,2.85),(EX,EY,2.85)]
+bridges_chatons = chaton(union([_chaton | move(p) for p in _jw] + [_chaton | scale(1.55,1.55,1) | move(BX,BY,2.85)]))
+bridges_jewels = ruby(union([_stone | move(p) for p in _jw] + [_stone | scale(1.5,1.5,1) | move(BX,BY,2.85)]))
+_screw = cyl(0.88, 0.42, segs=12, z0=0) | bevel(top_rim, 0.1) | cut(box(2.2, 0.2, 0.3) | move(0,0,0.42))
+_sall = _sa + _sb + _sc + _sd
+bridges_screws = blued(union([_screw | rot(0,0,37*i + 11) | move(_sall[i][0], _sall[i][1], 2.76) for i in range(8)]))
+_ratchet = extrude2d(teeth(44, 5.2, 4.85), 3.02, 3.3, holes=[circle2d(0.5, at=(2.6,0), segs=10), circle2d(0.5, at=(-2.6,0), segs=10)])
+_crownw = extrude2d(teeth(24, 2.9, 2.58), 3.02, 3.28)
+bridges_winding = polished(union([_ratchet | move(MX,MY,0), _crownw | move(WX,WY,0)])) | smooth(80)
+_bigscrew = cyl(1.25, 0.3, segs=14, z0=0) | bevel(top_rim, 0.1) | cut(box(3, 0.24, 0.24) | move(0,0,0.3))
+bridges_caps = polished(union([_bigscrew | rot(0,0,25) | move(MX,MY,3.3), _bigscrew | scale(0.75,0.75,1) | rot(0,0,70) | move(WX,WY,3.28), extrude2d([(8.2,-6.75),(8.15,-7.65),(12.6,-7.5),(12.6,-6.9)], 3.02, 3.12)]))
+
+# ---------- 08 case back: notched screw-down ring with a sapphire window
+_ring = revolve([(13.3,4.1),(18.25,4.1),(18.25,4.6),(17.75,5.0),(13.8,5.0),(13.3,4.78),(13.3,4.1)], segs=72)
+back_ring = caseback(_ring | cut(box(1.5, 0.9, 0.5) | move(16.9,0,5.0) | radial(6)))
+back_window = glass(revolve([(0,4.3),(13.3,4.3),(13.3,4.68),(0,4.68)], segs=48))

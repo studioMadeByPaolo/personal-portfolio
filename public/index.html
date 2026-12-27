@@ -943,7 +943,7 @@ function loadLab() {
   if (labRequested) return;
   labRequested = true;
   const el = document.createElement('script');
-  el.src = '/lab/registry.js';
+  el.src = '/lab/registry.js?v=2';
   el.onload = initLab;
   document.head.appendChild(el);
 }

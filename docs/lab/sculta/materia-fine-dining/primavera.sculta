@@ -1,0 +1,22 @@
+# Primavera: sheep's ricotta quenelle, pea velouté, raw peas, mint, petals, bread wafer.
+sauce = pool(0.4, 0.018, 0.2, 1.3, 61) | vcolor(ramp=[(0,(0.62,0.73,0.3)),(0.011,(0.5,0.63,0.22)),(0.018,(0.46,0.6,0.2))], axis=z) | smooth(40) | mat("sauce", color=(1,1,1), roughness=0.2)
+
+# quenelle: three-sided spooned form, a soft ridge on top and a flatter base, curd texture from fine noise
+def qx(k) = sin((k/12-0.5)*pi*0.94)
+def qr(k) = sqrt(1 - qx(k)**2) * (1 - 0.45*abs(qx(k))**2.4)
+def qz(s) = (1.1 if s > 0 else 0.62)*s
+quenelle = loft([(0.15*qx(k), [(qz(sin(2*pi*a/18))*0.074*qr(k), cos(2*pi*a/18)*0.078*qr(k)*(1-0.25*max(0,sin(2*pi*a/18)))) for a in range(18)]) for k in range(13)]) | rot(0,90,0) | deform("noise", amount=0.0022, scale=70, octaves=2, seed=3) | align_z0(0) | vcolor(ramp=[(0,(0.86,0.83,0.76)),(0.02,(0.96,0.94,0.89)),(0.13,(0.98,0.97,0.93))], axis=z) | smooth(70) | mat("ricotta", color=(1,1,1), roughness=0.6)
+
+pea = sphere(1, segs=18, rings=11) | scale(1,1,0.93) | deform("noise", amount=0.03, scale=1.4, octaves=2, seed=8) | align_z0(0) | vcolor(ramp=[(0,(0.4,0.56,0.16)),(1,(0.5,0.67,0.2)),(1.9,(0.6,0.75,0.28))], axis=z) | smooth(80) | mat("pea", color=(1,1,1), roughness=0.34)
+
+# mint leaf: ovate, serrated edge, quilted between the veins, cupped
+def mw(i) = (0.036*sin(pi*(i/14)**0.7)**0.85)*(1 + 0.09*((i%2)*2-1)) + 0.004
+mint = sheet([[((j/4-1)*mw(i), 0.1*(i/14 - 0.1), 0.6*((j/4-1)**2)*mw(i)*(0.25+0.75*i/14) + 0.003*sin(i + (j/4-1)*3)*abs(j/4-1)*(i/14)**0.5 + 0.045*(i/14)**2) for j in range(9)] for i in range(15)], t=0.002) | align_z0(0) | vcolor(ramp=[(0,(0.56,0.72,0.32)),(0.005,(0.36,0.58,0.22)),(0.05,(0.27,0.5,0.18))], axis=z) | smooth(60) | mat("leaf", color=(1,1,1), roughness=0.5)
+
+# petal: small cupped oval
+def pw(t) = 0.02*sin(pi*t**0.8)**0.6 + 0.004
+petal = sheet([[((j/2-1)*pw(i/6), 0.04*(i/6), 0.9*((j/2-1)**2)*pw(i/6) + 0.028*(i/6)**2) for j in range(5)] for i in range(7)], t=0.0016) | align_z0(0) | vcolor(ramp=[(0,(0.97,0.8,0.3)),(0.012,(0.93,0.63,0.12)),(0.04,(0.88,0.5,0.08))], axis=z) | smooth(60) | mat("petal", color=(1,1,1), roughness=0.5)
+
+# bread wafer: a thin toasted slice, a few crumb holes, gently bowed
+_h = [hole(i*0.075 + 0.02*noise(i*3.1,j*2.7,0,5) + 0.03*(j%2), j*0.07 + 0.02*noise(i*1.7,j*3.3,5,5), 0.011+0.02*noise(i*5.3,j*4.1,9,5), 9, i*5+j) for i in range(-3,4) for j in range(-2,3) if (i*0.075/0.2)**2 + (j*0.07/0.13)**2 < 0.8]
+wafer = extrude2d([(1.25*x, 0.78*y) for (x,y) in ring(0.21, 48, 0.16, 2.6, 9)], 0, 0.006, holes=_h) | deform("bend", axis=x, angle=48) | decimate(ratio=0.8) | align_z0(0) | vcolor(ramp=[(0,(0.9,0.74,0.46)),(0.02,(0.85,0.66,0.38)),(0.06,(0.56,0.33,0.13))], axis=z) | smooth(40) | mat("wafer", color=(1,1,1), roughness=0.82)

@@ -1,0 +1,20 @@
+# Materia: shared macros. build.mjs prepends this file to every model script.
+# Units: the plate is modelled at radius 1; food is modelled in "food units" (the page scales the food group by 1.42),
+# so 1 food unit is about 20 cm. Z is up, every prototype sits on z = 0 at the origin.
+
+# wobbly closed outline (pools, wafers): radius R, n points, wobble w, lobes lob
+def rr(R, w, lob, seed, a) = R*(1 + w*(noise(cos(a)*lob+5, sin(a)*lob+5, 0, seed) - 0.5))
+def ring(R, n, w, lob, seed) = [(rr(R,w,lob,seed,2*pi*i/n)*cos(2*pi*i/n), rr(R,w,lob,seed,2*pi*i/n)*sin(2*pi*i/n)) for i in range(n)]
+
+# cut cylinder of food (scallop, fondant): rounded top and bottom edges, slight barrel, domed top
+def medallion(r, h, b, segs) = revolve([(0,0),(r-b,0),(r-b*0.62,b*0.08),(r-b*0.3,b*0.3),(r-b*0.08,b*0.62),(r,b),(r+0.004,h*0.5),(r,h-b),(r-b*0.08,h-b*0.62),(r-b*0.3,h-b*0.3),(r-b*0.62,h-b*0.08),(r-b,h),(r*0.5,h+0.002),(0,h+0.003)],segs=segs)
+
+# sauce pool: wobbly outline, rounded meniscus edge
+def pool(R, h, w, lob, seed) = extrude2d(ring(R, 56, w, lob, seed), 0, h) | bevel(top_rim, h*0.62, segs=3)
+
+# lace wafer holes: a jittered hex grid of pitch d where every cell is either a large hole or a small, more
+# displaced one. The sizes and offsets are bounded so that neighbours never touch (extrude2d takes at most 32 holes).
+def hole(x, y, r, n, seed) = [(x + r*(0.88+0.24*noise(k*1.7, seed, 3, 7))*cos(2*pi*k/n + seed), y + r*(0.88+0.24*noise(k*1.7, seed, 3, 7))*sin(2*pi*k/n + seed)) for k in range(n)]
+def big(i, j, seed) = noise(i*5.3, j*4.1, 9, seed) > 0.5
+def lace_hole(i, j, d, n, seed) = hole((i + 0.5*(j%2))*d + (0.03 if big(i,j,seed) else 0.25)*d*(2*noise(i*3.1,j*2.7,0,seed)-1), j*d*0.866 + (0.03 if big(i,j,seed) else 0.25)*d*(2*noise(i*1.7,j*3.3,5,seed)-1), d*(0.39 if big(i,j,seed) else 0.17), n, i*7+j*3)
+def lace(d, n, lim, seed) = [lace_hole(i, j, d, n, seed) for i in range(-4,5) for j in range(-4,5) if ((i + 0.5*(j%2))*d)**2 + (j*d*0.866)**2 < lim**2]

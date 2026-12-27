@@ -1,0 +1,134 @@
+# Forma Studio, Padiglione Corte. Sculta source for public/lab/forma-studio-architecture/models/pavilion.glb
+# Build with ./build.mjs (runs sculta, then merges parts by material and quantizes).
+#
+# Dimensions are written in the page's three.js frame through B(): x east, y up, z south, metres.
+# Sculta itself is Z-up, so B() maps (x, y, z) to (x, -z, y). Finished floor is y = 0.04, the plinth
+# top is y = 0, the court is y = G. Part names are free; the page binds by MATERIAL name and by the
+# top-level group ("body" stays put, "roof" lifts off on scroll).
+
+def B(w, h, d, x, y, z) = box(w, d, h, at=(x, -z, y))
+def BR(w, h, d, x, y, z, rx, ry, rz) = box(w, d, h, at=(x, -z, y), rot=(rx, -rz, ry))
+def CY(r, h, x, y0, z, segs=14) = cyl(r, h, segs=segs, at=(x, -z, 0), z0=y0)
+G = -0.45
+F = 0.04
+
+# DETAIL = 1 is the model that ships. build.mjs evaluates the file a second time with DETAIL = 0
+# (no bevels) and takes the drawing lines from that crisp version, one line per arris.
+DETAIL = 1
+def bev(m, w, n=1) = (m | bevel(all, w, segs=n)) if DETAIL else m
+def vbev(m, w, n=1) = (m | bevel(vertical, w, segs=n)) if DETAIL else m
+
+# ---------------------------------------------------------------- site
+plinth = bev(B(17, 0.45, 10.4, 0.3, -0.225, 0.9), 0.02) | mat("plinth", color=(0.78, 0.76, 0.72), roughness=0.9) | group("body/plinth")
+court = B(19.15, 0.03, 5.125, -0.775, G + 0.015, 8.6625) | mat("court", color=(0.70, 0.68, 0.63), roughness=1) | intent("sheet") | group("body/court")
+steps = bev(B(3.2, 0.27, 0.32, 4, -0.285, 6.26), 0.012) | add(bev(B(3.2, 0.12, 0.64, 4, -0.36, 6.42), 0.012)) | mat("plinth", color=(0.78, 0.76, 0.72), roughness=0.9) | group("body/steps")
+
+_wall_s = B(22, 2.49, 0.35, 0.3, G + 1.275, 11.4) | cut(B(1.8, 1.1, 0.6, 5.2, 1.1, 11.4))
+_wall_w = B(0.35, 2.49, 6.2, -10.525, G + 1.275, 8.475)
+_cope_s = bev(B(22.06, 0.08, 0.41, 0.3, G + 2.56, 11.4), 0.015)
+_cope_w = bev(B(0.41, 0.08, 6.23, -10.525, G + 2.56, 8.46), 0.015)
+garden_wall = _wall_s | add(_wall_w) | add(_cope_s) | add(_cope_w) | mat("board", color=(0.72, 0.71, 0.67), roughness=0.9) | group("body/garden_wall")
+
+pool_rim = bev(B(9.3, 0.14, 2.3, -2, G + 0.10, 8.4), 0.012) | cut(B(9, 0.4, 2, -2, G + 0.10, 8.4)) | mat("plinth", color=(0.78, 0.76, 0.72), roughness=0.9) | group("body/pool_rim")
+water = B(9, 0.09, 2, -2, G + 0.075, 8.4) | mat("water", color=(0.36, 0.42, 0.40), roughness=0.08) | group("body/water")
+bench = bev(B(2.4, 0.08, 0.5, 5.2, G + 0.41, 9.4), 0.012) | add([B(0.12, 0.35, 0.44, 5.2 + s * 0.95, G + 0.205, 9.4) for s in [-1, 1]]) | mat("plinth", color=(0.78, 0.76, 0.72), roughness=0.9) | group("body/bench")
+
+# trees outside the court wall: a trunk with two boughs, a faceted crown of eight lumps
+def crown(s, seed) = union([icosphere(r * s, subdiv=1) | deform("noise", amount=0.2 * r * s, scale=1.6, seed=seed + i) | move(x * s, y * s, z * s) for (i, r, x, y, z) in [(0, 0.95, 0, 0, 3.35), (1, 0.75, 0.95, 0.25, 3.05), (2, 0.7, -0.85, 0.5, 3.15), (3, 0.68, 0.15, -0.95, 3.05), (4, 0.62, -0.35, 0.15, 4.05), (5, 0.56, 0.6, -0.45, 3.95), (6, 0.5, -0.75, -0.6, 3.5), (7, 0.48, 0.5, 0.85, 3.7), (8, 0.42, 1.25, -0.5, 3.45), (9, 0.4, -0.2, 1.1, 3.3)]]) | scale(1, 1, 0.85) | decimate(ratio=0.3)
+def trunk(s) = cone(0.12 * s, 0.05 * s, 3.0 * s, segs=8, z0=0) | add(tube([(0, 0, 1.9 * s), (0.45 * s, 0.1 * s, 2.5 * s), (0.8 * s, 0.2 * s, 3.2 * s)], r=0.035 * s)) | add(tube([(0, 0, 2.1 * s), (-0.4 * s, 0.2 * s, 2.7 * s), (-0.7 * s, 0.4 * s, 3.3 * s)], r=0.03 * s))
+_trunk_a = trunk(1.3) | move(8.6, -13.6, G)
+_trunk_b = trunk(1.2) | rot(0, 0, 140) | move(-3.5, -14.2, G)
+trunk_a = _trunk_a | smooth(50) | mat("trunk", color=(0.37, 0.30, 0.24), roughness=1) | group("body/trunk_a")
+trunk_b = _trunk_b | smooth(50) | mat("trunk", color=(0.37, 0.30, 0.24), roughness=1) | group("body/trunk_b")
+leaves_a = crown(1.3, 19) | move(8.6, -13.6, G - 0.25) | cut(_trunk_a) | flat() | mat("leaves", color=(0.47, 0.52, 0.40), roughness=1) | group("body/leaves_a")
+leaves_b = crown(1.2, 31) | rot(0, 0, 140) | move(-3.5, -14.2, G - 0.2) | cut(_trunk_b) | flat() | mat("leaves", color=(0.47, 0.52, 0.40), roughness=1) | group("body/leaves_b")
+
+# ---------------------------------------------------------------- shell
+floor = B(14, F, 7, 0, F / 2, 0) | cut(B(0.3, 0.2, 7.2, -6.85, F / 2, 0)) | cut(B(14.2, 0.2, 0.3, 0, F / 2, -3.35)) | mat("floor", color=(0.72, 0.61, 0.49), roughness=0.62) | intent("sheet") | group("body/floor")
+
+# plaster walls, 30 cm thick, with two real openings
+_north = B(13.9, 2.45, 0.3, -0.05, 1.225, -3.35) | cut(B(1.6, 1.1, 0.6, 4.8, 1.55, -3.35))
+_west = B(0.3, 3, 7, -6.85, 1.5, 0) | cut(B(0.6, 0.7, 2.2, -6.85, 1.5, 0.7))
+walls = _north | add(_west) | mat("plaster", color=(0.93, 0.91, 0.87), roughness=0.95) | group("body/walls")
+
+# window linings (timber, follow the joinery finish) and their panes
+lining_n = B(1.6, 1.1, 0.3, 4.8, 1.55, -3.35) | cut(B(1.52, 1.02, 0.5, 4.8, 1.55, -3.35)) | mat("joinery", color=(0.79, 0.69, 0.57), roughness=0.6) | group("body/lining_n")
+lining_w = B(0.3, 0.7, 2.2, -6.85, 1.5, 0.7) | cut(B(0.5, 0.62, 2.12, -6.85, 1.5, 0.7)) | mat("joinery", color=(0.79, 0.69, 0.57), roughness=0.6) | group("body/lining_w")
+
+# steel frame: one welded assembly, south + east facades and the clerestory
+_south = [B(13.7, 0.06, 0.1, 0.15, 2.97, 3.45), B(13.7, 0.03, 0.12, 0.15, F + 0.015, 3.45)] + [B(0.06, 2.87, 0.1, x, 1.505, 3.45) for x in [-3.2, -1.2, 0.8, 2.8, 5.2]]
+_east = [B(0.1, 0.06, 7, 6.95, 2.97, 0), B(0.1, 0.03, 7, 6.95, F + 0.015, 0)] + [B(0.1, 2.87, 0.06, 6.95, 1.505, z) for z in [-1.15, 1.15]] + [B(0.1, 2.96, 0.1, 6.95, 1.52, 3.45), B(0.1, 2.96, 0.3, 6.95, 1.52, -3.35)]
+_clere = [B(13.65, 0.04, 0.12, 0.125, 2.98, -3.35), B(13.65, 0.03, 0.12, 0.125, 2.465, -3.35)] + [B(0.08, 0.5, 0.12, x, 2.72, -3.35) for x in [-3.3, 0.1, 3.5]]
+frame = _south + _east + _clere | mat("steel", color=(0.17, 0.17, 0.165), metallic=0.5, roughness=0.42) | group("body/frame")
+leaf = [B(0.05, 2.86, 0.04, x, 1.5, 3.535) for x in [0.42, 2.78]] + [B(2.41, 0.05, 0.04, 1.6, y, 3.535) for y in [0.095, 2.905]] | mat("steel", color=(0.17, 0.17, 0.165), metallic=0.5, roughness=0.42) | group("body/leaf")
+
+def pane_s(a, b) = B(b - a, 2.87, 0.02, (a + b) / 2, 1.505, 3.45)
+def pane_e(a, b) = B(0.02, 2.87, b - a, 6.95, 1.505, (a + b) / 2)
+def pane_c(a, b) = B(b - a, 0.48, 0.02, (a + b) / 2, 2.72, -3.35)
+glass = [pane_s(a, b) for (a, b) in [(-6.7, -3.23), (-3.17, -1.23), (-1.17, 0.77), (0.83, 2.77), (5.23, 6.9)]] + [pane_e(a, b) for (a, b) in [(-3.2, -1.18), (-1.12, 1.12), (1.18, 3.4)]] + [pane_c(a, b) for (a, b) in [(-6.7, -3.34), (-3.26, 0.06), (0.14, 3.46), (3.54, 6.9)]] + [B(2.31, 2.76, 0.02, 1.6, 1.5, 3.535), B(1.52, 1.02, 0.02, 4.8, 1.55, -3.35), B(0.02, 0.62, 2.12, -6.85, 1.5, 0.7)] | mat("glass", color=(0.80, 0.85, 0.84, 0.16), roughness=0.04) | intent("sheet") | group("body/glass")
+
+# oak brise-soleil in front of the kitchen
+slats = [B(0.05, 2.9, 0.14, -6.9 + i * 0.172, 1.47, 3.58) for i in range(22)] + [B(3.71, 0.04, 0.14, -5.094, y, 3.58) for y in [0.02, 2.92]] | mat("joinery", color=(0.79, 0.69, 0.57), roughness=0.6) | group("body/slats")
+
+# ---------------------------------------------------------------- fireplace wall (the object of the study)
+fire_wall = B(0.4, 2.96, 4.05, -2.6, 1.52, -1.175) | cut(B(0.35, 0.46, 1.7, -2.475, 1.08, -1.5)) | mat("wall", color=(0.71, 0.69, 0.63), roughness=0.9) | group("body/fire_wall")
+firebox = B(0.25, 0.46, 1.7, -2.525, 1.08, -1.5) | cut(B(0.25, 0.40, 1.64, -2.495, 1.08, -1.5)) | mat("dark", color=(0.08, 0.08, 0.075), roughness=0.9) | group("body/firebox")
+ember = B(0.05, 0.04, 1.36, -2.50, 0.90, -1.5) | mat("ember", color=(0.10, 0.08, 0.07), roughness=1) | group("body/ember")
+hearth = bev(B(0.5, 0.36, 4.05, -2.15, 0.22, -1.175), 0.01) | mat("charcoal", color=(0.23, 0.23, 0.215), roughness=0.6) | group("body/hearth")
+
+# ---------------------------------------------------------------- joinery
+# tall cabinets: recessed plinth, shadow gaps between six doors and at mid height
+cabinets = B(3.9, 2.4, 0.6, -4.75, 1.24, -2.9) | cut(B(4.0, 0.09, 0.05, -4.75, 0.085, -2.62)) | cut([B(0.01, 2.26, 0.03, -6.7 + 0.65 * i, 1.29, -2.6) for i in range(1, 6)]) | cut(B(3.86, 0.01, 0.03, -4.75, 1.5, -2.6)) | mat("joinery", color=(0.79, 0.69, 0.57), roughness=0.6) | group("body/cabinets")
+island = B(2.4, 0.86, 0.9, -4.8, 0.47, 0.7) | cut(B(2.5, 0.09, 0.05, -4.8, 0.085, 1.13)) | cut(B(2.5, 0.09, 0.05, -4.8, 0.085, 0.27)) | cut([B(0.01, 0.74, 0.03, -4.8 + 0.6 * i, 0.52, 1.15) for i in [-1, 0, 1]]) | mat("joinery", color=(0.79, 0.69, 0.57), roughness=0.6) | group("body/island")
+island_top = bev(B(2.52, 0.04, 1.0, -4.8, 0.92, 0.7), 0.006) | mat("stone", color=(0.85, 0.80, 0.72), roughness=0.42) | group("body/island_top")
+console = B(5.6, 0.40, 0.45, 2.9, 0.30, -2.97) | cut([B(0.01, 0.36, 0.03, 0.1 + 0.933 * i, 0.30, -2.745) for i in range(1, 6)]) | add(B(5.5, 0.06, 0.38, 2.9, 0.07, -3.0)) | mat("joinery", color=(0.79, 0.69, 0.57), roughness=0.6) | group("body/console")
+table = bev(B(1.0, 0.05, 2.4, 5.75, 0.745, -0.7), 0.008) | add([B(0.8, 0.70, 0.06, 5.75, 0.39, z) for z in [-1.6, 0.2]]) | mat("joinery", color=(0.79, 0.69, 0.57), roughness=0.6) | group("body/table")
+bench_n = bev(B(0.34, 0.04, 2.0, 5.0, 0.47, -0.7), 0.006) | mat("joinery", color=(0.79, 0.69, 0.57), roughness=0.6) | group("body/bench_n")
+bench_s = bev(B(0.34, 0.04, 2.0, 6.5, 0.47, -0.7), 0.006) | mat("joinery", color=(0.79, 0.69, 0.57), roughness=0.6) | group("body/bench_s")
+def bench_frame(x) = [B(0.3, 0.41, 0.04, x, 0.245, z) for z in [-1.5, 0.1]] + [B(0.03, 0.03, 1.6, x, 0.43, -0.7)]
+bench_frame_n = bench_frame(5.0) | mat("steel", color=(0.17, 0.17, 0.165), metallic=0.5, roughness=0.42) | group("body/bench_frame_n")
+bench_frame_s = bench_frame(6.5) | mat("steel", color=(0.17, 0.17, 0.165), metallic=0.5, roughness=0.42) | group("body/bench_frame_s")
+def stool(x, z) = revolve([(0, F), (0.16, F), (0.16, F + 0.02), (0.03, F + 0.05), (0.03, 0.60), (0.17, 0.62), (0.17, 0.66), (0, 0.66)], segs=14) | move(x, -z, 0)
+stool_a = stool(-5.4, 1.55) | smooth(40) | mat("charcoal", color=(0.23, 0.23, 0.215), roughness=0.6) | group("body/stool_a")
+stool_b = stool(-4.2, 1.55) | smooth(40) | mat("charcoal", color=(0.23, 0.23, 0.215), roughness=0.6) | group("body/stool_b")
+
+# ---------------------------------------------------------------- furnishings
+rug = vbev(B(3.9, 0.02, 2.7, 0.75, 0.05, -0.25), 0.03, 2) | mat("rug", color=(0.85, 0.82, 0.76), roughness=1) | intent("sheet") | group("body/rug")
+
+# sofa, facing the fire. Local frame, then placed at (2.15, 0.06, -0.35)
+def soft(m, w=0.05) = bev(m, w, 2)
+_sofa = soft(B(0.98, 0.25, 2.6, 0, 0.225, 0), 0.03) | add(soft(B(0.24, 0.54, 2.6, 0.37, 0.59, 0))) | add([soft(B(0.98, 0.32, 0.2, 0, 0.48, z)) for z in [-1.2, 1.2]]) | add([soft(B(0.74, 0.18, 1.08, -0.12, 0.42, z), 0.06) for z in [-0.55, 0.55]])
+sofa = _sofa | move(2.15, 0.35, 0.06) | smooth(50) | mat("boucle", color=(0.92, 0.90, 0.85), roughness=1) | group("body/sofa")
+sofa_base = B(0.85, 0.1, 2.4, 2.15, 0.11, -0.35) | mat("dark", color=(0.08, 0.08, 0.075), roughness=0.9) | group("body/sofa_base")
+cushion = soft(BR(0.12, 0.36, 0.5, 2.15 + 0.14, 0.06 + 0.72, -0.35 + 0.72, 0, 0, -14), 0.04) | smooth(50) | mat("leather", color=(0.61, 0.36, 0.27), roughness=0.7) | group("body/cushion")
+
+coffee_table = bev(B(0.85, 0.28, 1.6, 0.3, 0.20, -0.35), 0.012) | mat("stone", color=(0.85, 0.80, 0.72), roughness=0.42) | group("body/coffee_table")
+book_a = BR(0.3, 0.03, 0.42, 0.25, 0.355, -0.75, 0, 11.5, 0) | mat("charcoal", color=(0.23, 0.23, 0.215), roughness=0.6) | group("body/book_a")
+book_b = BR(0.26, 0.03, 0.36, 0.26, 0.385, -0.74, 0, -5.7, 0) | mat("ceramic", color=(0.94, 0.91, 0.86), roughness=0.5) | group("body/book_b")
+bowl = revolve([(0, 0.34), (0.10, 0.34), (0.17, 0.43), (0.16, 0.43), (0.095, 0.352), (0, 0.352)], segs=16) | move(0.35, -0.1, 0) | smooth(50) | mat("terracotta", color=(0.69, 0.42, 0.31), roughness=0.8) | group("body/bowl")
+
+# lounge chair: leather sling on a steel frame. Local frame, then turned and placed
+_seat = soft(BR(0.72, 0.09, 0.70, 0.02, 0.36, 0, 0, 0, 5.7), 0.03) | add(soft(BR(0.09, 0.62, 0.70, -0.36, 0.66, 0, 0, 0, 16), 0.03))
+chair = _seat | rot(0, 0, -40.1) | move(-0.7, 2.2, F) | smooth(50) | mat("leather", color=(0.61, 0.36, 0.27), roughness=0.7) | group("body/chair")
+_side = [BR(0.82, 0.025, 0.025, -0.02, 0.52, z, 0, 0, 2.9) for z in [-0.37, 0.37]] + [B(0.025, 0.53, 0.025, x, 0.265, z) for x in [0.36, -0.4] for z in [-0.37, 0.37]] + [B(0.025, 0.025, 0.765, x, 0.25, 0) for x in [0.36, -0.4]]
+chair_frame = _side | rot(0, 0, -40.1) | move(-0.7, 2.2, F) | mat("steel", color=(0.17, 0.17, 0.165), metallic=0.5, roughness=0.42) | group("body/chair_frame")
+
+side_table = CY(0.2, 0.46, -0.25, F, -2.9, segs=24) | bevel(top_rim, 0.012) | smooth(40) | mat("charcoal", color=(0.23, 0.23, 0.215), roughness=0.6) | group("body/side_table")
+lamp_stand = CY(0.14, 0.02, 3.05, F, -2.05) | add(CY(0.012, 1.5, 3.05, F + 0.01, -2.05, segs=10)) | smooth(40) | mat("steel", color=(0.17, 0.17, 0.165), metallic=0.5, roughness=0.42) | group("body/lamp_stand")
+lamp_shade = revolve([(0.164, 1.46), (0.17, 1.46), (0.11, 1.70), (0.104, 1.70), (0.164, 1.46)], segs=16) | move(3.05, 2.05, 0) | smooth(60) | mat("lamp", color=(0.95, 0.92, 0.85), roughness=0.6) | group("body/lamp_shade")
+
+art_frame = BR(0.99, 1.31, 0.02, 1.4, 1.17, -3.125, -4, 0, 0) | mat("charcoal", color=(0.23, 0.23, 0.215), roughness=0.6) | group("body/art_frame")
+vase_a = revolve([(0, 0.50), (0.07, 0.50), (0.125, 0.62), (0.10, 0.80), (0.06, 0.88), (0.075, 0.92), (0.065, 0.92), (0.05, 0.88), (0, 0.88)], segs=14) | move(3.6, 2.95, 0) | smooth(60) | mat("terracotta", color=(0.69, 0.42, 0.31), roughness=0.8) | group("body/vase_a")
+orb_a = sphere(0.14, segs=14, rings=8, at=(4.0, 2.98, 0.64)) | smooth(60) | mat("ceramic", color=(0.94, 0.91, 0.86), roughness=0.5) | group("body/orb_a")
+box_a = bev(BR(0.34, 0.07, 0.26, 4.5, 0.535, -2.95, 0, 5.7, 0), 0.006) | mat("charcoal", color=(0.23, 0.23, 0.215), roughness=0.6) | group("body/box_a")
+vase_b = revolve([(0, 0.40), (0.07, 0.40), (0.085, 0.60), (0.10, 0.90), (0.092, 0.90), (0.077, 0.60), (0.062, 0.412), (0, 0.412)], segs=14) | move(-2.12, -0.35, 0) | smooth(60) | mat("ceramic", color=(0.94, 0.91, 0.86), roughness=0.5) | group("body/vase_b")
+orb_b = sphere(0.13, segs=14, rings=8, at=(-2.12, 2.9, 0.53)) | smooth(60) | mat("terracotta", color=(0.69, 0.42, 0.31), roughness=0.8) | group("body/orb_b")
+bowl_b = revolve([(0, 0.94), (0.13, 0.94), (0.20, 1.04), (0.19, 1.04), (0.125, 0.952), (0, 0.952)], segs=16) | move(-4.4, -0.75, 0) | smooth(50) | mat("ceramic", color=(0.94, 0.91, 0.86), roughness=0.5) | group("body/bowl_b")
+
+# ---------------------------------------------------------------- roof (lifts off in the axonometric)
+roof_slab = bev(B(16.6, 0.38, 9.4, 0.2, 3.21, 0.6), 0.02) | cut(B(16.2, 0.2, 9.0, 0.2, 3.40, 0.6)) | mat("roof", color=(0.90, 0.88, 0.84), roughness=0.9) | group("roof/slab")
+gravel = B(16.2, 0.03, 9.0, 0.2, 3.315, 0.6) | cut(CY(0.11, 0.2, -2.6, 3.25, -1.5, segs=14)) | mat("gravel", color=(0.74, 0.72, 0.67), roughness=1) | intent("sheet") | group("roof/gravel")
+flue = pipe(0.11, 0.095, 0.88, segs=14, at=(-2.6, 1.5, 0), z0=3.30) | add(CY(0.16, 0.02, -2.6, 4.20, -1.5)) | add([B(0.015, 0.07, 0.015, -2.6 + dx, 4.17, -1.5 + dz) for (dx, dz) in [(0.1, 0), (-0.1, 0), (0, 0.1), (0, -0.1)]]) | smooth(40) | mat("steel", color=(0.17, 0.17, 0.165), metallic=0.5, roughness=0.42) | group("roof/flue")
+soffit = B(16.4, 0.02, 9.2, 0.2, 3.01, 0.6) | mat("joinery", color=(0.79, 0.69, 0.57), roughness=0.6) | intent("sheet") | group("roof/soffit")
+pendant = B(0.07, 0.06, 1.8, 5.75, 1.72, -0.7) | add([CY(0.005, 1.26, 5.75, 1.74, z, segs=6) for z in [-1.4, 0]]) | mat("steel", color=(0.17, 0.17, 0.165), metallic=0.5, roughness=0.42) | group("roof/pendant")
+pendant_light = B(0.05, 0.012, 1.74, 5.75, 1.684, -0.7) | mat("lamp", color=(0.95, 0.92, 0.85), roughness=0.6) | group("roof/pendant_light")

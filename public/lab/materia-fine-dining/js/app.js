@@ -59,9 +59,10 @@ const ALT = {
   primavera: ['Piatto di stagione: quenelle di ricotta di pecora su vellutata di piselli, piselli crudi, menta, petali e una cialda di pane, su un piatto in gres chiaro.', 'Seasonal dish: sheep\'s ricotta quenelles on pea velouté, raw peas, mint, petals and a bread wafer, on a pale stoneware plate.'],
   autunno: ['Piatto di stagione: fondenti di zucca arrostita su crema al burro nocciola, nocciole tostate, salvia fritta e una cialda di grano saraceno, su un piatto in gres verde oliva.', 'Seasonal dish: roasted pumpkin fondants on brown butter cream, toasted hazelnuts, fried sage and a buckwheat wafer, on an olive green stoneware plate.'],
 };
+const POSTERS = 'v=2';   // posters are cached for a year: bump when they are re-rendered
 function setPosters() {
-  posterA.src = `img/plate-${state.season}.webp`;
-  if (!state.plate) posterB.src = `img/plate-${state.season}-scomposto.webp`;
+  posterA.src = `img/plate-${state.season}.webp?${POSTERS}`;
+  if (!state.plate) posterB.src = `img/plate-${state.season}-scomposto.webp?${POSTERS}`;
   const alt = ALT[state.season];
   if (alt) { posterA.dataset.itAlt = alt[0]; posterA.dataset.enAlt = alt[1]; }
   else if (posterA.dataset.itAlt0) { posterA.dataset.itAlt = posterA.dataset.itAlt0; posterA.dataset.enAlt = posterA.dataset.enAlt0; }
@@ -79,14 +80,19 @@ function setSeason(id) {
   // dissolve the visual without touching layout
   stage.classList.add('is-swapping');
   clearTimeout(swapTimer);
-  swapTimer = setTimeout(() => {
+  if (state.plate) loadModel(id);
+  swapTimer = setTimeout(async () => {
     setPosters();
-    if (state.plate) state.plate.setSeason(id);
-    requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove('is-swapping')));
+    try { if (state.plate) await state.plate.setSeason(id); } catch (err) { lost(); }
+    if (state.season === id) requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove('is-swapping')));
   }, reduced.matches ? 0 : 400);
   onScroll();
 }
-$$('.js-season').forEach((b) => b.addEventListener('click', () => setSeason(b.dataset.season)));
+$$('.js-season').forEach((b) => {
+  b.addEventListener('click', () => setSeason(b.dataset.season));
+  // the other seasons' models are fetched when a visitor reaches for them, not on entry
+  ['pointerenter', 'focus'].forEach((ev) => b.addEventListener(ev, () => { if (state.plate) loadModel(b.dataset.season); }));
+});
 
 /* ---------- explode toggle (works with or without WebGL) ---------- */
 function syncExplodeLabel() {
@@ -147,33 +153,54 @@ $$('.parts li').forEach((li) => {
 });
 
 /* ---------- the 3D plate, loaded after first paint ---------- */
+const modelFiles = {};
+function loadModel(name) {
+  if (!modelFiles[name]) {
+    modelFiles[name] = fetch(`models/${name}.glb`).then((res) => { if (!res.ok) throw new Error(`${name}.glb: ${res.status}`); return res.arrayBuffer(); });
+    modelFiles[name].catch(() => {});   // whoever awaits it handles the failure; this only keeps an early one out of the console
+  }
+  return modelFiles[name];
+}
+function webglAvailable() {
+  try {
+    const c = document.createElement('canvas');
+    return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
+  } catch (e) { return false; }
+}
 async function bootPlate() {
   const conn = navigator.connection || {};
-  if (conn.saveData || (navigator.deviceMemory && navigator.deviceMemory < 2)) return fallback();
+  if (conn.saveData || (navigator.deviceMemory && navigator.deviceMemory < 2) || !webglAvailable()) return fallback();
   try {
-    const mod = await import('./plate.js');
-    if (!mod.webglAvailable()) return fallback();
+    loadModel('plate'); loadModel(state.season);   // download next to three.js, not after it
+    const mod = await import('./plate.js?v=2');
+    await new Promise((done) => setTimeout(done));   // let input in between evaluating three.js and building the scene
     const plate = mod.createPlate({
-      canvas, labels, reducedMotion: reduced.matches,
+      canvas, labels, reducedMotion: reduced.matches, loadModel,
       bleed: () => (desktop.matches ? 0.16 : 0),
       onFirstFrame: () => stage.classList.add('is-live'),
     });
     plate.resize();
-    plate.setSeason(state.season);
+    const asked = state.season;
+    await plate.setSeason(asked);
     if (state.exploded) plate.force(1); else if (reduced.matches) plate.force(0);
     state.plate = plate;
     window.__materia = plate;
+    if (asked !== state.season) plate.setSeason(state.season).catch(lost);   // the visitor changed season while the models loaded
     stage.classList.remove('is-exploded');
     pauseBtn.hidden = reduced.matches;
-    new IntersectionObserver(([en]) => plate.setVisible(en.isIntersecting && !document.hidden), { rootMargin: '80px' }).observe(stage);
-    document.addEventListener('visibilitychange', () => plate.setVisible(!document.hidden));
+    // draw only while the stage is on screen and the tab is in front
+    let onScreen = true;
+    const watch = () => plate.setVisible(onScreen && !document.hidden);
+    new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; watch(); }, { rootMargin: '80px' }).observe(stage);
+    document.addEventListener('visibilitychange', watch);
     if ('ResizeObserver' in window) new ResizeObserver(() => plate.resize()).observe(canvas);
-    canvas.addEventListener('materia:lost', () => { state.plate = null; stage.classList.remove('is-live'); pauseBtn.hidden = true; fallback(); });
+    canvas.addEventListener('materia:lost', lost);
     onScroll();
     plate.start();
   } catch (err) { fallback(); }
 }
 function fallback() { posterB.hidden = false; setPosters(); onScroll(); }
+function lost() { if (state.plate) state.plate.stop(); state.plate = null; stage.classList.remove('is-live'); pauseBtn.hidden = true; fallback(); }
 
 /* ---------- reveals ---------- */
 if ('IntersectionObserver' in window) {
@@ -242,28 +269,43 @@ $('#book-again').addEventListener('click', () => { form.reset(); msg.textContent
 // links to #prenota move focus into the form region (keyboard users land where they expect)
 $$('a[href="#prenota"]').forEach((a) => a.addEventListener('click', () => setTimeout(() => $('#prenota').focus({ preventScroll: true }), 0)));
 
-/* concept marker: step aside whenever it would sit on a control */
+/* concept marker: step aside whenever it would sit on a control or on text */
 {
   const pill = $('.concept');
   const CONTROLS = 'a[href], button, input, select, textarea, summary, [role="button"], [tabindex="0"]';
-  let queued = false, later = 0;
+  const range = document.createRange();
+  const apart = (r, p) => r.width < 2 || r.right < p.left - 4 || r.left > p.right + 4 || r.bottom < p.top - 4 || r.top > p.bottom + 4;
+  const shown = (el) => !el.checkVisibility || el.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+  // text: every element whose box reaches the marker is measured line box by line box
+  const blocks = $$('body *').filter((el) => !pill.contains(el) && !/^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName));
+  const onText = (p) => {
+    for (const el of blocks) {
+      if (apart(el.getBoundingClientRect(), p)) continue;
+      for (const node of el.childNodes) {
+        if (node.nodeType !== 3 || !node.nodeValue.trim()) continue;
+        range.selectNodeContents(node);
+        for (const r of range.getClientRects()) if (!apart(r, p) && shown(el)) return true;
+      }
+    }
+    return false;
+  };
+  let queued = false, later = 0, settled = 0;
   const check = () => {
     queued = false;
     const p = pill.getBoundingClientRect();
     let hit = false;
     for (const el of document.querySelectorAll(CONTROLS)) {
-      if (el === pill) continue;
-      const r = el.getBoundingClientRect();
-      if (r.width < 2 || r.right < p.left - 4 || r.left > p.right + 4 || r.bottom < p.top - 4 || r.top > p.bottom + 4) continue;
-      if (el.checkVisibility && !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+      if (el === pill || apart(el.getBoundingClientRect(), p) || !shown(el)) continue;
       hit = true; break;
     }
-    pill.classList.toggle('is-aside', hit);
+    pill.classList.toggle('is-aside', hit || onText(p));
   };
   const queue = () => {
     if (!queued) { queued = true; requestAnimationFrame(check); }
     clearTimeout(later); later = setTimeout(check, 180);
+    clearTimeout(settled); settled = setTimeout(check, 1300);   // after the dish labels have faded in
   };
+  addEventListener('transitionend', queue);                      // text revealed under the marker after the scroll stopped
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', queue);
   addEventListener('click', queue);

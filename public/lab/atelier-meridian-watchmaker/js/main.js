@@ -12,9 +12,13 @@ const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t *
 const DEG = Math.PI / 180;
 
 let hasGL = false;
+/* Until the watch is up, lay the page out as if it will be: a browser with WebGL 2 nearly always
+   gets it, and the pinned anatomy section keeps the photographs below it far enough away not to
+   be fetched on arrival. */
+let glPending = 'WebGL2RenderingContext' in window;
 let compact = true;
 function layoutMode() {
-  compact = !hasGL || reduced || innerWidth <= 900 || innerHeight < 560;
+  compact = !(hasGL || glPending) || reduced || innerWidth <= 900 || innerHeight < 560;
   root.classList.toggle('scrolly', !compact);
 }
 layoutMode();
@@ -122,7 +126,7 @@ config.addEventListener('change', e => {
   if (e.target.name === 'dial') { cfg.dial = e.target.value; watch && watch.applyDial(cfg.dial); }
   if (e.target.name === 'strap') { cfg.strap = e.target.value; watch && watch.applyStrap(cfg.strap); }
   updateConfigName(); spin = 1; wake(1400);
-  const fb = $('#fin-fallback'); if (!hasGL) fb.src = `img/v-${cfg.dial}-${cfg.strap}.webp`;
+  const fb = $('#fin-fallback'); if (!hasGL) fb.src = `img/v-${cfg.dial}-${cfg.strap}.webp?v=2`;
 });
 $('#config-cta').addEventListener('click', () => { $('#f-model').value = 'config'; const m = $('#f-msg'); if (!m.value || m.dataset.auto) { m.value = $('#config-name').textContent; m.dataset.auto = '1'; } });
 $$('[data-model]').forEach(a => a.addEventListener('click', () => { $('#f-model').value = a.dataset.model; }));
@@ -227,7 +231,10 @@ function loop(now) {
   const wA = i === 0 ? te : 1 - te;                         // weight of the anatomy stage
   if (drag.ty !== 0 && !drag.on && (i === 0 || te < .3)) { drag.ty = 0; drag.tx = 0; }
   p.rx += cur.py * .07 * p.tilt; p.ry += cur.px * .11 * p.tilt;
-  watch.frame({ x: p.x, y: p.y, ppu: p.ppu, rx: p.rx, ry: p.ry, explode: p.e, gap: p.gap, active: step - 1, liftY: p.liftY, liftX: p.liftX, dt });
+  /* the movement runs while it can be seen: exploded, or the back turned to the visitor */
+  const running = !reduced && watch.state.rear && (p.e > .05 || Math.cos(p.ry) < .15);
+  if (running) wake(120);
+  watch.frame({ x: p.x, y: p.y, ppu: p.ppu, rx: p.rx, ry: p.ry, explode: p.e, gap: p.gap, active: step - 1, liftY: p.liftY, liftX: p.liftX, dt, beat: running ? now / 1000 : null });
 
   /* labels */
   const on = wA > .93 && cur.e > .86;
@@ -243,35 +250,51 @@ function loop(now) {
   }
 }
 let PARTS = [];
+const STUDIO = /[?&]studio\b/.test(location.search);
 /* ?t=10:08:37 freezes the hands, used to render the stills */
 const FIXED = (() => { const m = /[?&]t=(\d+):(\d+):?(\d+)?/.exec(location.search); if (!m) return null; const d = new Date(); d.setHours(+m[1], +m[2], +(m[3] || 0), 0); return d; })();
 
 function sizeCanvas() { if (!watch) return; watch.resize(canvas.clientWidth, canvas.clientHeight); wake(400); }
 
+/* The movement and the case back cannot be seen on arrival: their file is fetched at the
+   visitor's first move, long before the scroll reaches the anatomy. */
+const MOVES = ['scroll', 'wheel', 'pointerdown', 'touchstart', 'keydown'];
+function wantRear() {
+  MOVES.forEach(n => removeEventListener(n, wantRear));
+  if (watch) watch.loadRear().then(() => wake(600));
+}
+
 async function start() {
+  const asked = { ...cfg };
+  let made;
   try {
-    const probe = document.createElement('canvas');
-    if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) throw new Error('no webgl');
-    const mod = await import('./watch.js');
-    PARTS = mod.PARTS;
-    watch = mod.createWatch(canvas, { dpr: innerWidth < 900 ? 1.75 : 2, dial: cfg.dial, strap: cfg.strap });
-    hasGL = true;
+    /* asked for here, before anything is downloaded: without WebGL 2 the library is never fetched */
+    const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, depth: true, stencil: false, premultipliedAlpha: true });
+    if (!gl) throw new Error('no webgl2');
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); watch = null; fallback(); });
+    const mod = await import('./watch.js?v=2');
+    PARTS = mod.PARTS;
+    made = await mod.createWatch(canvas, gl, { dpr: innerWidth < 900 ? 1.75 : 2, dial: asked.dial, strap: asked.strap, small: innerWidth < 900 });
+    if (gl.isContextLost()) throw new Error('context lost');
   } catch (err) { console.warn('[meridian] WebGL unavailable, using static stills.', err && err.message); fallback(); return; }
+  watch = made; hasGL = true; glPending = false;
+  if (cfg.dial !== asked.dial) watch.applyDial(cfg.dial);
+  if (cfg.strap !== asked.strap) watch.applyStrap(cfg.strap);
   layoutMode(); sizeCanvas();
+  if (STUDIO || scrollY > 4) wantRear(); else MOVES.forEach(n => addEventListener(n, wantRear, { passive: true }));
   $('#drag-hint').hidden = false;
   root.classList.add('gl-ready');
   if (document.fonts && document.fonts.load) {
     Promise.all([document.fonts.load('500 40px "Cormorant Garamond"'), document.fonts.load('400 20px "IBM Plex Mono"')]).then(() => { watch && watch.redrawText(); wake(600); }).catch(() => {});
   }
-  if (/[?&]studio\b/.test(location.search)) window.__meridian = { watch, wake }; // only for regenerating stills
+  if (STUDIO) window.__meridian = { watch, wake }; // only for regenerating stills
   wake(1500);
 }
 function fallback() {
-  hasGL = false; root.classList.add('no-webgl'); root.classList.remove('gl-ready'); layoutMode();
+  hasGL = false; glPending = false; root.classList.add('no-webgl'); root.classList.remove('gl-ready'); layoutMode();
   $$('.fallback-img').forEach(img => { img.src = img.dataset.fallback; img.hidden = false; });
-  if (!$('.stage-hero img')) { const im = new Image(); im.src = 'img/still-hero.webp'; im.alt = ''; im.className = 'fallback-img'; stages.hero.appendChild(im); }
-  $('#fin-fallback').src = `img/v-${cfg.dial}-${cfg.strap}.webp`;
+  if (!$('.stage-hero img')) { const im = new Image(); im.src = 'img/still-hero.webp?v=2'; im.alt = ''; im.className = 'fallback-img'; stages.hero.appendChild(im); }
+  $('#fin-fallback').src = `img/v-${cfg.dial}-${cfg.strap}.webp?v=2`;
 }
 
 /* events */

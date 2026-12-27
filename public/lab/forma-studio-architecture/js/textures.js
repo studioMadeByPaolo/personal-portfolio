@@ -25,6 +25,9 @@ function shade(hex, amt) {
 function canvas(size) {
   const c = document.createElement('canvas');
   c.width = c.height = size;
+  // every finish ends with a per-pixel grain pass: keep these canvases in CPU memory, a GPU-backed
+  // one stalls on each getImageData
+  c.getContext('2d', { willReadFrequently: true });
   return c;
 }
 

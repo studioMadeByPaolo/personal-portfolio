@@ -1,28 +1,14 @@
-// Velvet Hour — "Il rituale": one glass, built in sequence. No fluid simulation:
-// a lathe-turned liquid revealed by a clipping plane, a wobbling surface disc, and highlights.
+// Velvet Hour — "Il rituale": one glass, built in sequence. The glasses, their liquid, the ice
+// and the cherry are Sculta models (models/ritual.glb). No fluid simulation: the liquid mesh is
+// revealed by a clipping plane under a wobbling surface disc.
 import {
-  THREE, woodTexture, glowTexture, shadowTexture, glassMaterial, lathe, cutProfile, radiusAt,
-  roundedBox, peelGeometry, makeEnvironment, ease, rng,
-} from './kit.js';
+  THREE, woodTexture, glowTexture, shadowTexture, glassMaterial, profileOf, radiusAt,
+  peelGeometry, makeEnvironment, compileShaders, ease, rng,
+} from './kit.js?v=2';
+import { standard } from './glb.js?v=2';
 
-const GLASSES = {
-  coupe: {
-    outer: [[0.038, 0], [0.036, 0.004], [0.008, 0.009], [0.005, 0.02], [0.005, 0.085], [0.01, 0.094], [0.03, 0.104], [0.048, 0.122], [0.054, 0.142]],
-    inner: [[0, 0.097], [0.012, 0.098], [0.03, 0.107], [0.046, 0.124], [0.052, 0.142]], fill: 0.132,
-  },
-  rocks: {
-    outer: [[0, 0], [0.04, 0], [0.042, 0.004], [0.0445, 0.09]],
-    inner: [[0, 0.014], [0.037, 0.014], [0.0395, 0.02], [0.042, 0.09]], fill: 0.05,
-  },
-  highball: {
-    outer: [[0, 0], [0.031, 0], [0.033, 0.004], [0.0345, 0.155]],
-    inner: [[0, 0.011], [0.0295, 0.011], [0.031, 0.016], [0.0325, 0.155]], fill: 0.128,
-  },
-  nora: {
-    outer: [[0.034, 0], [0.032, 0.004], [0.007, 0.008], [0.0045, 0.02], [0.0045, 0.09], [0.012, 0.1], [0.03, 0.115], [0.0365, 0.14], [0.034, 0.166]],
-    inner: [[0, 0.103], [0.012, 0.104], [0.028, 0.117], [0.0345, 0.14], [0.0322, 0.166]], fill: 0.15,
-  },
-};
+// How high each glass is poured, in metres above the counter.
+const FILL = { coupe: 0.129, rocks: 0.05, highball: 0.128, nora: 0.15 };
 
 export const DRINKS = {
   velluto:     { glass: 'coupe',    color: 0x8a1026, glow: 0xff3040, steps: ['pour', 'peel', 'cherry'],    peel: 0xe0701a },
@@ -31,11 +17,13 @@ export const DRINKS = {
   senzafretta: { glass: 'nora',     color: 0xc9603a, glow: 0xff8a60, steps: ['pour', 'peel', 'drops'],     peel: 0xf2a25a },
 };
 
-export function createRitual(canvas, { maxDpr = 1.75, onStep = () => {}, preserve = false } = {}) {
+export function createRitual(canvas, models, { maxDpr = 1.5, onStep = () => {}, preserve = false } = {}) {
+  const part = (name) => { const p = models[name]; if (!p) throw new Error(`ritual.glb: missing ${name}`); return p; };
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: preserve });
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.1;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.debug.checkShaderErrors = false; // the info-log queries make the first frame wait for every shader
   renderer.localClippingEnabled = true;
 
   const BG = 0x150d15;
@@ -79,40 +67,36 @@ export function createRitual(canvas, { maxDpr = 1.75, onStep = () => {}, preserv
   });
   const wait = (d, tk = token) => tween(d, () => {}, (x) => x, tk);
 
-  const built = {};
+  const built = {}, iceGeo = {};
   function build(id) {
     if (built[id]) return built[id];
-    const d = DRINKS[id], G = GLASSES[d.glass];
+    const d = DRINKS[id];
     const g = new THREE.Group(); g.visible = false; scene.add(g);
-    const stem = d.glass === 'coupe' || d.glass === 'nora';
-    if (stem && !G.smooth) { G.inner = smooth(G.inner, 26); G.outer = G.outer.slice(0, 5).concat(smooth(G.outer.slice(4), 26).slice(1)); G.smooth = true; }
-    const outerGeo = lathe(G.outer, 64);
-    const innerGeo = lathe(G.inner, 64);
-    const b1 = new THREE.Mesh(outerGeo, mGlassBack); b1.renderOrder = 2;
-    const b2 = new THREE.Mesh(innerGeo, mGlassBack); b2.renderOrder = 2;
-    const f1 = new THREE.Mesh(outerGeo, mGlassFront); f1.renderOrder = 7;
-    g.add(b1, b2, f1);
-    // rim highlight ring
-    const top = G.outer[G.outer.length - 1];
-    const lip = new THREE.Mesh(new THREE.TorusGeometry(top[0], 0.0009, 8, 96), mGlassFront); lip.rotation.x = Math.PI / 2; lip.position.y = top[1]; lip.renderOrder = 7; g.add(lip);
+    // one closed mesh with real wall thickness: far faces first, near faces over the drink
+    const glassGeo = part(d.glass + '_glass').geometry, liquidGeo = part(d.glass + '_liquid').geometry;
+    const back = new THREE.Mesh(glassGeo, mGlassBack); back.renderOrder = 2;
+    const front = new THREE.Mesh(glassGeo, mGlassFront); front.renderOrder = 7;
+    g.add(back, front);
+    glassGeo.computeBoundingBox(); liquidGeo.computeBoundingBox();
+    const G = { inner: profileOf(liquidGeo), fill: FILL[d.glass] };
 
     const plane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
     const col = new THREE.Color(d.color);
     const mLiq = new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.3, roughness: 0.1, transparent: true, opacity: d.opacity || 0.88, depthWrite: false, clippingPlanes: [plane], envMapIntensity: 1.2 });
-    const maxFill = G.fill + 0.016;
-    const liquid = new THREE.Mesh(lathe(cutProfile(G.inner, maxFill, 0.975), 64), mLiq); liquid.renderOrder = 3; g.add(liquid);
+    const liquid = new THREE.Mesh(liquidGeo, mLiq); liquid.renderOrder = 3; g.add(liquid);
     const mSurf = new THREE.MeshStandardMaterial({ color: col.clone().multiplyScalar(0.8), emissive: col, emissiveIntensity: 0.34, roughness: 0.14, transparent: true, opacity: 0.9, depthWrite: false, envMapIntensity: 0.55 });
     const surf = new THREE.Mesh(new THREE.CircleGeometry(1, 64), mSurf); surf.rotation.x = -Math.PI / 2; surf.renderOrder = 4;
     const surfPivot = new THREE.Group(); surfPivot.add(surf); g.add(surfPivot);
     const stream = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0034, 1, 10), new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.6, roughness: 0.05, transparent: true, opacity: 0 }));
     stream.renderOrder = 5; g.add(stream);
 
-    const o = { id, d, G, g, plane, liquid, surf, surfPivot, stream, level: 0, base: G.inner[0][1], wob: 0, extras: {} };
-    const rimY = top[1], rimR = G.inner[G.inner.length - 1][0];
+    const o = { id, d, G, g, plane, liquid, surf, surfPivot, stream, level: 0, base: liquidGeo.boundingBox.min.y, wob: 0, extras: {} };
+    const rimY = glassGeo.boundingBox.max.y, rimR = glassGeo.boundingBox.max.x - 0.0013;
 
     if (d.steps.includes('cube') || d.steps.includes('spear')) {
       const spear = d.steps.includes('spear');
-      const geo = spear ? roundedBox(0.036, 0.128, 0.036, 0.004) : roundedBox(0.05, 0.05, 0.05, 0.006);
+      if (!iceGeo[spear]) iceGeo[spear] = part(spear ? 'ice_spear' : 'ice_cube').geometry.clone().center();
+      const geo = iceGeo[spear];
       const ice = new THREE.Group();
       const m = new THREE.Mesh(geo, mIce); m.renderOrder = 6;
       const c = new THREE.Mesh(geo, mIceCore); c.scale.setScalar(0.8); c.renderOrder = 5;
@@ -127,11 +111,9 @@ export function createRitual(canvas, { maxDpr = 1.75, onStep = () => {}, preserv
     }
     if (d.steps.includes('cherry')) {
       const c = new THREE.Group();
-      const pick = new THREE.Mesh(new THREE.CylinderGeometry(0.0009, 0.0009, rimR * 2 + 0.03, 8), mBrass); pick.rotation.z = Math.PI / 2;
-      const knob = new THREE.Mesh(new THREE.SphereGeometry(0.003, 12, 10), mBrass); knob.position.x = rimR + 0.015;
-      const ch = new THREE.Mesh(new THREE.SphereGeometry(0.0105, 28, 20), new THREE.MeshStandardMaterial({ color: 0x3a0410, roughness: 0.12, envMapIntensity: 1.8, emissive: 0x200008, emissiveIntensity: 0.4 }));
-      ch.position.x = -0.006;
-      c.add(pick, knob, ch); c.position.set(0, rimY + 0.0015, -0.012); c.rotation.y = 0.35;
+      const pick = new THREE.Mesh(part('garnish_pick').geometry, mBrass);
+      const ch = new THREE.Mesh(part('garnish_cherry').geometry, standard(part('garnish_cherry').look, { envMapIntensity: 1.8, emissive: 0x200008, emissiveIntensity: 0.4 }));
+      c.add(pick, ch); c.position.set(0, rimY + 0.0015, -0.012); c.rotation.y = 0.35;
       g.add(c); o.extras.cherry = { obj: c, y: c.position.y };
     }
     if (d.steps.includes('rosemary')) {
@@ -168,7 +150,7 @@ export function createRitual(canvas, { maxDpr = 1.75, onStep = () => {}, preserv
     const vis = y > o.base + 0.0015;
     o.liquid.visible = vis; o.surfPivot.visible = vis;
     o.surfPivot.position.y = y;
-    const r = radiusAt(o.G.inner, y) * 0.972;
+    const r = radiusAt(o.G.inner, y) * 0.995;
     o.surf.scale.set(r, r, 1);
     if (o.extras.drops) o.extras.drops.obj.position.y = y + 0.0006;
   }
@@ -328,15 +310,11 @@ export function createRitual(canvas, { maxDpr = 1.75, onStep = () => {}, preserv
 
   return {
     renderer, state, frame, resize, select,
+    compile() { return compileShaders(renderer, scene, camera); },
     replay() { if (current) return select(current.id); },
     busy() { return tweens.size > 0 || (current && current.wob > 0.002) || state.dirty; },
     setPointer(x, y) { state.px = x; state.py = y; },
     setMoving(v) { state.moving = v; },
     dispose() { renderer.dispose(); },
   };
-}
-
-function smooth(profile, n) {
-  const c = new THREE.SplineCurve(profile.map((p) => new THREE.Vector2(p[0], p[1])));
-  return c.getPoints(n).map((v, i, arr) => [i === 0 ? profile[0][0] : Math.max(0, v.x), i ? Math.max(v.y, arr[i - 1].y) : v.y]);
 }

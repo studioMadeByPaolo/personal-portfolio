@@ -1,6 +1,7 @@
-// Forma Studio — page behaviour. The 3D scene is loaded lazily from ./scene.js;
-// everything here keeps working without it (static stills take over).
-import { CATALOGUE, DEFAULTS, getCanvases } from './textures.js';
+// Forma Studio — page behaviour. The 3D scene (./scene.js, three.js, the model) is fetched after
+// first paint and never blocks the page; everything here keeps working without it (static stills
+// take over).
+import { CATALOGUE, DEFAULTS, getCanvases } from './textures.js?v=2';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -94,10 +95,10 @@ function refreshHud() {
 
 /* static stills (no WebGL, save-data, ?static) */
 function stillSrc(i) {
-  if (i === 1) return 'img/stills/s1.webp';
-  if (i === 2) return 'img/stills/s2.webp';
+  if (i === 1) return 'img/stills/s1.webp?v=2';
+  if (i === 2) return 'img/stills/s2.webp?v=2';
   const preset = PRESETS.reduce((a, b) => (Math.abs(b[0] - state.hour) < Math.abs(a[0] - state.hour) ? b : a));
-  return `img/stills/s3-${state.floor}-${state.wall}-${preset[1]}.webp`;
+  return `img/stills/s3-${state.floor}-${state.wall}-${preset[1]}.webp?v=2`;
 }
 let stillShown = '';
 function refreshStill() {
@@ -134,6 +135,8 @@ function onScroll() {
 }
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
+
+const idle = window.requestIdleCallback ? (fn) => requestIdleCallback(fn, { timeout: 1500 }) : (fn) => setTimeout(fn, 60);
 
 /* ---------- study controls ---------- */
 const hourInput = $('#hour'), hourOut = $('#hour-out'), bpInput = $('#bp'), resetBtn = $('#reset'), stateLine = $('#state');
@@ -182,17 +185,21 @@ resetBtn.addEventListener('click', () => {
 });
 $('#controls').addEventListener('submit', (e) => e.preventDefault());
 
-// swatches are painted from the very canvases that texture the 3D model
+// Swatches are painted from the very canvases that texture the 3D model. Each one is a few
+// milliseconds of canvas work, so they are painted one per idle slice instead of all at once.
 function paintSwatches() {
-  for (const fs of $$('.mat')) {
-    const group = fs.dataset.group;
-    for (const input of $$('input', fs)) {
-      const cv = input.parentElement.querySelector('canvas');
-      const src = getCanvases(group, input.value).color;
-      const s = src.width * 0.62;
-      cv.getContext('2d').drawImage(src, 0, 0, s, s * cv.height / cv.width, 0, 0, cv.width, cv.height);
-    }
-  }
+  const jobs = $$('.mat').flatMap((fs) => $$('input', fs).map((input) => [fs.dataset.group, input]));
+  const next = () => {
+    const job = jobs.shift();
+    if (!job) return;
+    const [group, input] = job;
+    const cv = input.parentElement.querySelector('canvas');
+    const src = getCanvases(group, input.value).color;
+    const s = src.width * 0.62;
+    cv.getContext('2d').drawImage(src, 0, 0, s, s * cv.height / cv.width, 0, 0, cv.width, cv.height);
+    idle(next);
+  };
+  idle(next);
 }
 
 /* ---------- boot the scene ---------- */
@@ -206,22 +213,50 @@ function goStatic() {
   if (!PRESETS.some((p) => Math.abs(p[0] - state.hour) < 0.06)) setHour(16, false);
   refreshStill();
 }
+/**
+ * Fetches the gzip copy when the browser can inflate it natively, the plain .glb otherwise.
+ * The CDN is not known to compress model/gltf-binary, so the build ships its own gzip.
+ */
+async function fetchModel(url) {
+  if ('DecompressionStream' in window) {
+    try {
+      const res = await fetch(url + '.gz');
+      if (res.ok) {
+        const bytes = await res.arrayBuffer();
+        const head = new Uint8Array(bytes, 0, 2);
+        // a server that adds Content-Encoding to .gz files has already inflated it
+        if (head[0] !== 0x1f || head[1] !== 0x8b) return bytes;
+        return await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+      }
+    } catch (e) { /* fall through to the plain file */ }
+  }
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`model: HTTP ${res.status}`);
+  return res.arrayBuffer();
+}
+
 async function boot() {
   const lowMem = navigator.deviceMemory && navigator.deviceMemory <= 2;
   const saveData = navigator.connection && navigator.connection.saveData;
   if (params.has('static') || lowMem || saveData || !hasWebGL()) { goStatic(); return; }
   try {
-    const mod = await import('./scene.js');
+    // code and model in parallel; neither is on the critical path of the page
+    const [mod, model] = await Promise.all([import('./scene.js?v=2'), fetchModel('models/pavilion.glb')]);
     const coarse = matchMedia('(pointer: coarse)').matches || innerWidth < 900;
-    scene = mod.createScene({
-      canvas, labelLayer: $('#labels'), reduced, lowPower: coarse, offset: overlayMQ.matches,
+    const box = () => { const r = stage.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; };
+    const [width, height] = box();
+    scene = await mod.createScene({
+      canvas, model, width, height, labelLayer: $('#labels'), reduced, lowPower: coarse, offset: overlayMQ.matches,
       onFirstFrame() { stage.classList.add('live'); },
     });
     scene.onLost = goStatic;
-    const fit = () => { const r = stage.getBoundingClientRect(); scene && scene.resize(Math.round(r.width), Math.round(r.height)); };
-    new ResizeObserver(fit).observe(stage); fit();
+    new ResizeObserver(() => scene && scene.resize(...box())).observe(stage);
     overlayMQ.addEventListener('change', () => { scene && scene.setOffset(overlayMQ.matches); onScroll(); });
-    new IntersectionObserver((es) => scene && scene.setActive(es[0].isIntersecting), { rootMargin: '100px' }).observe(xp);
+    // no frames while the experience is off screen or the tab is in the background
+    let onScreen = true;
+    const wake = () => scene && scene.setActive(onScreen && !document.hidden);
+    new IntersectionObserver((es) => { onScreen = es[0].isIntersecting; wake(); }, { rootMargin: '100px' }).observe(xp);
+    document.addEventListener('visibilitychange', wake);
     progress = computeProgress();
     scene.setProgress(progress); scene.snap();
     for (const g of Object.keys(DEFAULTS)) if (state[g] !== DEFAULTS[g]) scene.setMaterial(g, state[g]);
@@ -337,5 +372,4 @@ try { saved = localStorage.getItem('lang'); } catch (e) { /* ignore */ }
 if (asked === 'it' || asked === 'en') setLang(asked);
 else setLang(saved === 'it' || saved === 'en' ? saved : (/^en/i.test(navigator.language || '') ? 'en' : 'it'), false);
 progress = computeProgress();
-const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 60));
-idle(() => { paintSwatches(); boot(); });
+idle(() => { boot(); paintSwatches(); });

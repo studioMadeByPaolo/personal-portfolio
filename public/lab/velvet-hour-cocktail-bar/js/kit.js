@@ -1,5 +1,5 @@
-// Velvet Hour — shared 3D kit: procedural textures, glass, lathe profiles, environment.
-import * as THREE from '../vendor/three.module.min.js';
+// Velvet Hour — shared 3D kit: procedural textures, glass and liquid shaders, environment.
+import * as THREE from '../vendor/three.velvet.min.js?v=2';
 export { THREE };
 
 export function rng(seed) {
@@ -23,9 +23,12 @@ export function canvasTex(w, h, draw, { srgb = true, repeat = null } = {}) {
   return t;
 }
 
-export function woodTexture(seed = 7, base = '#4a2a18', dark = '#1e0f08', light = '#8a5630') {
+// Drawn in a 1024×512 space; `size` is the real width (the far-away woods use half).
+export function woodTexture(seed = 7, base = '#4a2a18', dark = '#1e0f08', light = '#8a5630', size = 1024) {
   const r = rng(seed);
-  return canvasTex(1024, 512, (g, w, h) => {
+  return canvasTex(size, size / 2, (g) => {
+    const w = 1024, h = 512;
+    g.scale(size / w, size / w);
     g.fillStyle = base; g.fillRect(0, 0, w, h);
     // broad figure
     for (let i = 0; i < 26; i++) {
@@ -54,7 +57,9 @@ export function woodTexture(seed = 7, base = '#4a2a18', dark = '#1e0f08', light 
 
 export function floorTexture() {
   const r = rng(31);
-  return canvasTex(1024, 1024, (g, w, h) => {
+  return canvasTex(512, 512, (g) => {
+    const w = 1024, h = 1024;
+    g.scale(0.5, 0.5);
     g.fillStyle = '#120b0f'; g.fillRect(0, 0, w, h);
     const pw = 64, pl = 256;
     for (let row = -2; row < h / pw + 2; row++) {
@@ -140,26 +145,11 @@ export function liquidMaterial({ glow = 0.6, color = 0xffffff, instanced = true 
   return m;
 }
 
-export function lathe(points, segments = 40, flat = false) {
-  const g = new THREE.LatheGeometry(points.map((p) => new THREE.Vector2(p[0], p[1])), segments);
-  if (flat) { const n = g.toNonIndexed(); n.computeVertexNormals(); return n; }
-  return g;
-}
-
-// Cut an [r, y] profile at height y (linear interpolation) and close it on the axis.
-export function cutProfile(profile, y, shrink = 1) {
-  const out = [];
-  for (let i = 0; i < profile.length; i++) {
-    const p = profile[i];
-    if (p[1] <= y) out.push([p[0] * shrink, p[1]]);
-    else {
-      const q = profile[i - 1];
-      if (q) { const t = (y - q[1]) / (p[1] - q[1]); out.push([(q[0] + (p[0] - q[0]) * t) * shrink, y]); }
-      break;
-    }
-  }
-  out.push([0, out[out.length - 1][1]]);
-  return out;
+// [radius, height] pairs of a turned solid, bottom to top, read back from its mesh.
+export function profileOf(geometry) {
+  const p = geometry.attributes.position, byY = new Map();
+  for (let i = 0; i < p.count; i++) { const y = Math.round(p.getY(i) * 1e5) / 1e5; byY.set(y, Math.max(byY.get(y) || 0, Math.hypot(p.getX(i), p.getZ(i)))); }
+  return [...byY].map(([y, r]) => [r, y]).sort((a, b) => a[1] - b[1]);
 }
 
 export function radiusAt(profile, y) {
@@ -171,22 +161,6 @@ export function radiusAt(profile, y) {
     }
   }
   return profile[profile.length - 1][0];
-}
-
-export function roundedBox(w, h, d, r = 0.004, seg = 5) {
-  const g = new THREE.BoxGeometry(w, h, d, seg, seg, seg);
-  const p = g.attributes.position, v = new THREE.Vector3(), c = new THREE.Vector3();
-  const hx = w / 2 - r, hy = h / 2 - r, hz = d / 2 - r;
-  for (let i = 0; i < p.count; i++) {
-    v.fromBufferAttribute(p, i);
-    c.set(THREE.MathUtils.clamp(v.x, -hx, hx), THREE.MathUtils.clamp(v.y, -hy, hy), THREE.MathUtils.clamp(v.z, -hz, hz));
-    v.sub(c);
-    if (v.lengthSq() > 1e-12) v.setLength(r);
-    v.add(c);
-    p.setXYZ(i, v.x, v.y, v.z);
-  }
-  g.computeVertexNormals();
-  return g;
 }
 
 // A citrus twist: a ribbon swept along a helix.
@@ -232,6 +206,25 @@ export function makeEnvironment(renderer, { warm = 1 } = {}) {
   pm.dispose();
   s.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
   return rt.texture;
+}
+
+// Compile every shader of a scene before its first frame. Where the driver can do it in the
+// background (KHR_parallel_shader_compile) the page stays responsive meanwhile. Elsewhere each
+// distinct material is compiled and linked in a task of its own, so input gets a turn in between.
+export async function compileShaders(renderer, scene, camera) {
+  if (renderer.extensions.has('KHR_parallel_shader_compile')) { await renderer.compileAsync(scene, camera); return; }
+  const seen = new Set(), firsts = [];
+  scene.traverse((o) => {
+    if (!o.material || o.isLight) return;
+    const key = o.material.uuid + (o.isInstancedMesh ? 'i' : '');
+    if (!seen.has(key)) { seen.add(key); firsts.push(o); }
+  });
+  for (const o of firsts) {
+    renderer.compile(o, camera, scene);
+    const program = renderer.properties.get(o.material).currentProgram;
+    if (program) program.getUniforms(); // waits for the link, here instead of in the first frame
+    await new Promise((r) => setTimeout(r, 0));
+  }
 }
 
 export function webglAvailable() {

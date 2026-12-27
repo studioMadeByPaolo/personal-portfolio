@@ -1,0 +1,19 @@
+# Inverno: seared scallop, saffron cream, olive oil pearls, wood sorrel, rice lace wafer.
+sauce = pool(0.37, 0.02, 0.26, 1.3, 21) | vcolor(ramp=[(0,(0.95,0.72,0.22)),(0.012,(0.88,0.59,0.09)),(0.02,(0.85,0.54,0.06))], axis=z) | smooth(40) | mat("sauce", color=(1,1,1), roughness=0.16)
+
+# scallop: pale fibrous side, crust on the top face. Noise lifts the top unevenly and the colour ramp follows height,
+# so the sear is mottled and darkest on the raised edge.
+scallop = medallion(0.108, 0.088, 0.02, 40) | deform("noise", amount=0.009, scale=14, octaves=3, seed=4) | align_z0(0) | vcolor(ramp=[(0,(0.9,0.82,0.67)),(0.05,(0.95,0.89,0.77)),(0.072,(0.93,0.8,0.58)),(0.082,(0.82,0.55,0.22)),(0.089,(0.62,0.33,0.09)),(0.095,(0.36,0.16,0.04))], axis=z) | smooth(55) | mat("seared", color=(1,1,1), roughness=0.42)
+
+pearl = sphere(1, segs=20, rings=12) | align_z0(0) | vcolor(color=(1,1,1)) | smooth(80) | mat("pearl", color=(0.16,0.2,0.05), roughness=0.08)
+
+# saffron stigma: thin thread that flares at one end
+thread = sweep(circle2d(0.0026, segs=6), bezier([(-0.035,0,0.0035),(-0.012,0.012,0.007),(0.012,-0.008,0.0045),(0.035,0.004,0.0035)], segs=10), scales=[0.55,0.7,1.0,1.8], cap="round") | align_z0(0) | vcolor(ramp=[(-0.035,(0.45,0.05,0.02)),(0.02,(0.62,0.1,0.02)),(0.036,(0.85,0.36,0.05))], axis=x) | smooth(70) | mat("thread", color=(1,1,1), roughness=0.45)
+
+# wood sorrel leaflet (the page sets three around a centre): heart shape with two round lobes, lightly folded on the midrib
+def sw(t) = 0.036*sin(pi*0.56*t)**0.8 + 0.004
+def notch(s) = 0.22*(1 - s/0.55)**2 if s < 0.55 else 0.42*((s - 0.55)/0.45)**2
+leaflet = sheet([[((j/4-1)*sw(i/9), 0.055*(i/9 - (i/9)**3*notch(abs(j/4-1))), 0.24*abs(j/4-1)*sw(i/9) + 0.01*(i/9)**2) for j in range(9)] for i in range(10)], t=0.002) | align_z0(0) | vcolor(ramp=[(0,(0.66,0.76,0.34)),(0.004,(0.44,0.6,0.2)),(0.02,(0.32,0.5,0.15))], axis=z) | smooth(60) | mat("leaf", color=(1,1,1), roughness=0.5)
+
+# rice lace wafer: real holes and 1 mm thickness, curled like it comes off the pan
+wafer = extrude2d(ring(0.235, 40, 0.22, 2.2, 2), 0, 0.005, holes=lace(0.062, 9, 0.181, 3)) | deform("bend", axis=x, angle=64) | decimate(ratio=0.6) | align_z0(0) | vcolor(ramp=[(0,(0.97,0.94,0.87)),(0.03,(0.95,0.9,0.79)),(0.075,(0.86,0.72,0.5))], axis=z) | smooth(40) | mat("wafer", color=(1,1,1), roughness=0.8)

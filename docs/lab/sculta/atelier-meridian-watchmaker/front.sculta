@@ -1,0 +1,67 @@
+# Atelier Meridian, "Meridiano 38": everything on the dial side of the watch. Millimetres.
+# Watch frame: Z is the axis (dial faces +Z, z=0 is the underside of the dial), +Y is 12 o'clock,
+# +X is 3 o'clock (crown). Parts are named <group>_<part>; the group is one of the page's eight
+# layers (crystal, bezel, hands, dial, case) or "strap". pack.mjs merges parts that share a name
+# up to "__" and a material; the material name picks the page's shader.
+units("mm")
+smooth(38)
+
+def polished(m) = m | mat("polished", color=(0.86,0.88,0.88), metallic=1, roughness=0.07)
+def brushed(m) = m | mat("brushed", color=(0.78,0.8,0.81), metallic=1, roughness=0.34)
+def satin(m) = m | mat("satin", color=(0.8,0.82,0.83), metallic=1, roughness=0.22)
+def handmat(m) = m | mat("hand", color=(0.83,0.66,0.4), metallic=1, roughness=0.16)
+def indexmat(m) = m | mat("index", color=(0.83,0.66,0.4), metallic=1, roughness=0.16)
+def glass(m) = m | mat("glass", color=(0.9,0.95,1,0.2), roughness=0.03, transmission=0.9)
+def dialmat(m) = m | mat("dial", color=(0.09,0.14,0.18), metallic=0.3, roughness=0.4)
+def leather(m) = m | mat("leather", color=(0.1,0.16,0.23), roughness=0.62)
+
+SUB = -6.9     # centre of the small seconds on the 6 o'clock axis
+
+# ---------- 05 case: turned middle, four curved lugs, crown tube, spring bars
+_mid = revolve(fillet2d([(16.1,-4.1),(18.3,-4.1,0.25),(19,-3.3,0.5),(19,2.05,0.5),(18.45,2.8,0.2),(16.1,2.8)], segs=2, closed=false) + [(16.1,-4.1)], segs=72)
+_lugp = fillet2d([(13.6,2.72),(17.2,2.7,5),(21.9,0.9,4),(24.1,-2.6,0.9),(23.6,-3.9,0.7),(21.4,-4.1,2.5),(13.6,-4.1)], segs=4)
+# in plan the lug narrows towards its tip
+_lug = extrude2d(_lugp, 10.25, 13.4, plane="yz") | intersect(extrude2d([(10.25,13),(13.4,13),(13.3,17.5),(12.45,24.5),(10.25,24.5)], -6, 6)) | bevel(sharp, 0.26)
+case_body = brushed(_mid)
+case_lugs = satin(_lug | mirror(x) | mirror(y))
+case_bars = polished(cyl(0.32, 20.6, segs=6, axis=x) | move(0,21.9,-1.1) | mirror(y))
+case_tube = polished(cyl(1.25, 1.5, segs=16, axis=x) | move(19.4,0,-0.6))
+
+# crown: fluted barrel with a domed, signed end; its own part so it can be pulled out
+def flute(n, ro, ri) = [((ro if i%2==0 else ri)*cos(i*pi/n), (ro if i%2==0 else ri)*sin(i*pi/n)) for i in range(2*n)]
+_knurl = extrude2d(flute(20, 2.95, 2.66), 0, 2.3, plane="yz") | bevel(top_rim, 0.2) | bevel(bottom_rim, 0.2)
+_dome = revolve(fillet2d([(0,0),(2.35,0),(2.35,0.25,0.3),(1.2,0.75,1.5),(0,0.8)], segs=2, closed=false), segs=20) | rot(0,90,0) | move(2.3,0,0)
+_neck = cyl(1.6, 0.7, segs=16, axis=x) | move(-0.3,0,0)
+case_crown = polished(union([_knurl, _dome, _neck])) | move(20.6,0,-0.6) | pivot((20.6,0,-0.6))
+
+# ---------- 02 bezel: polished, stepped, holds the crystal
+bezel_ring = polished(revolve(fillet2d([(16.25,2.8),(18.5,2.8),(18.5,3.25,0.3),(17.75,4.2,0.6),(16.7,4.5,0.25),(16.25,4.38)], segs=2, closed=false) + [(16.25,2.8)], segs=72))
+
+# ---------- 01 crystal: box-domed sapphire, 0.7 mm thick
+def dome(r) = 4.25 + 1.35*(1 - (r/16.2)*(r/16.2))
+_cry = [(0, dome(0) - 0.7)] + [(15.5*i/6, dome(16.2*i/6) - 0.7) for i in range(1,7)] + [(15.5,3.7),(16.2,3.7),(16.2,4.25)] + [(16.2*(6-i)/6, dome(16.2*(6-i)/6)) for i in range(1,7)]
+crystal_glass = glass(revolve(_cry, segs=56))
+
+# ---------- 04 dial: disc with a sunk seconds register, applied batons, register ring
+_blank = revolve([(0,0),(15.9,0),(15.9,0.28),(0,0.28)], segs=60)
+dial_plate = dialmat(_blank | cut(cyl(3.92, 0.5, segs=40) | move(0,SUB,0.41)))
+_baton = loft([(0,[(-0.37,-1.4),(0.37,-1.4),(0.37,1.4),(-0.37,1.4)]),(0.38,[(-0.1,-1.15),(0.1,-1.15),(0.1,1.15),(-0.1,1.15)])])
+_twelve = union([_baton | scale(0.82,1,1) | move(-0.47,0,0), _baton | scale(0.82,1,1) | move(0.47,0,0)])
+dial_index = indexmat(union([_twelve | move(0,10.75,0.28)] + [_baton | move(0,10.75,0.28) | rot(0,0,-30*h) for h in [1,2,3,4,5,7,8,9,10,11]]))
+dial_register = indexmat(revolve([(3.82,0.16),(4.02,0.16),(4.02,0.36),(3.92,0.4),(3.82,0.36),(3.82,0.16)], segs=40) | move(0,SUB,0))
+
+# ---------- 03 hands: faceted dauphine hour and minute, needle seconds, each on its own pivot
+def dauphine(w, l, tail, h) = loft([(0,[(0,-tail),(w,l*0.12),(0,l),(-w,l*0.12)]),(h,[(0,-tail*0.9),(w*0.06,l*0.12),(0,l*0.985),(-w*0.06,l*0.12)])])
+hands_hour = handmat(union([dauphine(1.07,9.1,1.5,0.42), cyl(1.2,0.3,segs=18,z0=0)])) | move(0,0,0.8) | pivot((0,0,0.8))
+hands_minute = handmat(union([dauphine(0.8,13.6,1.9,0.38), cyl(0.95,0.28,segs=18,z0=0)])) | move(0,0,1.3) | pivot((0,0,1.3))
+_needle = loft([(0,[(-0.1,-1.3),(0.1,-1.3),(0.03,3.5),(-0.03,3.5)]),(0.1,[(-0.1,-1.3),(0.1,-1.3),(0.03,3.5),(-0.03,3.5)])])
+hands_second = handmat(union([_needle, cyl(0.34,0.26,segs=12,z0=0), cyl(0.3,0.1,segs=10,z0=0) | move(0,-1.3,0)])) | move(0,SUB,0.6) | pivot((0,SUB,0.6))
+hands_cap = polished(revolve(fillet2d([(0,0),(0.55,0),(0.55,0.3,0.2),(0,0.42)], segs=2, closed=false), segs=16) | move(0,0,1.7))
+
+# ---------- strap: a leather loop closing behind the watch, as if on a display cushion
+def bz(a,b,c,d,t) = a*(1-t)*(1-t)*(1-t) + 3*b*t*(1-t)*(1-t) + 3*c*t*t*(1-t) + d*t*t*t
+def sy(t) = bz(21.3,32.4,27.8,0,t)
+def sz(t) = bz(-1.4,-4.6,-32.9,-32.9,t)
+def sw(t) = 10 - 2*(t/0.45 if t < 0.45 else 1)
+_half = sheet([[(sw(i/26)*(j-3)/3, sy(i/26), sz(i/26)) for j in range(7)] for i in range(27)], t=1.5)
+strap_loop = leather(_half | mirror(y))

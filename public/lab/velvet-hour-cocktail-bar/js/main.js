@@ -171,18 +171,22 @@ function wantLive() {
   if (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) return false;
   return true;
 }
-let kit = null;
+let kit = null, barLost = false;
+// Runs after first paint and off the critical path: the poster stays up while three.js and the
+// models arrive, the scene is built in slices and its shaders compile in the background.
 async function startBar() {
   if (!wantLive()) { loadStills(); return; }
   try {
-    kit = await import('./kit.js');
+    kit = await import('./kit.js?v=2');
     if (!kit.webglAvailable()) { loadStills(); return; }
-    const { createBarScene } = await import('./scene.js');
+    const [{ createBarScene }, models] = await Promise.all([import('./scene.js?v=2'), import('./glb.js?v=2').then((g) => g.loadModels('models/bar.glb'))]);
     const canvas = $('#bar-canvas');
     const small = Math.min(innerWidth, innerHeight) < 600;
-    bar = createBarScene(canvas, { maxDpr: small ? 1.25 : 1.6 });
-    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); dropToStills(); });
-    bar.setMoving(moving); bar.setProgress(heroP, true); bar.setLook(smooth(heroP, 0.55, 1) * 0.55);
+    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); barLost = true; dropToStills(); });
+    const made = await createBarScene(canvas, models, { maxDpr: small ? 1.25 : 1.5 });
+    if (barLost) { made.dispose(); return; }
+    bar = made;
+    bar.resize(); bar.setMoving(moving); bar.setProgress(heroP, true); bar.setLook(smooth(heroP, 0.55, 1) * 0.55);
     bar.frame(0.016);
     requestAnimationFrame(() => { doc.classList.add('is-live'); pauseBtn.hidden = false; wake(); });
     if (finePointer) stage.addEventListener('pointermove', (e) => { if (bar) { bar.setPointer((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1); wake(); } });
@@ -203,7 +207,7 @@ function onStep(id, i) { if (id !== currentDrink) return; stepNow = i; renderSte
 function selectDrink(id, user = true) {
   currentDrink = id;
   drinks.forEach((d) => { const on = d.dataset.id === id; d.classList.toggle('is-on', on); $('button', d).setAttribute('aria-expanded', String(on)); });
-  poster.src = `img/ritual-${id}.webp`; updatePosterAlt();
+  poster.src = `img/ritual-${id}.webp?v=2`; updatePosterAlt();
   stepNow = 99; renderSteps();
   if (ritual) { ritual.select(id, { instant: reduceMQ.matches || !user }); wake(); }
 }
@@ -215,19 +219,22 @@ $$('.d-notes dd').forEach((dd) => {
 });
 replayBtn.addEventListener('click', () => { if (ritual) { ritual.replay(); wake(); } });
 
+let ritualStarted = false;
 async function startRitual() {
-  if (ritual || params.get('mode') === 'stills') return;
+  if (ritualStarted || params.get('mode') === 'stills') return;
+  ritualStarted = true;
   const c = navigator.connection;
   if ((c && c.saveData) || (navigator.deviceMemory && navigator.deviceMemory <= 2)) return;
   try {
-    kit = kit || await import('./kit.js');
+    kit = kit || await import('./kit.js?v=2');
     if (!kit.webglAvailable()) return;
-    const { createRitual } = await import('./ritual.js');
+    const [{ createRitual }, models] = await Promise.all([import('./ritual.js?v=2'), import('./glb.js?v=2').then((g) => g.loadModels('models/ritual.glb'))]);
     const canvas = $('#ritual-canvas');
-    ritual = createRitual(canvas, { maxDpr: 1.6, onStep });
+    ritual = createRitual(canvas, models, { maxDpr: 1.5, onStep });
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); ritualSec.classList.remove('ritual-live'); ritual = null; replayBtn.hidden = true; });
     ritual.setMoving(moving);
     await ritual.select(currentDrink, { instant: true });
+    await ritual.compile();
     ritual.frame(0.016);
     ritualSec.classList.add('ritual-live');
     replayBtn.hidden = reduceMQ.matches; if (!reduceMQ.matches) pauseBtn.hidden = false;

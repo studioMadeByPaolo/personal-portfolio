@@ -1,0 +1,124 @@
+# Velvet Hour, hero diorama props. Millimetres, Z up, every prop built standing on z=0 at the
+# origin and then moved to its slot in a row (the slot is also its pivot, so pack.mjs can put
+# each prop back at its own origin). Parts are named <prop>_<role>; the role picks the shader.
+units("mm")
+smooth(55)
+SB = 10    # segments round a back-bar bottle (seen from 2 m and more)
+SP = 24    # segments round a counter prop
+
+def slot(i) = (i * 150 - 1500, 0, 0)
+
+# ---------- materials (the page re-reads colour, metallic and roughness from the GLB)
+def glass(m) = m | mat("glass", color=(0.9,0.95,0.93,0.25), roughness=0.05, transmission=0.9)
+def liquid(m) = m | mat("liquid", color=(0.5,0.19,0.02), roughness=0.1)
+def stopper(m) = m | mat("stopper", color=(0.5,0.5,0.5), roughness=0.4, metallic=0.4)
+def brass(m) = m | mat("brass", color=(0.77,0.6,0.33), metallic=1, roughness=0.26)
+def steel(m) = m | mat("steel", color=(0.85,0.82,0.8), metallic=1, roughness=0.18)
+
+# ---------- 1 bordolese: tall shouldered bottle, punt, rolled lip, T-cork
+_p = slot(0)
+bordolese_glass = revolve(fillet2d([(0,7),(14,6,4),(30,0,3),(38,0,4),(38,190,20),(15,240,14),(13.5,300),(15.6,301,0.8),(15.6,309,0.8),(10,309),(10,242),(35,190),(35,6),(0,10)], segs=1, closed=false), segs=SB) | glass() | move(_p) | pivot(_p)
+bordolese_liquid = revolve(fillet2d([(0,10.5),(14,9.5,4),(34.4,6.5,3),(34.4,150),(0,150)], segs=1, closed=false), segs=SB) | liquid() | move(_p) | pivot(_p)
+bordolese_cap = revolve(fillet2d([(0,292),(9.7,292),(9.8,309.2),(17,309.2,0.8),(17.5,322,2),(0,323)], segs=1, closed=false), segs=SB) | stopper() | move(_p) | pivot(_p)
+
+# ---------- 2 quadra: square gin bottle, rounded corners, short round neck, screw cap
+def sq(R, k, z) = (z, [((R*(k + (1-k)/sqrt(sqrt(cos(i*pi/12)*cos(i*pi/12)*cos(i*pi/12)*cos(i*pi/12) + sin(i*pi/12)*sin(i*pi/12)*sin(i*pi/12)*sin(i*pi/12)))))*cos(i*pi/12), (R*(k + (1-k)/sqrt(sqrt(cos(i*pi/12)*cos(i*pi/12)*cos(i*pi/12)*cos(i*pi/12) + sin(i*pi/12)*sin(i*pi/12)*sin(i*pi/12)*sin(i*pi/12)))))*sin(i*pi/12)) for i in range(24)])
+_p = slot(1)
+_qo = loft([sq(38,0.25,0), sq(41,0.25,3), sq(41,0.25,160), sq(38,0.3,172), sq(24,0.8,184), sq(17,1,190), sq(16,1,226), sq(18,1,227), sq(18,1,236)])
+_qi = loft([sq(37.5,0.25,7), sq(37.5,0.25,160), sq(34,0.3,170), sq(21,0.8,181), sq(13,1,188), sq(13,1,240)])
+quadra_glass = _qo | cut(_qi) | glass() | move(_p) | pivot(_p)
+quadra_liquid = loft([sq(36.9,0.25,7.5), sq(36.9,0.25,118)]) | liquid() | move(_p) | pivot(_p)
+quadra_cap = revolve(fillet2d([(0,235),(19.5,235),(19.5,256,1.5),(0,256)], segs=1, closed=false), segs=SB) | stopper() | move(_p) | pivot(_p)
+
+# ---------- 3 decanter: wide low body, long neck, flared lip, faceted ball stopper
+_p = slot(2)
+decanter_glass = revolve(fillet2d([(0,5),(20,4,4),(46,0,3),(60,6,6),(66,55,30),(40,118,30),(17,160,20),(15,240,8),(22,262,1),(19.5,263),(12,240),(14,160),(37,116),(50,84),(62.5,55),(57,9),(0,9)], segs=1, closed=false), segs=SB) | glass() | move(_p) | pivot(_p)
+decanter_liquid = revolve(fillet2d([(0,10),(20,9.6,4),(53.5,11,6),(59,55,26),(54,74),(0,74)], segs=1, closed=false), segs=SB) | liquid() | move(_p) | pivot(_p)
+decanter_cap = revolve(fillet2d([(0,232),(9,232),(11.5,258),(13,263,1),(6,268,2),(15,280,6),(17,292,8),(0,304)], segs=1, closed=false), segs=8) | smooth(30) | glass() | move(_p) | pivot(_p)
+
+# ---------- 4 flauto: slim, tall, sloping shoulder, cork
+_p = slot(3)
+flauto_glass = revolve(fillet2d([(0,5),(12,4,3),(24,0,2),(31,0,3),(31,205,60),(13,318,30),(12,352),(14,353,0.8),(14,360,0.8),(8.8,360),(9.5,318),(28,205),(28,6),(0,8)], segs=1, closed=false), segs=SB) | glass() | move(_p) | pivot(_p)
+flauto_liquid = revolve(fillet2d([(0,8.5),(12,7.5,3),(27.5,6.5,3),(27.5,196),(0,196)], segs=1, closed=false), segs=SB) | liquid() | move(_p) | pivot(_p)
+flauto_cap = revolve(fillet2d([(0,346),(8.4,346),(8.5,360.4),(14.6,360.4,0.6),(14.6,372,1.5),(0,372)], segs=1, closed=false), segs=SB) | stopper() | move(_p) | pivot(_p)
+
+# ---------- 5 spalla: whisky bottle, broad square shoulder, short neck, wide T-cork
+_p = slot(4)
+spalla_glass = revolve(fillet2d([(0,7),(18,6,4),(38,0,3),(47,0,5),(47,162,12),(40,186,10),(19,200,6),(17,240),(20.5,241,0.8),(20.5,250,0.8),(12.5,250),(12.5,203),(37,184),(43.5,160),(43.5,7),(0,11)], segs=1, closed=false), segs=SB) | glass() | move(_p) | pivot(_p)
+spalla_liquid = revolve(fillet2d([(0,11.5),(18,10.5,4),(43,7.5,4),(43,112),(0,112)], segs=1, closed=false), segs=SB) | liquid() | move(_p) | pivot(_p)
+spalla_cap = revolve(fillet2d([(0,236),(12.2,236),(12.3,250.2),(22,250.2,0.8),(22.5,266,3),(0,267)], segs=1, closed=false), segs=SB) | stopper() | move(_p) | pivot(_p)
+
+# ---------- 6 fiasca: round-bellied liqueur flask, short neck, ball-top cork
+_p = slot(5)
+fiasca_glass = revolve(fillet2d([(0,5),(14,4,3),(30,0,3),(54,22,22),(60,80,34),(30,150,24),(14,176,10),(13,222),(16,223,0.8),(16,231,0.8),(9.5,231),(10,178),(27,148),(44,112),(56.5,80),(53,40),(48,20),(29,6),(0,9)], segs=1, closed=false), segs=SB) | glass() | move(_p) | pivot(_p)
+fiasca_liquid = revolve(fillet2d([(0,10),(14,9,3),(28,7.6,3),(47.5,26,18),(54,80,30),(48.2,98),(0,98)], segs=1, closed=false), segs=SB) | liquid() | move(_p) | pivot(_p)
+fiasca_cap = revolve(fillet2d([(0,218),(9.3,218),(9.4,231.2),(13,231.2,0.6),(13,236,1),(15,246,6),(0,258)], segs=1, closed=false), segs=SB) | stopper() | move(_p) | pivot(_p)
+
+# ---------- 7 ottagono: eight flat faces from foot to shoulder, round neck, screw cap
+_p = slot(6)
+_oo = revolve(fillet2d([(0,0),(39,0,3),(42,6),(42,196,8),(30,222,10),(17,236),(0,236)], segs=1, closed=false), segs=8) | rot(0,0,22.5)
+_on = revolve(fillet2d([(0,225),(17.5,225),(16,280),(18.5,281,0.6),(18.5,292,0.6),(0,292)], segs=1, closed=false), segs=SB)
+_oi = revolve(fillet2d([(0,8),(37,8,3),(38.5,194,8),(27,219,10),(12,232,4),(12,300),(0,300)], segs=1, closed=false), segs=8) | rot(0,0,22.5)
+ottagono_glass = _oo | add(_on) | cut(_oi) | smooth(30) | glass() | move(_p) | pivot(_p)
+ottagono_liquid = revolve([(0,8.8),(34,8.8),(35,165),(0,165)], segs=8) | rot(0,0,22.5) | liquid() | move(_p) | pivot(_p)
+ottagono_cap = revolve(fillet2d([(0,291),(20,291),(20,312,1.5),(0,312)], segs=1, closed=false), segs=SB) | stopper() | move(_p) | pivot(_p)
+
+# ---------- counter props
+def pslot(x) = (x, 0, 0)
+
+# signature coupe: 14 cm, thin wall, slightly dished foot (the close-up piece: finest mesh here)
+_p = pslot(-350)
+coupe_glass = revolve(fillet2d([(0,1.2),(34,0),(38,0.8,0.8),(38,2.2,0.8),(10,5.5,8),(3.6,22,10),(3.4,70,12),(12,92,14),(38,108,26),(52,140,0.5),(50.8,140,0.5),(37,110,26),(11,95.5,14),(0,94)], segs=2, closed=false), segs=26) | glass() | move(_p) | pivot(_p)
+coupe_liquid = revolve(fillet2d([(0,94.7),(10.6,96.2,14),(36.2,110.6,26),(45.6,131),(0,131)], segs=2, closed=false), segs=26) | liquid() | move(_p) | pivot(_p)
+
+# mixing glass: heavy base, straight flared wall, fire-polished rim
+_p = pslot(-200)
+mixing_glass = revolve(fillet2d([(0,1.2),(36,0),(45,0,4),(48.5,150,1.5),(45.2,150,1.5),(42,14,5),(0,14)], segs=2, closed=false), segs=SP) | glass() | move(_p) | pivot(_p)
+mixing_liquid = revolve([(0,14.6),(38,14.6),(41.2,17),(42.4,70),(0,70)], segs=SP) | liquid() | move(_p) | pivot(_p)
+
+# bar spoon: twisted square stem, oval bowl, teardrop counterweight
+_p = pslot(-90)
+_stem = sweep(rect2d(2.6,2.6), [(0,0,28+i*12.2) for i in range(21)], twist=1440)
+_bowl = sphere(10, segs=10, rings=6) | scale(1.25,0.28,1.9) | move(0,0,17)
+_drop = revolve([(0,268),(1.2,270),(4.2,286),(2.6,292),(0,294)], segs=8)
+spoon_steel = _stem | add(_bowl) | add(_drop) | steel() | move(_p) | pivot(_p)
+
+# japanese jigger: 30 ml under 60 ml, thin wall, both cups open
+_p = pslot(0)
+jigger_brass = revolve([(0,44),(8.2,44),(16.4,0.4),(17.2,0.4),(9.6,42),(9.4,45),(9.9,48),(21.4,109.6),(20.6,109.6),(8.6,46),(0,46)], segs=SP) | brass() | move(_p) | pivot(_p)
+
+# cobbler shaker: tin, strainer shoulder and cap, with the two seams as rolled beads
+_p = pslot(120)
+shaker_steel = revolve(fillet2d([(0,0),(34,0),(39.5,5,5),(45,150),(46.2,151),(46.2,154),(44.6,155),(43,172,14),(26,196,8),(24.6,198),(25.6,199),(25.6,202),(24.2,203),(23.4,232,6),(0,238)], segs=2, closed=false), segs=20) | steel() | move(_p) | pivot(_p)
+
+# old fashioned glass: heavy base, 9 cm
+_p = pslot(250)
+rocks_glass = revolve(fillet2d([(0,1),(30,0),(37,0,4),(42,88,1.2),(39.2,88,1.2),(35.4,15,5),(0,13.5)], segs=2, closed=false), segs=20) | glass() | move(_p) | pivot(_p)
+
+# orange: slightly oblate, dimpled at both poles
+_p = pslot(370)
+orange_peel = revolve([(0,2)] + [(36*cos(-pi/2 + pi*i/10), 33.5 + 33.5*sin(-pi/2 + pi*i/10)) for i in range(1,10)] + [(0,65.5)], segs=14) | mat("orange", color=(0.85,0.39,0.1), roughness=0.55) | move(_p) | pivot(_p)
+
+# ---------- furniture and lights
+# stool: brass trumpet base, column, foot ring on three spokes, seat pan; domed velvet cushion
+_p = pslot(700)
+_col = revolve(fillet2d([(0,0),(204,0),(210,7,3),(204,15),(70,24,14),(26,70,24),(22,130),(22,690),(30,716,8),(150,730),(193,740,3),(193,748),(0,748)], segs=1, closed=false), segs=20)
+_ring = torus(150, 9, segs=20, rings=6) | move(0,0,300)
+_spokes = cyl(5.5, 140, segs=6, axis=x) | move(80,0,300) | radial(3)
+stool_brass = _col | add(_ring) | add(_spokes) | brass() | move(_p) | pivot(_p)
+stool_velvet = revolve(fillet2d([(0,748),(186,748,6),(197,772,16),(176,806,22),(0,816)], segs=2, closed=false), segs=20) | mat("velvet", color=(0.3,0.07,0.15), roughness=0.95) | move(_p) | pivot(_p)
+
+# pendant: spun brass dome with a rolled rim and ferrule, warm lining, bulb
+_p = pslot(1200)
+pendant_brass = revolve([(0,186),(20,184),(46,170),(70,150),(102,121),(130,88),(152,54),(165,20),(166.5,2),(168.4,0),(170.4,1),(171,4),(168.5,22),(155.4,56),(133,92),(105,125),(73,154),(48,174),(22,188),(14,198),(12,236),(0,238)], segs=SP) | brass() | move(_p) | pivot(_p)
+pendant_glow = revolve([(0,182),(19,180.4),(44.6,166.6),(68,147.6),(99.6,119),(127.6,86),(149.4,52.6),(162.4,19),(158,18),(124.6,84),(65,145),(18,177.2),(0,178.6)], segs=SP) | mat("glow", color=(1,0.55,0.2), emissive=(1,0.5,0.18), roughness=0.9) | move(_p) | pivot(_p)
+pendant_bulb = revolve([(0,94),(14,97),(25,108),(30,126),(26,144),(15,160),(13,177),(0,177)], segs=12) | mat("bulb", color=(1,0.8,0.5), emissive=(1,0.7,0.36), roughness=0.3) | move(_p) | pivot(_p)
+
+# table lamp: weighted base, slim stem, mushroom shade
+_p = pslot(1500)
+lamp_brass = revolve(fillet2d([(0,0),(56,0),(58,5,2),(52,13),(12,17,6),(6,40,10),(6,228),(0,228)], segs=2, closed=false), segs=16) | brass() | move(_p) | pivot(_p)
+lamp_shade = revolve([(0,268),(18,267),(34,263),(60,251),(82,234),(95,214),(100,196),(100,186),(97.6,186),(97.6,196),(93,212.6),(80,231.6),(58.6,248.4),(33,260.4),(8,264),(8,228),(0,228)], segs=SP) | mat("shade", color=(0.75,0.3,0.07), emissive=(0.75,0.3,0.07), roughness=0.6) | move(_p) | pivot(_p)
+
+# counter top slab: 6.9 m, bullnose towards the guest (-y here, +z on the page)
+_p = (0, 1200, 0)
+counter_wood = extrude2d(fillet2d([(-410,0,12),(410,0,3),(410,60,3),(-410,60,26)], segs=5), -3450, 3450, plane="yz") | mat("walnut", color=(0.3,0.17,0.1), roughness=0.4) | move(_p) | pivot(_p)

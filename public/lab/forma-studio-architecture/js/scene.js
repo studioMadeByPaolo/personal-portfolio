@@ -1,6 +1,10 @@
 // Forma Studio — Padiglione Corte. One scene, one lifetime, drawn only when something changes.
-import * as THREE from '../vendor/three.module.min.js';
-import { CATALOGUE, DEFAULTS, getCanvases, extras } from './textures.js';
+// The building is models/pavilion.glb (modelled in Sculta, see docs/lab/sculta/). This file gives
+// it materials, light and a camera; nothing here blocks the page for long: the work is cut into
+// short tasks and the shaders are compiled off the main thread before the first frame.
+import * as THREE from '../vendor/three.forma.min.js?v=2';
+import { DEFAULTS, getCanvases, extras } from './textures.js?v=2';
+import { parseModel } from './glb.js?v=2';
 
 const hex3 = (h) => { const n = parseInt(h, 16); return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; };
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -47,15 +51,60 @@ export function webglAvailable() {
   } catch (e) { return false; }
 }
 
-export function createScene({ canvas, labelLayer, reduced = false, lowPower = false, offset = true, onFirstFrame }) {
+// Lets input and paint in between two pieces of setup work.
+const breathe = () => (globalThis.scheduler && scheduler.yield ? scheduler.yield() : new Promise((r) => setTimeout(r, 0)));
+const mark = (name) => performance.mark('forma:' + name); // shows up in a DevTools performance trace
+
+// WebGL calls are queued and executed in the browser's GPU process. Compiling and linking the
+// shaders is slow there, but it only freezes the page if we ask for a result before it is done,
+// which is what three.js does the first time it uses a program. A fence placed after the compile
+// calls lets us wait, without blocking, until the GPU process has worked through them.
+async function gpuCaughtUp(gl) {
+  if (!gl.fenceSync) return;
+  const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+  gl.flush();
+  for (let tries = 0; tries < 600; tries++) {
+    await new Promise((r) => setTimeout(r, 16));
+    if (gl.isContextLost() || gl.clientWaitSync(sync, 0, 0) !== gl.TIMEOUT_EXPIRED) break;
+  }
+  gl.deleteSync(sync);
+}
+
+// GLB material name -> finish. `tile` is the size in metres of one texture repeat.
+const COLOURS = {
+  roof: { color: 0xe6e1d5, roughness: 0.9 },
+  gravel: { color: 0xcbc5b8, roughness: 1 },
+  steel: { color: 0x2b2c2a, roughness: 0.42, metalness: 0.55 },
+  charcoal: { color: 0x3a3b37, roughness: 0.55 },
+  dark: { color: 0x141413, roughness: 0.9 },
+  leather: { color: 0x9c5b45, roughness: 0.62 },
+  ceramic: { color: 0xefe9dc, roughness: 0.32 },
+  terracotta: { color: 0xb06a4f, roughness: 0.8 },
+  water: { color: 0x46544f, roughness: 0.05 },
+  leaves: { color: 0x858c70, roughness: 1 },
+  trunk: { color: 0x5e4c3d, roughness: 1 },
+  lamp: { color: 0xf3ead8, roughness: 0.6, emissive: 0xffc890, emissiveIntensity: 0 },
+  ember: { color: 0x1a1512, roughness: 1, emissive: 0xff7a2e, emissiveIntensity: 0 },
+  glass: { color: 0xc9d6d4, roughness: 0.04, transparent: true, opacity: 0.14, depthWrite: false },
+};
+const NO_SHADOW = new Set(['glass', 'water', 'court', 'floor', 'rug', 'lamp', 'ember']);
+
+/**
+ * Builds the scene in short tasks and resolves once the first frame is on screen.
+ * @param {{ canvas: HTMLCanvasElement, model: ArrayBuffer, width: number, height: number, labelLayer?: HTMLElement,
+ *           reduced?: boolean, lowPower?: boolean, offset?: boolean, onFirstFrame?: () => void }} options
+ */
+export async function createScene({ canvas, model, width, height, labelLayer, reduced = false, lowPower = false, offset = true, onFirstFrame }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowPower ? 1.5 : 2));
+  // drawing-buffer budget: a retina desktop would otherwise shade 4x the pixels for no visible gain
+  const DPR_CAP = lowPower ? 1.5 : 1.75, PIXEL_BUDGET = lowPower ? 1.6e6 : 3.2e6;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.VSMShadowMap;
   renderer.shadowMap.autoUpdate = false;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1.0;
-  const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  renderer.debug.checkShaderErrors = false; // saves a blocking log query per program; flip to debug a shader
+  const maxAniso = Math.min(lowPower ? 4 : 8, renderer.capabilities.getMaxAnisotropy());
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(12, 1, 0.3, 700);
@@ -81,76 +130,115 @@ export function createScene({ canvas, labelLayer, reduced = false, lowPower = fa
     return t;
   };
   const std = (o) => clayable(new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, ...o }));
+  // Every textured finish carries a bump map, a flat one when it has no relief, so that they all
+  // share one shader program instead of compiling a variant each.
+  const flatBump = document.createElement('canvas'); flatBump.width = flatBump.height = 2;
+  { const c = flatBump.getContext('2d'); c.fillStyle = '#808080'; c.fillRect(0, 0, 2, 2); }
+  const textured = (color, tile, roughness, bump, extra) => std({
+    map: tex(color, tile), bumpMap: tex(bump || flatBump, tile, false), bumpScale: bump ? 0.6 : 0, roughness, ...extra,
+  });
 
   const matCache = new Map();
   function libMat(group, id) {
     const key = group + ':' + id;
     if (!matCache.has(key)) {
       const { color, bump, opt } = getCanvases(group, id);
-      const m = std({ map: tex(color, opt.tile), roughness: opt.rough });
-      if (bump) { m.bumpMap = tex(bump, opt.tile, false); m.bumpScale = 0.6; }
-      matCache.set(key, m);
+      matCache.set(key, textured(color, opt.tile, opt.rough, bump));
     }
     return matCache.get(key);
   }
 
-  const M = {
-    plaster: std({ map: tex(extras.plaster(), [3, 3]), roughness: 0.95 }),
-    plinth: std({ map: tex(extras.plinth(), [3.2, 3.2]), roughness: 0.9 }),
-    roof: std({ color: 0xe6e1d5, roughness: 0.9 }),
-    steel: std({ color: 0x2b2c2a, roughness: 0.45, metalness: 0.35 }),
-    charcoal: std({ color: 0x3a3b37, roughness: 0.6 }),
-    dark: std({ color: 0x141413, roughness: 0.9 }),
-    glass: clayable(new THREE.MeshStandardMaterial({ color: 0xc9d6d4, transparent: true, opacity: 0.13, roughness: 0.05, depthWrite: false })),
-    boucle: std({ map: tex(extras.boucle(), [0.5, 0.5]), roughness: 1 }),
-    rug: std({ map: tex(extras.rug(), [0.6, 0.6]), roughness: 1 }),
-    leather: std({ color: 0x9c5b45, roughness: 0.7 }),
-    ceramic: std({ color: 0xefe9dc, roughness: 0.5 }),
-    terracotta: std({ color: 0xb06a4f, roughness: 0.8 }),
-    water: std({ color: 0x5d6a66, roughness: 0.2, metalness: 0.1 }),
-    leaves: std({ color: 0x858c70, roughness: 1, flatShading: true }),
-    trunk: std({ color: 0x5e4c3d, roughness: 1 }),
-    lamp: std({ color: 0xf3ead8, roughness: 0.6, emissive: 0xffc890, emissiveIntensity: 0 }),
-    ember: std({ color: 0x1a1512, roughness: 1, emissive: 0xff7a2e, emissiveIntensity: 0 }),
-    art: std({ map: (() => { const t = new THREE.CanvasTexture(extras.artwork()); t.colorSpace = THREE.SRGBColorSpace; return t; })(), roughness: 0.9 }),
-  };
-  const gw = extras.gardenWall();
-  M.gardenWall = std({ map: tex(gw[0], [2.4, 1.2]), bumpMap: tex(gw[1], [2.4, 1.2], false), bumpScale: 0.6, roughness: 0.9 });
-  const travertineBlock = libMat('floor', 'travertino');
-
   const current = { ...DEFAULTS };
-  const targets = { floor: [], wall: [], joinery: [] }; // meshes that follow each selector
+  const M = {};
+  for (const [name, o] of Object.entries(COLOURS)) M[name] = std(o);
+  M.glass.envMapIntensity = 1.6;
+  // one canvas per task: painting them all at once was a visible hitch on a throttled phone
+  for (const [name, make] of [
+    ['plinth', () => textured(extras.plinth(), [3.2, 3.2], 0.9)],
+    ['court', () => textured(extras.plinth(), [3.2, 3.2], 1, null, { color: 0xd5d0c4 })],
+    ['plaster', () => textured(extras.plaster(), [3, 3], 0.95)],
+    ['board', () => { const gw = extras.gardenWall(); return textured(gw[0], [2.4, 1.2], 0.9, gw[1]); }],
+    ['boucle', () => textured(extras.boucle(), [0.5, 0.5], 1)],
+    ['rug', () => textured(extras.rug(), [0.6, 0.6], 1)],
+    ['art', () => { const m = textured(extras.artwork(), [1, 1], 0.9); m.map.wrapS = m.map.wrapT = THREE.ClampToEdgeWrapping; return m; }],
+    ['stone', () => libMat('floor', 'travertino')],
+    ['floor', () => libMat('floor', current.floor)],
+    ['wall', () => libMat('wall', current.wall)],
+    ['joinery', () => libMat('joinery', current.joinery)],
+  ]) { M[name] = make(); await breathe(); }
+  mark('textures');
 
-  /* ---------- geometry helpers ---------- */
-  function mbox(w, h, d) { // box whose UVs are in metres, so textures keep their real scale
-    const g = new THREE.BoxGeometry(w, h, d);
-    const uv = g.attributes.uv;
-    const s = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
-    for (let f = 0; f < 6; f++) for (let i = 0; i < 4; i++) {
-      const k = f * 4 + i;
-      uv.setXY(k, uv.getX(k) * s[f][0], uv.getY(k) * s[f][1]);
-    }
-    return g;
-  }
+  /* ---------- the model ---------- */
   const world = new THREE.Group();
   const roof = new THREE.Group();
   scene.add(world); world.add(roof);
-  const edged = []; // [mesh, isRoof]
+  const targets = { floor: [], wall: [], joinery: [] }; // meshes that follow each selector
+  const lineMat = new THREE.LineBasicMaterial({ color: 0x252624, transparent: true, opacity: 0.6, depthWrite: false });
+  let bodyLines, roofLines;
 
-  function add(parent, geom, mat, x, y, z, o = {}) {
-    const m = new THREE.Mesh(geom, mat);
-    m.position.set(x, y, z);
-    if (o.ry) m.rotation.y = o.ry;
-    if (o.rz) m.rotation.z = o.rz;
-    if (o.rx) m.rotation.x = o.rx;
-    m.castShadow = o.cast !== false;
-    m.receiveShadow = o.receive !== false;
-    parent.add(m);
-    if (o.edge !== false) edged.push(m);
-    if (o.group) targets[o.group].push(m);
-    return m;
+  // Faceted parts arrive welded and without normals; this unwelds them and writes the face normal.
+  // Textured parts also get UVs in metres, projected along the dominant axis of the normal.
+  function geometry(part, wantUv, grainUp) {
+    let { position, normal } = part;
+    const index = part.index;
+    const g = new THREE.BufferGeometry();
+    if (!normal) {
+      const n = index.length, P = new Float32Array(n * 3), N = new Float32Array(n * 3);
+      for (let t = 0; t < n; t += 3) {
+        const a = index[t] * 3, b = index[t + 1] * 3, c = index[t + 2] * 3;
+        const ux = position[b] - position[a], uy = position[b + 1] - position[a + 1], uz = position[b + 2] - position[a + 2];
+        const vx = position[c] - position[a], vy = position[c + 1] - position[a + 1], vz = position[c + 2] - position[a + 2];
+        let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+        const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l;
+        for (let k = 0; k < 3; k++) {
+          const s = index[t + k] * 3, d = (t + k) * 3;
+          P[d] = position[s]; P[d + 1] = position[s + 1]; P[d + 2] = position[s + 2];
+          N[d] = nx; N[d + 1] = ny; N[d + 2] = nz;
+        }
+      }
+      position = P; normal = N;
+    } else g.setIndex(new THREE.BufferAttribute(index, 1));
+    g.setAttribute('position', new THREE.BufferAttribute(position, 3));
+    g.setAttribute('normal', new THREE.BufferAttribute(normal, 3));
+    if (wantUv) {
+      const uv = new Float32Array(position.length / 3 * 2);
+      for (let i = 0, j = 0; i < position.length; i += 3, j += 2) {
+        const ax = Math.abs(normal[i]), ay = Math.abs(normal[i + 1]), az = Math.abs(normal[i + 2]);
+        let u, v;
+        if (ay >= ax && ay >= az) { u = position[i]; v = position[i + 2]; }
+        else if (ax >= az) { u = position[i + 2]; v = position[i + 1]; }
+        else { u = position[i]; v = position[i + 1]; }
+        if (grainUp && !(ay >= ax && ay >= az)) { const s = u; u = v; v = s; } // doors and slats: grain runs up
+        uv[j] = u; uv[j + 1] = v;
+      }
+      g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    }
+    return g;
   }
-  const B = (parent, w, h, d, mat, x, y, z, o) => add(parent, mbox(w, h, d), mat, x, y, z, o);
+
+  for (const part of parseModel(model)) {
+    const parent = part.root === 'roof' ? roof : world;
+    if (part.lines) {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(part.position, 3));
+      g.setIndex(new THREE.BufferAttribute(part.index, 1));
+      const lines = new THREE.LineSegments(g, lineMat);
+      parent.add(lines);
+      if (parent === roof) roofLines = lines; else bodyLines = lines;
+      continue;
+    }
+    const material = M[part.material];
+    if (!material) throw new Error('model: no finish for material "' + part.material + '"');
+    const mesh = new THREE.Mesh(geometry(part, !!material.map, part.material === 'joinery' && parent === world), material);
+    mesh.castShadow = !NO_SHADOW.has(part.material);
+    // A variance shadow map also draws every receiver into the map, so glass that "receives"
+    // would block the sun and leave the rooms without a patch of light on the floor.
+    mesh.receiveShadow = part.material !== 'glass';
+    parent.add(mesh);
+    if (targets[part.material]) targets[part.material].push(mesh);
+  }
+  mark('model');
+  await breathe();
 
   /* ---------- site ---------- */
   const GROUND = -0.45;
@@ -158,130 +246,14 @@ export function createScene({ canvas, labelLayer, reduced = false, lowPower = fa
   ground.rotation.x = -Math.PI / 2; ground.position.y = GROUND; ground.receiveShadow = true;
   scene.add(ground);
 
-  B(world, 17, 0.45, 10.4, M.plinth, 0.3, -0.225, 0.9);                       // plinth and terrace
-  B(world, 3.2, 0.225, 0.55, M.plinth, 4, -0.3375, 6.375);                   // step down to the court
-  B(world, 22, 2.6, 0.35, M.gardenWall, 0.3, GROUND + 1.3, 11.4);            // court wall
-  B(world, 0.35, 2.6, 6.2, M.gardenWall, -10.525, GROUND + 1.3, 8.475);
-  B(world, 9, 0.05, 2, M.water, -2, GROUND + 0.05, 8.4, { cast: false, edge: false }); // pool
-  for (const [w, d, x, z] of [[9.3, 0.15, -2, 7.325], [9.3, 0.15, -2, 9.475], [0.15, 2, -6.575, 8.4], [0.15, 2, 2.575, 8.4]]) {
-    B(world, w, 0.14, d, M.plinth, x, GROUND + 0.07, z, { edge: false });
-  }
-  B(world, 2.4, 0.42, 0.5, M.plinth, 5.2, GROUND + 0.21, 9.4);               // court bench
-
-  function tree(x, z, s, seed) {
-    let a = seed;
-    const r = () => { a = (a * 16807) % 2147483647; return a / 2147483647; };
-    const g = new THREE.Group();
-    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.06 * s, 0.11 * s, 2.6 * s, 7), M.trunk);
-    trunk.position.y = 1.3 * s; trunk.rotation.z = 0.06; trunk.castShadow = true;
-    g.add(trunk);
-    for (let i = 0; i < 11; i++) {
-      const rad = (0.55 + r() * 0.55) * s;
-      const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(rad, 1), M.leaves);
-      const ang = r() * 6.28, d = r() * 1.25 * s;
-      leaf.position.set(Math.cos(ang) * d, (2.7 + r() * 1.5) * s, Math.sin(ang) * d);
-      leaf.scale.y = 0.75;
-      leaf.castShadow = true; leaf.receiveShadow = true;
-      g.add(leaf);
-    }
-    g.position.set(x, GROUND, z);
-    world.add(g);
-  }
-  tree(8.6, 13.6, 1.3, 19);
-  tree(-3.5, 14.2, 1.2, 31);
-
-  /* ---------- shell ---------- */
-  B(world, 14, 0.04, 7, libMat('floor', current.floor), 0, 0.02, 0, { cast: false, group: 'floor' });
-  B(world, 14, 2.45, 0.3, M.plaster, 0, 1.225, -3.35);                        // north wall, stops short of the roof
-  B(world, 14, 0.55, 0.03, M.glass, 0, 2.725, -3.35, { cast: false, edge: false }); // clerestory ribbon
-  for (let x = -7 + 0.04; x <= 7; x += 3.48) B(world, 0.08, 0.55, 0.12, M.steel, x, 2.725, -3.35, { edge: false });
-  B(world, 0.3, 3, 7, M.plaster, -6.85, 1.5, 0);                              // west wall
-  // south façade
-  B(world, 14, 0.06, 0.1, M.steel, 0, 2.97, 3.45, { edge: false });
-  B(world, 14, 0.03, 0.12, M.steel, 0, 0.055, 3.45, { edge: false, cast: false });
-  for (const x of [-3.2, -1.2, 0.8, 2.8, 5.2]) B(world, 0.06, 2.9, 0.1, M.steel, x, 1.5, 3.45, { edge: false });
-  for (const [a, b] of [[-7, -3.2], [-3.2, -1.2], [-1.2, 0.8], [0.8, 2.8], [5.2, 6.95]]) {
-    B(world, b - a, 2.9, 0.02, M.glass, (a + b) / 2, 1.5, 3.45, { cast: false, edge: false });
-  }
-  B(world, 2.36, 2.86, 0.02, M.glass, 1.6, 1.5, 3.52, { cast: false, edge: false }); // sliding leaf, parked open
-  for (const x of [0.42, 2.78]) B(world, 0.05, 2.86, 0.05, M.steel, x, 1.5, 3.52, { edge: false });
-  // east façade
-  B(world, 0.02, 2.9, 6.8, M.glass, 6.96, 1.5, 0, { cast: false, edge: false });
-  B(world, 0.1, 0.06, 7, M.steel, 6.95, 2.97, 0, { edge: false });
-  for (const z of [-1.15, 1.15]) B(world, 0.1, 2.9, 0.06, M.steel, 6.95, 1.5, z, { edge: false });
-  for (const z of [-3.45, 3.45]) B(world, 0.1, 3, 0.1, M.steel, 6.95, 1.5, z);
-  // oak brise-soleil in front of the kitchen
+  // the painting leaning on the console (its frame is in the model)
   {
-    const n = 22, g = mbox(0.05, 2.94, 0.14);
-    const slats = new THREE.InstancedMesh(g, libMat('joinery', current.joinery), n);
-    const mtx = new THREE.Matrix4();
-    for (let i = 0; i < n; i++) { mtx.makeTranslation(-6.9 + i * 0.172, 1.5, 3.56); slats.setMatrixAt(i, mtx); }
-    slats.castShadow = true; slats.receiveShadow = true;
-    world.add(slats); targets.joinery.push(slats);
-    slats.userData.instances = n; edged.push(slats);
+    const art = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 1.27), M.art);
+    art.position.set(1.4, 1.17, -3.108); art.rotation.x = -0.07; art.receiveShadow = true;
+    world.add(art);
   }
 
-  /* ---------- the fireplace wall (the object of the study) ---------- */
-  B(world, 0.4, 3, 4.2, libMat('wall', current.wall), -2.6, 1.5, -1.25, { group: 'wall' });
-  B(world, 0.03, 0.46, 1.7, M.dark, -2.39, 1.08, -1.5, { edge: false, cast: false });
-  B(world, 0.02, 0.07, 1.4, M.ember, -2.372, 0.9, -1.5, { edge: false, cast: false });
-  B(world, 0.5, 0.36, 4.2, M.charcoal, -2.15, 0.22, -1.25);                   // hearth bench
-
-  /* ---------- joinery ---------- */
-  const J = () => libMat('joinery', current.joinery);
-  B(world, 3.9, 2.4, 0.6, J(), -4.75, 1.24, -2.9, { group: 'joinery' });      // tall cabinets
-  B(world, 2.4, 0.86, 0.9, J(), -4.8, 0.47, 0.7, { group: 'joinery' });       // island
-  B(world, 2.52, 0.04, 1.0, travertineBlock, -4.8, 0.92, 0.7);
-  B(world, 5.6, 0.46, 0.45, J(), 2.9, 0.27, -2.97, { group: 'joinery' });     // console
-  B(world, 1.0, 0.05, 2.4, J(), 5.75, 0.745, -0.7, { group: 'joinery' });     // dining table
-  for (const z of [-1.6, 0.2]) B(world, 0.8, 0.72, 0.06, J(), 5.75, 0.4, z, { group: 'joinery', edge: false });
-  for (const x of [5.0, 6.5]) {
-    B(world, 0.34, 0.04, 2.0, J(), x, 0.47, -0.7, { group: 'joinery' });
-    for (const z of [-1.5, 0.1]) B(world, 0.3, 0.42, 0.04, M.steel, x, 0.25, z, { edge: false });
-  }
-  for (const x of [-5.4, -4.2]) add(world, new THREE.CylinderGeometry(0.17, 0.17, 0.62, 20), M.charcoal, x, 0.35, 1.55, { edge: false });
-
-  /* ---------- furnishings ---------- */
-  B(world, 3.9, 0.02, 2.9, M.rug, 0.75, 0.05, -0.35, { cast: false });
-  { // sofa, facing the fire
-    const g = new THREE.Group(); g.position.set(2.15, 0.04, -0.35); world.add(g);
-    B(g, 0.85, 0.1, 2.4, M.dark, 0, 0.05, 0, { edge: false });
-    B(g, 0.98, 0.24, 2.6, M.boucle, 0, 0.22, 0);
-    for (const z of [-0.62, 0.62]) B(g, 0.78, 0.16, 1.2, M.boucle, -0.08, 0.42, z, { edge: false });
-    B(g, 0.24, 0.52, 2.6, M.boucle, 0.37, 0.6, 0);
-    for (const z of [-1.2, 1.2]) B(g, 0.98, 0.3, 0.2, M.boucle, 0, 0.49, z, { edge: false });
-    B(g, 0.14, 0.36, 0.5, M.leather, 0.2, 0.68, 0.75, { edge: false, rz: -0.25 });
-  }
-  B(world, 0.85, 0.28, 1.6, travertineBlock, 0.3, 0.2, -0.35);                // coffee table
-  B(world, 0.3, 0.03, 0.42, M.charcoal, 0.25, 0.355, -0.75, { edge: false, ry: 0.2 });
-  B(world, 0.26, 0.03, 0.36, M.ceramic, 0.26, 0.385, -0.74, { edge: false, ry: -0.1 });
-  add(world, new THREE.CylinderGeometry(0.17, 0.11, 0.09, 24), M.terracotta, 0.35, 0.385, 0.1, { edge: false });
-  { // lounge chair
-    const g = new THREE.Group(); g.position.set(-0.7, 0.04, -2.2); g.rotation.y = -0.7; world.add(g);
-    B(g, 0.72, 0.1, 0.72, M.leather, 0.02, 0.36, 0, { rz: 0.1 });
-    B(g, 0.1, 0.62, 0.72, M.leather, -0.36, 0.66, 0, { rz: 0.28 });
-    for (const z of [-0.37, 0.37]) {
-      B(g, 0.82, 0.025, 0.025, M.steel, -0.02, 0.52, z, { edge: false, rz: 0.05 });
-      B(g, 0.025, 0.52, 0.025, M.steel, 0.36, 0.26, z, { edge: false });
-      B(g, 0.025, 0.52, 0.025, M.steel, -0.4, 0.26, z, { edge: false });
-    }
-  }
-  add(world, new THREE.CylinderGeometry(0.2, 0.2, 0.46, 28), M.charcoal, 0.1, 0.27, -2.75, { edge: false });
-  // floor lamp behind the sofa
-  add(world, new THREE.CylinderGeometry(0.012, 0.012, 1.5, 8), M.steel, 3.05, 0.79, -2.05, { edge: false });
-  add(world, new THREE.CylinderGeometry(0.14, 0.14, 0.02, 20), M.steel, 3.05, 0.05, -2.05, { edge: false });
-  add(world, new THREE.CylinderGeometry(0.11, 0.17, 0.24, 24, 1, true), M.lamp, 3.05, 1.58, -2.05, { edge: false, cast: false });
-  // objects
-  const art = add(world, new THREE.PlaneGeometry(0.95, 1.27), M.art, 1.4, 1.13, -3.12, { edge: false, rx: -0.07 });
-  art.castShadow = false;
-  add(world, new THREE.CylinderGeometry(0.09, 0.13, 0.42, 20), M.terracotta, 3.6, 0.71, -2.95, { edge: false });
-  add(world, new THREE.SphereGeometry(0.14, 20, 14), M.ceramic, 4.0, 0.63, -2.98, { edge: false });
-  B(world, 0.34, 0.07, 0.26, M.charcoal, 4.9, 0.535, -2.95, { edge: false, ry: 0.1 });
-  add(world, new THREE.CylinderGeometry(0.1, 0.07, 0.5, 20), M.ceramic, -2.12, 0.65, 0.35, { edge: false });
-  add(world, new THREE.SphereGeometry(0.13, 20, 14), M.terracotta, -2.12, 0.53, -3.0, { edge: false });
-  add(world, new THREE.CylinderGeometry(0.2, 0.14, 0.1, 24), M.ceramic, -4.4, 0.99, 0.75, { edge: false });
-
-  // soft contact shadows: there is no GI, so furniture is grounded with painted blobs
+  // soft contact shadows under the furniture, on top of the sun shadow
   {
     const cv = document.createElement('canvas'); cv.width = cv.height = 128;
     const c2 = cv.getContext('2d');
@@ -293,25 +265,36 @@ export function createScene({ canvas, labelLayer, reduced = false, lowPower = fa
       const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), blobMat);
       m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.renderOrder = 2; world.add(m);
     };
-    blob(2.15, -0.35, 1.9, 3.5); blob(0.3, -0.35, 1.5, 2.3); blob(-0.7, -2.2, 1.4, 1.4); blob(0.1, -2.75, 0.8, 0.8);
+    blob(2.15, -0.35, 1.9, 3.5); blob(0.3, -0.35, 1.5, 2.3); blob(-0.7, -2.2, 1.4, 1.4, 0.045); blob(-0.25, -2.9, 0.8, 0.8, 0.045);
     blob(5.75, -0.7, 2.6, 3.4, 0.045); blob(-4.8, 0.7, 3.2, 1.8, 0.045); blob(2.9, -2.8, 6.4, 1.1, 0.045);
     blob(-2.05, -1.25, 1.2, 4.8, 0.045); blob(-4.75, -2.7, 4.6, 1.3, 0.045);
   }
 
-  /* ---------- roof (lifts off in the axonometric) ---------- */
-  B(roof, 16.6, 0.3, 9.4, M.roof, 0.2, 3.17, 0.6);
-  B(roof, 16.4, 0.02, 9.2, J(), 0.2, 3.008, 0.6, { group: 'joinery', edge: false, cast: false });
-  B(roof, 0.07, 0.06, 1.8, M.steel, 5.75, 1.72, -0.7, { edge: false });        // linear pendant
-  B(roof, 0.05, 0.012, 1.74, M.lamp, 5.75, 1.686, -0.7, { edge: false, cast: false });
-  for (const z of [-1.4, 0]) add(roof, new THREE.CylinderGeometry(0.004, 0.004, 1.26, 5), M.steel, 5.75, 2.37, z, { edge: false, cast: false });
+  /* ---------- environment: image-based light from a sky painted in a shader, no HDR file ---------- */
+  {
+    const envScene = new THREE.Scene();
+    envScene.add(new THREE.Mesh(new THREE.SphereGeometry(10, 24, 12), new THREE.ShaderMaterial({
+      side: THREE.BackSide, depthWrite: false,
+      vertexShader: 'varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      // overcast-bright sky, warm ground bounce, a broad soft key towards the south-west
+      fragmentShader: 'varying vec3 vDir; void main(){ vec3 d = normalize(vDir); vec3 sky = mix(vec3(1.0,0.98,0.94), vec3(0.72,0.80,0.93), pow(clamp(d.y,0.0,1.0),0.55)); vec3 c = mix(vec3(0.42,0.38,0.33), sky, smoothstep(-0.08,0.06,d.y)); c += vec3(1.0,0.93,0.82) * 2.5 * pow(max(dot(d, normalize(vec3(-0.45,0.6,0.66))),0.0), 12.0); gl_FragColor = vec4(c,1.0); }',
+    })));
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(envScene, 0, 0.1, 100, { size: 128 }).texture;
+    pmrem.dispose();
+    mark('environment');
+    await breathe();
+  }
 
   /* ---------- lights ---------- */
   const sun = new THREE.DirectionalLight(0xffffff, 3);
   sun.castShadow = true;
-  const sm = lowPower ? 2048 : 4096;
-  sun.shadow.mapSize.set(sm, sm);
-  Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 1, far: 140 });
-  sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.radius = 2.5;
+  // Variance shadow map: one filtered lookup per pixel and a soft edge, where the old PCF-soft
+  // map at 4096 px was the single most expensive thing in the frame. It is blurred anyway, so
+  // 1024 px (4 cm per texel) is enough. Re-rendered only when the sun or the roof move.
+  sun.shadow.mapSize.set(1024, 1024);
+  Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, near: 20, far: 100 });
+  sun.shadow.bias = -0.0002; sun.shadow.radius = 2.5; sun.shadow.blurSamples = 8;
   sun.target.position.set(0, 0, 3);
   scene.add(sun, sun.target);
   const hemi = new THREE.HemisphereLight(0xffffff, 0xe0d8c8, 1);
@@ -331,36 +314,7 @@ export function createScene({ canvas, labelLayer, reduced = false, lowPower = fa
   sky.renderOrder = -10; sky.frustumCulled = false;
   scene.add(sky);
 
-  /* ---------- drawing lines ---------- */
-  world.updateMatrixWorld(true);
-  function collectEdges(list) {
-    const segs = [];
-    const v = new THREE.Vector3(), inst = new THREE.Matrix4(), full = new THREE.Matrix4();
-    for (const m of list) {
-      const eg = new THREE.EdgesGeometry(m.geometry, 25);
-      const p = eg.attributes.position;
-      const n = m.userData.instances || 1;
-      for (let k = 0; k < n; k++) {
-        full.copy(m.matrixWorld);
-        if (m.isInstancedMesh) { m.getMatrixAt(k, inst); full.multiply(inst); }
-        for (let i = 0; i < p.count; i += 2) {
-          const a = v.fromBufferAttribute(p, i).applyMatrix4(full).toArray();
-          const b = v.fromBufferAttribute(p, i + 1).applyMatrix4(full).toArray();
-          segs.push([a, b]);
-        }
-      }
-      eg.dispose();
-    }
-    segs.sort((s, t) => Math.min(s[0][0], s[1][0]) - Math.min(t[0][0], t[1][0]));
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(segs.flat(2), 3));
-    return g;
-  }
-  const lineMat = new THREE.LineBasicMaterial({ color: 0x252624, transparent: true, opacity: 0.6, depthWrite: false });
-  const roofMeshes = edged.filter((m) => m.parent === roof);
-  const bodyLines = new THREE.LineSegments(collectEdges(edged.filter((m) => m.parent !== roof)), lineMat);
-  const roofLines = new THREE.LineSegments(collectEdges(roofMeshes), lineMat);
-  world.add(bodyLines); roof.add(roofLines);
+  /* ---------- drawing lines (the edges themselves come with the model) ---------- */
   // dashed guides between walls and the lifted roof
   const guideMat = new THREE.LineDashedMaterial({ color: 0xa55e45, dashSize: 0.14, gapSize: 0.12, transparent: true, opacity: 0.9, depthWrite: false });
   const guideGeo = new THREE.BufferGeometry();
@@ -478,15 +432,15 @@ export function createScene({ canvas, labelLayer, reduced = false, lowPower = fa
   /* ---------- state ---------- */
   const st = {
     t: 0, override: null, hour: 16, bp: 0, bpOn: false, assemble: reduced ? 1 : 0,
-    cur: null, lift: 3.2, clay: 1, dirty: true, shadowDirty: true, active: true, first: true,
+    cur: null, lift: 3.2, clay: 1, dirty: true, shadowDirty: true, active: true, ready: false, first: false,
   };
   const tweens = new Set();
   function tween(dur, fn, done) {
     if (reduced || dur <= 0) { fn(1); done && done(); invalidate(); return; }
-    const tw = { t0: performance.now(), dur, fn, done };
+    const tw = { t0: 0, dur, fn, done }; // the clock starts on the tween's first frame
     tweens.add(tw); invalidate();
   }
-  function invalidate() { st.dirty = true; }
+  function invalidate() { st.dirty = true; schedule(); }
 
   function desired() {
     if (st.override === 'axon') return { ...poseAt(0), lift: 3.2, clay: 0 };
@@ -496,7 +450,8 @@ export function createScene({ canvas, labelLayer, reduced = false, lowPower = fa
     return { ...poseAt(t), lift: 3.2 * (1 - smooth(t, 0.04, 0.62)), clay: 1 - smooth(t, 0.2, 0.8) };
   }
 
-  const tmpC = new THREE.Color();
+  const HEMI_SHARE = 0.7, ENV_STUDIO = 0.26;
+  const tmpC = new THREE.Color(), bpColour = new THREE.Color(0xa55e45);
   function applyLight() {
     const d = dayParams(st.hour), w = 1 - st.clay;
     const dir = STUDIO.dir.clone().lerp(d.dir, w).normalize();
@@ -507,7 +462,9 @@ export function createScene({ canvas, labelLayer, reduced = false, lowPower = fa
     const hs = lerp3(STUDIO.hemiSky, d.hemiSky, w), hg = lerp3(STUDIO.hemiGnd, d.hemiGnd, w);
     hemi.color.setRGB(hs[0], hs[1], hs[2], THREE.SRGBColorSpace);
     hemi.groundColor.setRGB(hg[0], hg[1], hg[2], THREE.SRGBColorSpace);
-    hemi.intensity = lerp(STUDIO.hemiI, d.hemiI, w);
+    // the sky dome in scene.environment carries part of the fill the hemisphere light used to give
+    hemi.intensity = lerp(STUDIO.hemiI, d.hemiI, w) * HEMI_SHARE;
+    scene.environmentIntensity = lerp(ENV_STUDIO, 0.12 + 0.07 * d.sunI, w);
     skyU.top.value.fromArray(lerp3(STUDIO.top, d.top, w));
     skyU.hor.value.fromArray(lerp3(STUDIO.hor, d.hor, w));
     skyU.gnd.value.fromArray(lerp3(STUDIO.gnd, d.gnd, w));
@@ -517,7 +474,7 @@ export function createScene({ canvas, labelLayer, reduced = false, lowPower = fa
     ground.material.opacity = lerp(0.2, 0.3, w) * (1 - lamp * 0.6);
     // expose for the interior once the camera is under the roof, as a photographer would
     const inside = st.cur ? (1 - smooth(st.cur.pos.z, 3.2, 7)) * (1 - smooth(st.cur.pos.y, 2.6, 6)) * (1 - smooth(st.cur.lift, 0.1, 1.2)) : 0;
-    renderer.toneMappingExposure = lerp(1.0, lerp(1.12, 1.95, inside) * (1 - lamp * 0.12), w);
+    renderer.toneMappingExposure = lerp(1.0, lerp(1.12, 1.8, inside) * (1 - lamp * 0.12), w);
   }
 
   const v3 = new THREE.Vector3();
@@ -533,12 +490,14 @@ export function createScene({ canvas, labelLayer, reduced = false, lowPower = fa
     }
   }
 
-  let last = performance.now();
+  // The loop only runs while something is changing: an idle or hidden page schedules no frames.
+  let raf = 0, last = 0;
+  function schedule() { if (!raf && st.active && st.ready) raf = requestAnimationFrame(frame); }
   function frame(now) {
-    raf = requestAnimationFrame(frame);
-    if (!st.active) { last = now; return; }
-    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    raf = 0;
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; last = now;
     for (const tw of tweens) {
+      if (!tw.t0) tw.t0 = now;
       const k = Math.min(1, (now - tw.t0) / tw.dur);
       tw.fn(k * k * (3 - 2 * k));
       if (k >= 1) { tweens.delete(tw); tw.done && tw.done(); }
@@ -565,8 +524,9 @@ export function createScene({ canvas, labelLayer, reduced = false, lowPower = fa
       if (Math.abs(prevLift - c.lift) > 1e-4 || Math.abs(prevClay - c.clay) > 1e-4) st.shadowDirty = true;
       st.dirty = true;
     }
-    if (!st.dirty) return;
+    if (!st.dirty) { last = 0; return; }
     st.dirty = false;
+    if (moving || tweens.size) schedule(); else last = 0;
 
     camera.position.copy(c.pos); camera.lookAt(c.tgt);
     camera.fov = c.fov;
@@ -579,10 +539,10 @@ export function createScene({ canvas, labelLayer, reduced = false, lowPower = fa
     // lines
     const lineOp = Math.max(c.clay * 0.62, st.bp * 0.85);
     lineMat.opacity = lineOp;
-    tmpC.setHex(0x252624).lerp(new THREE.Color(0xa55e45), st.bp);
+    tmpC.setHex(0x252624).lerp(bpColour, st.bp);
     lineMat.color.copy(tmpC);
     bodyLines.visible = roofLines.visible = lineOp > 0.01;
-    const nb = bodyLines.geometry.attributes.position.count, nr = roofLines.geometry.attributes.position.count;
+    const nb = bodyLines.geometry.index.count, nr = roofLines.geometry.index.count;
     bodyLines.geometry.setDrawRange(0, Math.floor(nb * st.assemble / 2) * 2);
     roofLines.geometry.setDrawRange(0, Math.floor(nr * st.assemble / 2) * 2);
     guideMat.opacity = Math.max(c.clay, st.bp) * 0.9;
@@ -595,29 +555,25 @@ export function createScene({ canvas, labelLayer, reduced = false, lowPower = fa
     if (st.shadowDirty) { renderer.shadowMap.needsUpdate = true; st.shadowDirty = false; }
     renderer.render(scene, camera);
     placeLabels();
-    if (st.first) { st.first = false; onFirstFrame && onFirstFrame(); }
+    if (st.first) { st.first = false; mark('first-frame'); onFirstFrame && onFirstFrame(); }
   }
-  let raf = requestAnimationFrame(frame);
-
   function resize(w, h) {
     if (!w || !h) return;
     size.w = w; size.h = h;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, DPR_CAP, Math.sqrt(PIXEL_BUDGET / (w * h))));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     invalidate();
   }
 
-  // opening: the drawing assembles itself
-  if (!reduced) tween(1900, (k) => { st.assemble = k; });
-
-  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); api.onLost && api.onLost(); });
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); st.active = false; api.onLost && api.onLost(); });
 
   const api = {
     resize,
     setProgress(t) { if (Math.abs(t - st.t) > 1e-4) { st.t = t; invalidate(); } },
     setView(name) { st.override = name; invalidate(); },
     setOffset(on) { offsetOn = on; invalidate(); },
-    setActive(on) { st.active = on; if (on) invalidate(); },
+    setActive(on) { st.active = on; if (on) invalidate(); else if (raf) { cancelAnimationFrame(raf); raf = 0; last = 0; } },
     setMaterial(group, id) {
       if (current[group] === id) return;
       current[group] = id;
@@ -650,6 +606,27 @@ export function createScene({ canvas, labelLayer, reduced = false, lowPower = fa
     dispose() { cancelAnimationFrame(raf); renderer.dispose(); },
     onLost: null,
     _st: st,
+    _info: renderer.info,
   };
+
+  // Compile every program now, then wait for the GPU process before the first frame: the page
+  // stays responsive and the poster stays up meanwhile.
+  resize(width, height);
+  applyLight();
+  if (renderer.extensions.has('KHR_parallel_shader_compile')) await renderer.compileAsync(scene, camera);
+  else renderer.compile(scene, camera);
+  const gl = renderer.getContext();
+  await gpuCaughtUp(gl);
+  mark('compiled');
+  // Warm-up frame, drawn while the canvas is still transparent over the poster: first use of every
+  // program, texture uploads and the first shadow map all happen here, and again we wait for the
+  // GPU process instead of making the page wait for it.
+  st.ready = true;
+  frame(performance.now());
+  await gpuCaughtUp(gl);
+  mark('warm');
+  st.first = true;
+  if (!reduced) tween(1900, (k) => { st.assemble = k; }); // opening: the drawing assembles itself
+  invalidate();
   return api;
 }

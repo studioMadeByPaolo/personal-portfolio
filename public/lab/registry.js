@@ -31,7 +31,7 @@
 (function () {
   // Images are served with a one-year immutable cache. Bump V whenever previews are regenerated,
   // otherwise returning visitors keep the old pictures.
-  var V = '?v=1';
+  var V = '?v=2';
   var P = function (slug) {
     return {
       desktop: 'previews/' + slug + '-desktop.webp' + V,

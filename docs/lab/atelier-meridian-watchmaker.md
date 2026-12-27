@@ -6,7 +6,7 @@ Fictional concept. Route: `/lab/atelier-meridian-watchmaker/` (static folder `pu
 
 A museum-style page for an imaginary workshop that builds one watch, the "Meridiano 38". Blue-black / silver / champagne / porcelain palette, Cormorant Garamond with IBM Plex Mono numerals. Italian copy with an IT/EN toggle (choice stored in `localStorage` under the shared key `lang`; `?lang=it|en` also works).
 
-- **Signature interaction:** the watch is an original three.js model built in code (`js/watch.js`): crystal, bezel, hands, dial, case + crown, main plate with wheels, bridges, case back, plus a leather strap. One fixed canvas follows placeholder "stage" boxes in the DOM, so the same watch travels from the hero to the anatomy section to the configurator.
+- **Signature interaction:** the watch is an original 3D model, drawn offline with Sculta and rendered with three.js (`js/watch.js`): crystal, bezel, hands, dial, case + crown, main plate with wheels, bridges, case back, plus a leather strap. See "The 3D model" below. One fixed canvas follows placeholder "stage" boxes in the DOM, so the same watch travels from the hero to the anatomy section to the configurator.
 - **Anatomy (desktop):** a pinned section; scrolling separates the eight groups along the watch axis, steps through each part with projected labels, flips to the rear side for the movement parts and reassembles. "Vista esplosa" / "Lato fondello" buttons and a previous/next stepper do the same without scrolling.
 - **Anatomy (≤900 px, short viewports, reduced motion, no WebGL):** no pinning; a vertical exploded stack driven by the previous/next stepper. This is live WebGL, not pre-rendered frames as the brief suggested; without WebGL a single pre-rendered exploded still is shown.
 - **Finishes:** 4 dials × 4 straps, redrawn procedurally; the watch can be dragged (or turned with arrow keys) and makes one turn on change.
@@ -16,19 +16,40 @@ A museum-style page for an imaginary workshop that builds one watch, the "Meridi
 ## Files
 
 - `index.html`, `css/style.css`, `css/fonts.css`
-- `js/main.js` (language, stepper, configurator, form, scroll choreography), `js/watch.js` (model, materials, procedural textures, snapshot helper)
-- `vendor/three.module.min.js` + `vendor/three.LICENSE.txt`
+- `js/main.js` (language, stepper, configurator, form, scroll choreography), `js/watch.js` (model reader, materials, procedural textures, studio lighting, snapshot helper)
+- `models/front.glb`, `models/rear.glb` and a gzipped copy of each (`.glb.gz`)
+- `vendor/three.meridian.min.js` (the parts of three.js the page uses) + `vendor/three.LICENSE.txt`
 - `fonts/*.woff2`, `img/*`
+- Sources of the models, outside the site: `docs/lab/sculta/atelier-meridian-watchmaker/`
+
+## The 3D model
+
+The watch is drawn in millimetres in two Sculta scripts and shipped as two geometry-only GLB files.
+
+| File | Holds | Size (raw / gzip) |
+|---|---|---|
+| `models/front.glb` | case, lugs, spring bars, crown, bezel, crystal, dial with applied indices and sunk seconds register, three hands, strap (15 named parts) | 102 kB / 49 kB |
+| `models/rear.glb` | main plate, pillars, barrel and gear train with cut teeth, escape wheel, pallet, balance with hairspring, four bridges, chatons, jewels, blued screws, winding wheels, case back with window (20 named parts) | 181 kB / 79 kB |
+
+- **Sources:** `docs/lab/sculta/atelier-meridian-watchmaker/front.sculta` and `rear.sculta`. Part names are the contract with the page: the text before the first `_` is the anatomy group (`case`, `bezel`, `crystal`, `dial`, `hands`, `plate`, `bridges`, `back`, `strap`), the material name picks the finish, and a `pivot` marks a part that turns (hands, crown, fourth wheel, escape wheel, balance).
+- **Rebuild the models:** `SCULTA=/path/to/sculta node docs/lab/sculta/atelier-meridian-watchmaker/build.mjs`. It runs `sculta eval --strict` on each script, then `pack.mjs`, which merges meshes per part and material, stores positions as 16-bit integers (`KHR_mesh_quantization`) and triangles as strips, drops normals (the page computes them) and writes the `.glb` and its `.glb.gz` copy. Both scripts pass the strict check; lint warnings remain (arbors pass through their wheels on purpose, screws sit flush in their sinks).
+- **Rebuild three.js:** see the header of `three-entry.mjs`. Add a name there when `js/watch.js` starts using a new three.js class.
+- **Rebuild the stills:** `stills.mjs` in the same folder re-renders the 21 pre-rendered images from the live page. Run it after a change to the models or materials.
+- **Shading:** `MeshStandardMaterial` throughout. Brushing, perlage, Geneva stripes, the dial and the leather are canvas textures drawn in code, with texture coordinates generated at load. Reflections come from a small room of coloured cards built in code and filtered with `PMREMGenerator`; no HDR file. One directional light casts the shadows of hands and indices on the dial. A soft blob behind the watch grounds it.
+- **No decoder:** the files need neither Draco nor meshopt, so the CSP needs no `wasm-unsafe-eval`. The page fetches the `.glb.gz` copy and inflates it with `DecompressionStream`, because the CDN does not compress `.glb`; without that API it fetches the plain `.glb`.
+- **Loading:** the page is usable before any 3D code arrives. `js/main.js` creates the WebGL2 context, then imports three.js and `front.glb`. Shaders compile off the main thread (`KHR_parallel_shader_compile`); without the extension they compile one family per task. `rear.glb` is fetched on the first scroll, key, touch or pointer press, because the movement is not visible on arrival.
 
 ## Third-party code and fonts
 
 | Asset | Version | Licence |
 |---|---|---|
-| three.js (`vendor/three.module.min.js`) | 0.170.0, from npm | MIT (licence file vendored) |
+| three.js (`vendor/three.meridian.min.js`) | 0.170.0, from npm, bundled with esbuild to the names listed in `three-entry.mjs` | MIT (licence file vendored, licence comment kept in the bundle) |
 | Cormorant Garamond (variable, latin + latin-ext) | from Google Fonts | SIL Open Font License 1.1 |
 | IBM Plex Mono 300/400 (latin + latin-ext) | from Google Fonts | SIL Open Font License 1.1 |
 
-No GSAP or other library. No external requests at runtime (fonts are self-hosted), so the page complies with the existing CSP as-is; no directive changes needed. Dial and strap textures use `CanvasTexture` (no `blob:`/`data:` image URLs, no workers).
+No GSAP or other library. No external requests at runtime (fonts are self-hosted), so the page complies with the existing CSP as-is; no directive changes needed. Dial, strap and metal-finish textures use `CanvasTexture` (no `blob:`/`data:` image URLs, no workers). The model files hold geometry only and need no decoder (no Draco, no meshopt, no WASM).
+
+Build-time tools, not shipped: Sculta 0.5.1 (npm `sculta-3d`, GPL-3.0-or-later) writes the models; esbuild 0.28 (MIT) bundles three.js. Nothing of Sculta is in the site: the `.glb` files are its output from the scripts in this repo, original work with no third-party asset in them.
 
 ## Photography (section 04)
 
@@ -52,7 +73,7 @@ Brand check at full resolution:
 
 ## Generated imagery
 
-`img/still-hero.webp`, `img/still-exploded.webp`, `img/v-<dial>-<strap>.webp` (16), `img/c-*.webp` (3) and the watch in `img/share.jpg` are renders of the page's own model, captured through `window.__meridian.watch.snapshot()` in headless Chromium. That global exists only when the page is opened with `?studio`; the normal page exposes nothing. They are used for the collection cards, the share image and the no-WebGL fallback. `img/mark.svg` is hand-written. `?t=HH:MM:SS` freezes the hands (used for the stills).
+`img/still-hero.webp`, `img/still-exploded.webp`, `img/v-<dial>-<strap>.webp` (16), `img/c-*.webp` (3) and the watch in `img/share.jpg` are renders of the page's own model, captured through `window.__meridian.watch.snapshot()` in headless Chromium (`docs/lab/sculta/atelier-meridian-watchmaker/stills.mjs`). The watch inside `img/share.jpg` is a composite and still shows the earlier code-built model. That global exists only when the page is opened with `?studio`; the normal page exposes nothing. They are used for the collection cards, the share image and the no-WebGL fallback. `img/mark.svg` is hand-written. `?t=HH:MM:SS` freezes the hands (used for the stills).
 
 ## Accessibility
 
@@ -64,27 +85,37 @@ Brand check at full resolution:
 
 ## Performance (measured, not field data)
 
-Headless Chromium with software GL (SwiftShader) against a local `python3 -m http.server` (no compression), so numbers are indicative only.
+Headless Chromium, local dev server with the production CSP and no compression, cold shader cache on every run, old and new page alternated, median with range. Other work was running on the machine. "Old" is the earlier version, with the model built in code and all of three.js.
 
-| Viewport | FCP / LCP | CLS (load + scroll through 12 screens) |
-|---|---|---|
-| 1440×900 | ~1.26 s / ~1.26 s | 0.002 |
-| 390×844 @2x | ~0.81 s / ~0.81 s | 0 |
+| Condition | Metric | Old | New |
+|---|---|---|---|
+| 1440×900, Metal GPU, 6 runs | long-task time on entry | 1307 ms (1249–1378) | 0 ms (0–0) |
+| | first 3D frame | 1433 ms (1369–1567) | 431 ms (402–463) |
+| 390×844, 4x CPU throttle, Metal GPU, 6 runs | long-task time on entry | 1521 ms (1485–1810) | 74 ms (73–146) |
+| | first 3D frame | 1763 ms (1739–2109) | 676 ms (636–711) |
+| 1440×900, software GL, 5 runs | long-task time on entry | 3462 ms (3238–4156) | 1980 ms (0–2226) |
+| 390×844, 4x CPU throttle, software GL, 5 runs | long-task time on entry | 3503 ms (3489–3936) | 1911 ms (1910–1998) |
 
-- Initial transfer is dominated by three.js (692 kB uncompressed; roughly 170 kB if the server gzips). The 3D starts after first paint. Essay and collection images are lazy-loaded.
-- Rendering is on demand: frames are drawn only while something changes (scroll, pointer, the once-a-second tick, damping), and the canvas is hidden once the finishes section has scrolled away. DPR capped at 2 (1.75 under 900 px). One 1024² shadow map.
-- INP and real-GPU frame rate were not measured. No test on a physical phone or in Safari/Firefox.
+- First contentful paint did not change (60–190 ms in every condition); the text was already painted before the 3D.
+- The old cost was shader work on the main thread during the first frame: 13 programs compiled and linked in one task of about 1.1 s. The new page links 10 programs without blocking.
+- A frame costs 0.5–0.8 ms of main-thread time on the Metal GPU, the same as before, with 36 draw calls instead of 91.
+- Transfer on entry, uncompressed, fonts included, essay photos excluded: 798 kB, was 912 kB. With gzip on text files the estimate is about 321 kB against 307 kB: three.js went from 171 kB to 135 kB, and the model adds 49 kB that used to be built in code.
+- Rendering is on demand: frames are drawn only while something changes (scroll, pointer, the once-a-second tick, the balance while the movement is in view, damping), and the canvas is hidden once the finishes section has scrolled away. The canvas is capped at 4 million pixels and at a device pixel ratio of 2 (1.75 under 900 px). One 1024² shadow map.
+- INP was not measured. No test on a physical phone or in Safari/Firefox.
 
 ## Verified in the browser
 
 Playwright (Chromium headless shell), screenshots reviewed at 360×740, 390×844, 768×1024, 1024×768, 1440×900, 1920×1080: no horizontal overflow at any of them. Scripted checks that passed: WebGL canvas draws; EN toggle and back; scroll explodes/reassembles and flips to the rear; toggles work without scrolling; stepper and label click; configurator updates model and text; CTA prefill; form validation, success state with zero network requests, reset; skip link is first tab stop; reduced-motion stepper; WebGL disabled → stills load, stepper and variant swap still work; the fallback was also reviewed in screenshots at 390×844 and 1440×900 (hero, anatomy, finishes, collection) after the final CSS changes. Console was clean apart from the intentional "WebGL unavailable" warning in the fallback run.
 
+Re-run after the Sculta rebuild, on the dev server with the production CSP: no horizontal overflow, console errors or CSP violations at the six sizes; `?studio` gate; `?lang=en`; language toggle; explode and case-back toggles; stepper and label click; configurator and CTA prefill; form errors and success with zero requests; Lab marker and footer link; no draw calls off screen; no WebGL at 390 and 1440 (stills, toggles hidden, three.js and models not fetched); reduced motion; no `DecompressionStream`; no `KHR_parallel_shader_compile`; `rear.glb` fetched only after the first scroll.
+
 ## Known limitations
 
-- The movement is a simplified, static illustration (by design, per the brief). Hour and minute hands show the visitor's local time and the small seconds ticks; no specifications are claimed beyond the 38 mm name.
+- The movement is a simplified illustration, not a working calibre. The balance swings and the escape and fourth wheels step while the movement is in view; the other wheels do not turn. Hour and minute hands show the visitor's local time and the small seconds ticks; no specifications are claimed beyond the 38 mm name.
 - In the desktop exploded view the rear-facing parts (plate, bridges) are fairly dark until the scroll flips to the rear side, and neighbouring labels can sit close to the lugs at some widths.
 - On mobile the active part is marked only by its number tag and a small sideways nudge.
 - "Atelier Meridian"/"Meridiano" were not checked against trademark registers; the footer states the brand is fictional.
+- `js/watch.js` warms the PMREM shaders through private members of three.js r170's `PMREMGenerator`; re-check that code when three.js is upgraded.
 - Without WebGL the anatomy shows one exploded still for every step (the stepper changes the description only) and the two view toggles are hidden.
 - `robots` meta (`index, follow`) added at integration (see "Lab integration").
 
