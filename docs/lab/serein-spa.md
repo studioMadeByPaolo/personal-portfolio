@@ -13,7 +13,7 @@ Fictional concept. No real studio, no real booking, no data sent anywhere.
 
 Palette from the brief: mist `#DDE7E3`, sand `#E7D7C2`, sage `#81968A`, deep green `#253D35`, plus a paper white `#F5F3ED`. Spectral (light serif, weights 200/300) for display, Hanken Grotesk for labels and UI. Brand mark: a circle with a water line, echoing the round window of the hero room.
 
-Sections: 01 arrival (hero + intro), 02 treatment explorer, 03 rituals and spaces (tea, sauna, pool, linen rooms), 04 people and services, 05 demo booking, footer. Italian first, with an IT/EN toggle (stored in `localStorage`, key `serein-lang`).
+Sections: 01 arrival (hero + intro), 02 treatment explorer, 03 rituals and spaces (tea, sauna, pool, linen rooms), 04 people and services, 05 demo booking, footer. Italian first, with an IT/EN toggle (stored in `localStorage` under the site-wide key `lang`, see Lab integration).
 
 ### Signature interaction
 
@@ -102,10 +102,17 @@ Not tested: Safari, Firefox, real phones, screen readers.
 ## Known limitations and assumptions
 
 - "Serein" is the brief's placeholder name. I did not research whether real businesses use it; the page states in the title, description, booking success state and footer that it is a fictional concept.
-- `og:image` is a relative URL (`img/og.jpg`), as in several sibling concepts; social crawlers want an absolute URL, which needs the final domain at integration time.
 - The hero source image is 2400px square; on screens wider than about 2500 CSS px the hero column would upscale the 1400px file.
-- On very short landscape phones (about 360px high) the concept marker sits close to the secondary hero link. On screens under 900px it is hidden while the booking form is in view so it does not cover the "Indietro" button.
+- Under 900px, and in windows up to 520px high, the concept marker is not fixed: it sits at the top of the page over the hero photo and scrolls away. Further down, the way back to the Lab on those screens is the footer link.
 - Frosted panes rely on `backdrop-filter`; where unsupported they fall back to a translucent white gradient.
 - Day chips start from the visitor's current date, so "today" can show slots that are already past: they are labelled as samples.
 - Booking steps do not create history entries; section anchors work with back/forward as normal.
 - No CSP change is needed.
+
+## Lab integration
+
+- Metadata: canonical and `og:url` on `https://www.madebypaolo.it/lab/serein-spa/`; `og:image` is now absolute (same host, `img/og.jpg`, 1200×630) with a matching `twitter:image`; `robots` is `index, follow, max-image-preview:large`; one JSON-LD `CreativeWork` block (part of "Made by Paolo — Lab"), deliberately no DaySpa/LocalBusiness type, address, phone or hours.
+- Language: the private key `serein-lang` is gone. Initial language is `?lang=it|en` (saved) → `localStorage.lang` → browser language starting with `en` → Italian. The IT/EN buttons write `localStorage.lang`, the key shared with the home page and `/lab/`. `<html lang>` follows. In English the `<title>` and the meta description are English too (`data-en` on `<title>`; `content` was added to the attributes the existing i18n loop translates, so the meta tag uses `data-en-content`).
+- Marker: links to `/lab/`; accessible name "Concept di design fittizio di Made by Paolo: torna al Lab" / "Fictional design concept by Made by Paolo: back to the Lab" (`data-en-aria-label`). The fixed pill covered the primary hero button at 360×740 and 740×360 and the secondary hero link at 390×844. Under 900px it is now `position:absolute` at the top of the page, over the hero photo (top left in portrait, top right in short landscape, clear of "Ferma l'acqua"), so it never floats over controls; the same applies to wide but very short windows (up to 520px high). From 900px up it is the fixed bottom-left pill as before. The `in-booking` observer and its CSS rule, which hid the fixed pill over the booking form on small screens, were removed because the pill is no longer fixed there.
+- Footer: "Torna al Creative Lab" points to `/lab/`; new link under it, "Ti piace? Immaginalo per la tua attività →" / "Like it? Imagine this for your business →", to `/?concept=serein-spa#contatti`.
+- Checked with Playwright under the dev server's production CSP: language resolution (it-IT, en-US, `?lang=`, toggle, reload), English title/description, link targets, screenshots of marker and footer at 360 and 1440 px in both languages, and the overlap script at 360×740, 390×844, 768×1024, 1024×768, 1440×900, 1920×1080 and 740×360.

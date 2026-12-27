@@ -92,6 +92,15 @@ p { position: relative; max-width: 440px; color: var(--text-soft); margin-bottom
     var v = COPY[lang][el.dataset.i18n];
     if (v) el.textContent = v;
   });
+  // A wrong address under /lab/ most likely meant one of the concepts: send the visitor back to the Lab.
+  if (/^\/lab(\/|$)/.test(window.location.pathname)) {
+    var cta = document.querySelector('main .btn');
+    cta.href = '/lab/';
+    cta.textContent = lang === 'en' ? '← Back to the Lab' : '← Torna al Lab';
+    document.querySelector('main p').textContent = lang === 'en'
+      ? "This concept doesn't exist, or it has moved. The Lab lists all of them."
+      : 'Questo concept non esiste, o è stato spostato. Nel Lab li trovi tutti.';
+  }
 })();
 </script>
 </body>

@@ -51,7 +51,7 @@
   var lang = 'it';
   function t(k, n) { return STR[lang][k].replace('{n}', n); }
 
-  var ATTRS = ['aria-label', 'alt', 'placeholder'];
+  var ATTRS = ['aria-label', 'alt', 'placeholder', 'content'];
   var store = [];
   $$('[data-en]').forEach(function (el) { store.push({ el: el, it: el.innerHTML, en: el.getAttribute('data-en') }); });
   var attrStore = [];
@@ -69,7 +69,14 @@
     attrStore.forEach(function (s) { s.el.setAttribute(s.attr, s[lang]); });
     $$('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     langHooks.forEach(function (f) { f(); });
-    if (save) { try { localStorage.setItem('lexa-lang', lang); } catch (e) { /* private mode */ } }
+    if (save) {
+      try { localStorage.setItem('lang', lang); } catch (e) { /* private mode */ }
+      /* a leftover ?lang= would win over this choice on the next load */
+      try {
+        var u = new URL(location.href);
+        if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }
+      } catch (e) { /* ignore */ }
+    }
   }
   $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang, true); }); });
 
@@ -393,7 +400,14 @@
   });
 
   /* ----------------------------------------------------------- start lang */
-  var initial = 'it';
-  try { initial = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lexa-lang') || 'it'; } catch (e) { /* ignore */ }
+  /* shared with the rest of the site: ?lang= (saved) -> localStorage 'lang' -> browser language */
+  var initial = null;
+  try { initial = new URLSearchParams(location.search).get('lang'); } catch (e) { /* ignore */ }
+  if (initial === 'it' || initial === 'en') { try { localStorage.setItem('lang', initial); } catch (e) { /* private mode */ } }
+  else {
+    initial = null;
+    try { initial = localStorage.getItem('lang'); } catch (e) { /* private mode */ }
+    if (initial !== 'it' && initial !== 'en') { initial = /^en/i.test(navigator.language || '') ? 'en' : 'it'; }
+  }
   if (initial === 'en') { setLang('en', false); }
 })();

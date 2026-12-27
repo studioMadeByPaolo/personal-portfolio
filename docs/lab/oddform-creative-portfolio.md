@@ -7,8 +7,8 @@ Fictional studio portfolio for the Creative Lab. Nothing in it is real: studio, 
 - Served at `/lab/oddform-creative-portfolio/` from `public/lab/oddform-creative-portfolio/`. Plain static HTML/CSS/ES modules, no build step, no dependencies.
 - One document. The three case studies are `<article>` elements already in the DOM; the router shows one with `?progetto=mezzavoce | attrezzeria | quota-marea` via `history.pushState`, so deep links and reload work on a static server. Back/forward restore scroll position and focus.
 - Files: `index.html`, `css/oddform.css`, `js/app.js` (routing, language, kinetic type, mock flows), `js/sculpture.js` (WebGL), `fonts/`, `img/`.
-- Italian by default, English toggle (`IT / EN`, stored in `localStorage` under `oddform-lang`).
-- "Concept di Made by Paolo ↗" marker sits in the footer row and links to `/lab`; it is in normal flow and covers nothing. The footer and the meta description also say the studio is fictional.
+- Italian by default, English toggle (`IT / EN`, stored in `localStorage` under the site-wide key `lang`, see Lab integration).
+- "Concept di Made by Paolo ↗" marker sits in the footer row and, since the Lab integration, also at the top of every view; both link to `/lab/` and neither is fixed, so they cover nothing. The footer and the meta description also say the studio is fictional.
 
 ## Art direction
 
@@ -28,10 +28,12 @@ Fictional studio portfolio for the Creative Lab. Nothing in it is real: studio, 
 - 3D: authored in code (`js/sculpture.js`).
 - `img/piega-hero.webp`, `piega-studio.webp`, `anello.webp`, `rotolo.webp`, `onda.webp`, `lettera.webp`: stills of that same shader, captured from the page with Playwright and converted with `cwebp`. Used as the static artwork on touch/small screens and as the WebGL fallback.
 - `img/og.jpg`: screenshot of the hero. `img/favicon.svg`, brand mark, pictograms, covers, posters, phone screens, tide chart, editorial spread: hand-written SVG/HTML/CSS.
-- Fonts, self-hosted as variable WOFF2 (latin subset, downloaded from Google Fonts), all SIL Open Font License 1.1:
-  - Anybody — Tyler Finck (Etcetera Type Co)
-  - Instrument Sans — Rodrigo Fuenzalida, Jordan Egstad (Instrument)
-  - Martian Mono — Evil Martians
+- Fonts, self-hosted as variable WOFF2 (latin subset, downloaded from Google Fonts), all SIL Open Font License 1.1. Confirmed on 2026-12-27 from the licence files in the `google/fonts` repository (the claim in the earlier version of this note was right; designer names below are as the earlier note had them and were not re-checked, the copyright lines are quoted from the files):
+  - Anybody — Tyler Finck (Etcetera Type Co). File: `https://raw.githubusercontent.com/google/fonts/main/ofl/anybody/OFL.txt`. Copyright line: "Copyright 2020 The Anybody Project Authors (https://github.com/Etcetera-Type-Co/Anybody)". Licence line: "This Font Software is licensed under the SIL Open Font License, Version 1.1." (FAQ URL given: `https://scripts.sil.org/OFL`).
+  - Instrument Sans — Rodrigo Fuenzalida, Jordan Egstad (Instrument). File: `https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentsans/OFL.txt`. Copyright line: "Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)". Licence line: "This Font Software is licensed under the SIL Open Font License, Version 1.1." (FAQ URL given: `https://scripts.sil.org/OFL`).
+  - Martian Mono — Evil Martians. File: `https://raw.githubusercontent.com/google/fonts/main/ofl/martianmono/OFL.txt`. Copyright line: "Copyright 2021 The Martian Mono Project Authors (https://github.com/evilmartians/mono)". Licence line: "This Font Software is licensed under the SIL Open Font License, Version 1.1." (FAQ URL given: `http://scripts.sil.org/OFL`).
+  - In all three files the licence body is headed "SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007" and no Reserved Font Name is declared after the copyright line (the phrase appears only in the licence's own definitions and conditions). The foundries' own repositories were not read; the three files above were enough.
+  - OFL condition 2 asks that copies carry the copyright notice and the licence. `fonts/LICENSE.txt` was added with the three copyright lines and the licence name and URL (it does not reproduce the full licence text). Whether the subset WOFF2 files still carry these notices in their own metadata was not checked.
 - Libraries vendored: none.
 
 ## CSP
@@ -78,3 +80,11 @@ The first version of the kinetic headline scored CLS 0.27; letters now sit in fi
 - Project URLs use a query string rather than path segments because the host is a static file server.
 - The share image leaves empty space in its lower third.
 - Project names are ordinary Italian words (Mezzavoce, Attrezzeria, Quota Marea) and "Oddform" was given by the brief; none was checked against trademark registers.
+
+## Lab integration
+
+- Metadata: canonical and `og:url` on `https://www.madebypaolo.it/lab/oddform-creative-portfolio/`; `og:image` is now absolute (same host, `img/og.jpg`, 1200×630, width/height tags added) with a matching `twitter:image`; `robots` is `index, follow, max-image-preview:large`; one JSON-LD `CreativeWork` block (part of "Made by Paolo — Lab"), no organisation or business type.
+- Language: the private key `oddform-lang` is gone. The inline `<head>` script resolves `?lang=it|en` → `localStorage.lang` → browser language starting with `en` → Italian and sets `<html lang>` before first paint; `app.js` reads it from there. The IT/EN button writes `localStorage.lang` (shared with the home page and `/lab/`); a language given in the URL is saved too; a language only inferred from the browser is not. Title and description were already translated.
+- Marker: the footer credit links to `/lab/`. New: the same credit as a small mono line at the top of every view (`p.concept-top`, after the header in the DOM). It is absolutely positioned in the page, not fixed, so it scrolls away and adds no layout height: on the home view it sits on the "(01) Manifesto" line at the right; in project views, which have the back link and the counter on that line, and under 360px, it sits one line lower. Accessible name "Concept di design fittizio di Made by Paolo: torna al Lab" / "Fictional design concept by Made by Paolo: back to the Lab" (`aria-label`, switched in `setLang`). It does not touch the sculpture's slot at the tested sizes, and the canvas ignores pointer events anyway.
+- CTA: in the footer row next to the credit, "Ti piace? Immaginalo per la tua attività →" / "Like it? Imagine this for your business →" to `/?concept=oddform-creative-portfolio#contatti`, underlined so it reads as a link. Up to 640px the two footer links stack, so their 44px tap areas do not overlap.
+- Checked with Playwright under the dev server's production CSP: language resolution (it-IT, en-US, `?lang=`, toggle, reload), English title/description, link targets, screenshots of the top line and footer at 320, 360, 740×360, 1024 and 1440 px (home, the three project views, `?nogl`), and the overlap script at 360×740, 390×844, 768×1024, 1024×768, 1440×900, 1920×1080 and 740×360.

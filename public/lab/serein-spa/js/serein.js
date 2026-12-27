@@ -14,14 +14,14 @@ let lang = 'it';
 const L = o => (o && (o[lang] ?? o.it)) ?? '';
 const langListeners = [];
 
-function applyLang(next) {
+function applyLang(next, persist) {
   lang = next === 'en' ? 'en' : 'it';
   root.lang = lang;
   $$('[data-en]').forEach(el => {
     if (el.dataset.it === undefined) el.dataset.it = el.textContent;
     el.textContent = lang === 'en' ? el.dataset.en : el.dataset.it;
   });
-  for (const attr of ['aria-label', 'alt']) {
+  for (const attr of ['aria-label', 'alt', 'content']) {
     const key = 'en' + attr.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase());
     $$(`[data-en-${attr}]`).forEach(el => {
       const store = 'it' + key.slice(2);
@@ -31,9 +31,10 @@ function applyLang(next) {
   }
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   langListeners.forEach(fn => fn());
-  try { localStorage.setItem('serein-lang', lang); } catch (e) { /* privato */ }
+  // una sola scelta di lingua per tutto madebypaolo.it: chiave localStorage "lang"
+  if (persist) { try { localStorage.setItem('lang', lang); } catch (e) { /* privato */ } }
 }
-$$('.lang button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+$$('.lang button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang, true)));
 
 const euro = n => (lang === 'en' ? `€${n}` : `${n} €`);
 const range = (a, b) => (lang === 'en' ? `€${a} – €${b}` : `${a} – ${b} €`);
@@ -399,15 +400,14 @@ if ('IntersectionObserver' in window) {
   $$('main section[id]').forEach(s => io.observe(s));
 }
 
-// su schermi piccoli il segnaposto del concept non deve coprire i comandi della prenotazione
-if ('IntersectionObserver' in window) {
-  new IntersectionObserver(es => root.classList.toggle('in-booking', es[0].isIntersecting), { rootMargin: '-30% 0px 0px 0px' }).observe($('.booking__flow'));
-}
-
 /* ———————————————————— avvio ———————————————————— */
 langListeners.push(buildExplorer, renderBooking, () => { if (!done.hidden) renderDone(); $('#flowStatus').textContent = ''; });
-let saved = 'it';
-try { saved = localStorage.getItem('serein-lang') || 'it'; } catch (e) { /* privato */ }
-if (saved === 'en') applyLang('en'); else { buildExplorer(); renderBooking(); }
+// lingua iniziale: ?lang= → scelta salvata → lingua del browser → italiano
+const urlLang = new URLSearchParams(location.search).get('lang');
+let first = urlLang === 'it' || urlLang === 'en' ? urlLang : null;
+const fromUrl = !!first;
+if (!first) { try { const s = localStorage.getItem('lang'); if (s === 'it' || s === 'en') first = s; } catch (e) { /* privato */ } }
+if (!first) first = (navigator.language || '').toLowerCase().startsWith('en') ? 'en' : 'it';
+if (first === 'en' || fromUrl) applyLang(first, fromUrl); else { buildExplorer(); renderBooking(); }
 showStep(1, false);
 $('#flowStatus').textContent = '';

@@ -312,6 +312,10 @@ figcaption span:first-child { color: var(--terra-d); }
 .concept:hover { border-color: var(--terra); }
 /* stacked layout: while the 3D stage is on screen the marker sits on its corner, clear of the controls */
 body.marker-up .concept { bottom: auto; top: calc(var(--top-h) + 8px); }
+/* …and steps aside (js) whenever it would still sit on a control */
+.concept.is-aside { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s, visibility 0s .25s; }
+.foot-lab { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.foot-lab a { padding: 6px 0; }
 
 @media (min-width: 760px) {
   .spec { grid-template-columns: repeat(4, auto); gap: 0 22px; justify-content: space-between; }
@@ -342,6 +346,8 @@ body.marker-up .concept { bottom: auto; top: calc(var(--top-h) + 8px); }
 }
 @media (min-width: 1280px) { .spec { grid-template-columns: repeat(4, auto); } }
 @media (max-width: 1023.98px) { .concept { font-size: 9.5px; padding: 5px 7px; left: 8px; bottom: 8px; background: rgba(248, 247, 241, .92); } }
+/* short landscape phones: the hero buttons own the bottom-left corner, so the marker sits top-right over the model */
+@media (orientation: landscape) and (max-height: 560px) { .concept, body.marker-up .concept { left: auto; right: 8px; bottom: auto; top: calc(var(--top-h) + 8px); } }
 @media (max-width: 420px) {
   .hud-time { display: none; }
   .controls .foot { flex-direction: column; }

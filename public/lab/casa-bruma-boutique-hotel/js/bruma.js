@@ -47,7 +47,7 @@ const T = {
 };
 let lang = 'it';
 const rerender = [];
-function setLang(l) {
+function setLang(l, persist) {
   lang = l;
   root.lang = l;
   $$('[data-en]').forEach(el => {
@@ -62,9 +62,10 @@ function setLang(l) {
   });
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
   rerender.forEach(fn => fn());
-  try { sessionStorage.setItem('bruma-lang', l); } catch { /* private mode */ }
+  // one language choice for the whole of madebypaolo.it: localStorage key "lang"
+  if (persist) { try { localStorage.setItem('lang', l); } catch { /* private mode */ } }
 }
-$$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+$$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
 
 /* ───────── header ───────── */
 const top = $('.top'), hero = $('.hero'), nav = $('#nav'), menuBtn = $('.menu-btn');
@@ -325,5 +326,38 @@ book.addEventListener('submit', ev => {
 });
 $('#book-edit').addEventListener('click', () => { done.hidden = true; book.hidden = false; bIn.focus(); });
 
-/* ───────── restore language ───────── */
-try { if (sessionStorage.getItem('bruma-lang') === 'en') setLang('en'); } catch { /* ignore */ }
+/* ───────── concept badge: step aside rather than sit on top of a control ───────── */
+{
+  const mark = $('.concept');
+  const CTRL = 'a[href],button,input,select,textarea,summary,[role="button"],[tabindex="0"]';
+  let queued = false;
+  const check = () => {
+    queued = false;
+    const m = mark.getBoundingClientRect();
+    const hit = $$(CTRL).some(c => {
+      if (c === mark) return false;
+      const r = c.getBoundingClientRect();
+      if (r.width < 2 || r.right < m.left - 4 || r.left > m.right + 4 || r.bottom < m.top - 4 || r.top > m.bottom + 4) return false;
+      return !c.checkVisibility || c.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true });
+    });
+    mark.classList.toggle('away', hit);
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+  const askTwice = () => { ask(); setTimeout(ask, 450); }; // again once tabs, menu or form have settled
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  document.addEventListener('click', askTwice);
+  document.addEventListener('keyup', askTwice);
+  rerender.push(ask);
+  check();
+}
+
+/* ───────── initial language: ?lang= → saved choice → browser language → Italian ───────── */
+{
+  const q = new URLSearchParams(location.search).get('lang');
+  let l = q === 'it' || q === 'en' ? q : null;
+  const fromUrl = !!l;
+  if (!l) { try { const s = localStorage.getItem('lang'); if (s === 'it' || s === 'en') l = s; } catch { /* ignore */ } }
+  if (!l) l = (navigator.language || '').toLowerCase().startsWith('en') ? 'en' : 'it';
+  if (l !== 'it' || fromUrl) setLang(l, fromUrl);
+}

@@ -5,7 +5,7 @@ Fictional concept site. Nothing here describes a real business.
 ## Route and structure
 
 - Served at `/lab/velvet-hour-cocktail-bar/` from `public/lab/velvet-hour-cocktail-bar/` (plain static HTML/CSS/ES modules, no build step, relative URLs only).
-- `index.html` — all copy and content in the DOM (Italian, with an IT/EN toggle stored in `localStorage`; `?lang=en` also works).
+- `index.html` — all copy and content in the DOM (Italian, with an IT/EN toggle stored in `localStorage` under the shared key `lang`; `?lang=en` also works).
 - `css/velvet.css` — the whole look.
 - `js/main.js` — language, header/panel, scroll beats, render loop, ritual UI, booking mock.
 - `js/kit.js` — shared 3D kit (procedural canvas textures, glass/liquid materials, lathe helpers, authored environment map).
@@ -82,8 +82,16 @@ Playwright driving the installed Chromium, with screenshots reviewed at 360, 390
 ## Known limitations / notes for integration
 
 - **Name:** a web search shows "Velvet Hour" is also the name of a real cocktail bar and kitchen listed in South Africa and of a US mobile-bar company. This concept is set in Turin, says in the footer that it is fictional and unrelated to venues of the same name, but the owner may prefer to rename it.
-- `og:image` is an absolute URL on `https://madebypaolo.it/lab/velvet-hour-cocktail-bar/img/og.jpg`; adjust if the route changes. No `robots` meta and no structured data were added, as requested.
-- The "concept di Made by Paolo" marker is a fixed pill (`.concept`), top-left during the hero and bottom-left afterwards, linking to `/lab`; the footer repeats the disclaimer. On short landscape phones the pill can sit over the ritual step chips.
+- `og:image` is an absolute URL on `https://www.madebypaolo.it/lab/velvet-hour-cocktail-bar/img/og.jpg`; adjust if the route changes. `robots` meta and a `CreativeWork` JSON-LD block were added at integration (see "Lab integration").
+- The "concept di Made by Paolo" marker is a fixed pill (`.concept`), top-left during the hero and bottom-left afterwards, linking to `/lab/`; the footer repeats the disclaimer. The pill fades out whenever it would touch a control (drink buttons, step chips, form fields, footer links), at every viewport including short landscape phones.
 - No CSP change is needed. No workers, no `blob:` URLs, no external requests.
 - The stills are renders of the same scene, so they match the live view; they are not regenerated automatically if the scene code changes.
 - English copy is a straightforward translation; drink and dish names stay Italian by design.
+
+## Lab integration
+
+- **Metadata:** canonical and `og:url` on `https://www.madebypaolo.it/lab/velvet-hour-cocktail-bar/`, `og:image` moved to the **www** domain (`img/og.jpg`, 1200×630, with width/height) and `twitter:image`, `robots` = `index, follow, max-image-preview:large`, one JSON-LD `CreativeWork` block (fictional design concept, part of "Made by Paolo — Lab"); no business-type structured data.
+- **Language:** uses the portfolio's shared `localStorage` key `lang` (`it`/`en`); the private key `vh-lang` is no longer read or written. Initial language: `?lang=it|en` (wins and is saved) → `localStorage.lang` → browser language starting with `en` → `it`. The toggle writes `lang`. `<html lang>`, `document.title` and the meta description follow the active language. The English meta description is new (`T.en.desc` in `js/main.js`).
+- **Marker:** `.concept` links to `/lab/` (all Lab links now have the trailing slash) and has an accessible name that contains the visible text and says where it goes ("Concept di Made by Paolo, progetto di design fittizio: torna al Lab" / EN equivalent). A small block in `js/main.js` ("concept marker: step aside…") checks on scroll/resize/click whether the marker's box touches any visible link, button or form control and, if so, fades it out (`.concept.is-aside`) until it is clear again, so it never sits on a control. In this concept the ritual step chips (`.ritual-steps li`) count as controls too, which fixes the short-landscape overlap noted above. The marker text now lives in a `<span data-en>` so the amber dot is no longer lost when switching to English.
+- **CTA:** one footer link next to the credit, "Ti piace? Immaginalo per la tua attività →" / "Like it? Imagine this for your business →", `href="/?concept=velvet-hour-cocktail-bar#contatti"`.
+- **Fictional statement:** the footer already said, in both languages, that this Velvet Hour does not exist and has no link to any real venue of the same name; left as is.

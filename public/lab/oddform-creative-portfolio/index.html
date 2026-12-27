@@ -6,23 +6,32 @@
 <title>Oddform — Studio di design e sviluppo creativo · Concept di Made by Paolo</title>
 <meta name="description" content="Oddform è un concept fittizio di Made by Paolo: il portfolio di uno studio di design e sviluppo creativo, con una scultura WebGL che si ripiega da un progetto all’altro. Nessun cliente reale.">
 <meta name="theme-color" content="#F4F3EF">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.madebypaolo.it/lab/oddform-creative-portfolio/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://www.madebypaolo.it/lab/oddform-creative-portfolio/">
 <meta property="og:title" content="Oddform — Forme strane, ragioni precise (concept)">
 <meta property="og:description" content="Portfolio fittizio di uno studio creativo. Un concept di design di Made by Paolo.">
-<meta property="og:image" content="img/og.jpg">
+<meta property="og:image" content="https://www.madebypaolo.it/lab/oddform-creative-portfolio/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.madebypaolo.it/lab/oddform-creative-portfolio/img/og.jpg">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anybody-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/oddform.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CreativeWork","name":"Oddform — concept di design","genre":"Concept di web design (attività di fantasia)","description":"Oddform è un concept di design fittizio di Made by Paolo: il portfolio di uno studio di design e sviluppo creativo immaginario, senza clienti reali.","url":"https://www.madebypaolo.it/lab/oddform-creative-portfolio/","image":"https://www.madebypaolo.it/lab/oddform-creative-portfolio/img/og.jpg","inLanguage":["it","en"],"isPartOf":{"@type":"CollectionPage","name":"Made by Paolo — Lab","url":"https://www.madebypaolo.it/lab/"},"creator":{"@type":"Person","name":"Paolo Ferrari","url":"https://www.madebypaolo.it/"}}
+</script>
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
+var l=null;try{l=new URLSearchParams(location.search).get('lang')}catch(e){}if(l!=='it'&&l!=='en'){try{l=localStorage.getItem('lang')}catch(e){}}if(l!=='it'&&l!=='en')l=/^en/i.test(navigator.language||'')?'en':'it';d.lang=l;
 try{var fine=matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>=900;
 var c=document.createElement('canvas');var ok=!!(window.WebGL2RenderingContext&&c.getContext('webgl2'));
 if(/[?&]nogl\b/.test(location.search))ok=false;
 if(fine&&ok)d.classList.add('gl');
 if(fine)d.classList.add('fine');
-if(localStorage.getItem('oddform-lang')==='en')d.lang='en';
 var p=new URLSearchParams(location.search).get('progetto');
 if(p==='mezzavoce'||p==='attrezzeria'||p==='quota-marea')d.dataset.view=p;}catch(e){}})();
 </script>
@@ -43,6 +52,7 @@ if(p==='mezzavoce'||p==='attrezzeria'||p==='quota-marea')d.dataset.view=p;}catch
     <button class="lang" type="button" id="lang" aria-label="Switch to English"><span class="lang-it">IT</span><span aria-hidden="true">/</span><span class="lang-en">EN</span></button>
   </nav>
 </header>
+<p class="concept-top tag"><a href="/lab/" id="concept-top" aria-label="Concept di design fittizio di Made by Paolo: torna al Lab"><span data-en="Concept by Made by Paolo">Concept di Made by Paolo</span> <span aria-hidden="true">↗</span></a></p>
 
 <main id="contenuto">
 
@@ -451,7 +461,7 @@ if(p==='mezzavoce'||p==='attrezzeria'||p==='quota-marea')d.dataset.view=p;}catch
   <p class="foot-word" aria-hidden="true">Oddform</p>
   <div class="foot-row tag">
     <p data-en="Oddform is a fictional studio. Names, projects and data are invented.">Oddform è uno studio fittizio. Nomi, progetti e dati sono inventati.</p>
-    <p class="concept"><a href="/lab"><span data-en="Concept by Made by Paolo">Concept di Made by Paolo</span> <span aria-hidden="true">↗</span></a></p>
+    <p class="concept"><a href="/lab/"><span data-en="Concept by Made by Paolo">Concept di Made by Paolo</span> <span aria-hidden="true">↗</span></a><a class="concept-cta" href="/?concept=oddform-creative-portfolio#contatti" data-en="Like it? Imagine this for your business →">Ti piace? Immaginalo per la tua attività →</a></p>
   </div>
 </footer>
 

@@ -16,10 +16,12 @@ const DESC = {
   en: 'Oddform is a fictional concept by Made by Paolo: the portfolio of a design and creative development studio, with a WebGL sculpture that refolds from one project to the next. No real clients.',
 };
 const LABELS = {
-  it: { nav: 'Principale', sw: 'Vista dei lavori', lang: 'Switch to English', icons: 'Pittogrammi', tide: 'Curva di marea dimostrativa su 24 ore, con due massimi e due minimi', range: 'Ora del giorno' },
-  en: { nav: 'Main', sw: 'Work view', lang: 'Passa all’italiano', icons: 'Pictograms', tide: 'Demo tide curve over 24 hours, with two highs and two lows', range: 'Time of day' },
+  it: { nav: 'Principale', sw: 'Vista dei lavori', lang: 'Switch to English', lab: 'Concept di design fittizio di Made by Paolo: torna al Lab', icons: 'Pittogrammi', tide: 'Curva di marea dimostrativa su 24 ore, con due massimi e due minimi', range: 'Ora del giorno' },
+  en: { nav: 'Main', sw: 'Work view', lang: 'Passa all’italiano', lab: 'Fictional design concept by Made by Paolo: back to the Lab', icons: 'Pictograms', tide: 'Demo tide curve over 24 hours, with two highs and two lows', range: 'Time of day' },
 };
+// resolved by the inline script in <head>: ?lang= → saved choice → browser language → Italian
 let lang = html.lang === 'en' ? 'en' : 'it';
+const urlLang = new URLSearchParams(location.search).get('lang');
 const langHooks = [];
 
 function setLang(next, initial) {
@@ -30,11 +32,13 @@ function setLang(next, initial) {
   $('.nav').setAttribute('aria-label', L.nav);
   $('.switch').setAttribute('aria-label', L.sw);
   $('#lang').setAttribute('aria-label', L.lang);
+  $('#concept-top').setAttribute('aria-label', L.lab);
   $('.icons').setAttribute('aria-label', L.icons);
   $('#tide-t') && ($('#tide-t').textContent = L.tide);
   $('#q-range') && $('#q-range').setAttribute('aria-label', L.range);
   $('meta[name="description"]').content = DESC[lang];
-  try { localStorage.setItem('oddform-lang', lang); } catch (e) { /* private mode */ }
+  // one language choice for the whole of madebypaolo.it (key "lang"); saved when chosen here or in the URL
+  if (!initial || urlLang === lang) { try { localStorage.setItem('lang', lang); } catch (e) { /* private mode */ } }
   langHooks.forEach((fn) => fn());
   setTitle();
 }

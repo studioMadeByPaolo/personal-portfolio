@@ -16,9 +16,16 @@ const explodeBtn = $('#explode'), pauseBtn = $('#pause');
 const state = { lang: 'it', season: 'inverno', plate: null, exploded: false };
 
 /* ---------- language ---------- */
-function applyLang(lang) {
+const metaDesc = $('meta[name="description"]');
+const META = {
+  it: { title: document.title, desc: metaDesc.content },
+  en: { title: 'Materia — Fine dining restaurant concept · Made by Paolo', desc: 'Materia is a design concept for an imaginary fine dining restaurant: a tasting menu told from raw ingredient to plate, with a 3D dish that comes apart into its ingredients. A demo project by Made by Paolo; the restaurant does not exist.' },
+};
+function applyLang(lang, persist = true) {
   state.lang = lang;
   document.documentElement.lang = lang;
+  document.title = META[lang].title;
+  metaDesc.content = META[lang].desc;
   $$('[data-en]').forEach((el) => {
     if (el.dataset.it === undefined) el.dataset.it = el.innerHTML;
     el.innerHTML = lang === 'en' ? el.dataset.en : el.dataset.it;
@@ -35,7 +42,7 @@ function applyLang(lang) {
   it.classList.toggle('on', lang === 'it'); en.classList.toggle('on', lang === 'en');
   syncSeasonText();
   syncExplodeLabel();
-  store.set('materia-lang', lang);
+  if (persist) store.set('lang', lang);
 }
 $('#lang').addEventListener('click', () => applyLang(state.lang === 'it' ? 'en' : 'it'));
 
@@ -235,8 +242,42 @@ $('#book-again').addEventListener('click', () => { form.reset(); msg.textContent
 // links to #prenota move focus into the form region (keyboard users land where they expect)
 $$('a[href="#prenota"]').forEach((a) => a.addEventListener('click', () => setTimeout(() => $('#prenota').focus({ preventScroll: true }), 0)));
 
+/* concept marker: step aside whenever it would sit on a control */
+{
+  const pill = $('.concept');
+  const CONTROLS = 'a[href], button, input, select, textarea, summary, [role="button"], [tabindex="0"]';
+  let queued = false, later = 0;
+  const check = () => {
+    queued = false;
+    const p = pill.getBoundingClientRect();
+    let hit = false;
+    for (const el of document.querySelectorAll(CONTROLS)) {
+      if (el === pill) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 2 || r.right < p.left - 4 || r.left > p.right + 4 || r.bottom < p.top - 4 || r.top > p.bottom + 4) continue;
+      if (el.checkVisibility && !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+      hit = true; break;
+    }
+    pill.classList.toggle('is-aside', hit);
+  };
+  const queue = () => {
+    if (!queued) { queued = true; requestAnimationFrame(check); }
+    clearTimeout(later); later = setTimeout(check, 180);
+  };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  addEventListener('click', queue);
+  addEventListener('load', queue);
+  queue();
+}
+
 /* ---------- start ---------- */
-if (store.get('materia-lang') === 'en') applyLang('en'); else syncSeasonText();
+/* shared with the portfolio: ?lang= (saved) → localStorage 'lang' → browser language → it */
+{
+  const asked = new URLSearchParams(location.search).get('lang'), saved = store.get('lang');
+  if (asked === 'it' || asked === 'en') applyLang(asked);
+  else applyLang(saved === 'it' || saved === 'en' ? saved : (/^en/i.test(navigator.language || '') ? 'en' : 'it'), false);
+}
 onScroll();
 const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
 if (document.readyState === 'complete') idle(bootPlate); else window.addEventListener('load', () => idle(bootPlate));

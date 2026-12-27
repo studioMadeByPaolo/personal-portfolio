@@ -6,7 +6,7 @@ const reduceMq = matchMedia('(prefers-reduced-motion: reduce)');
 const reduced = () => reduceMq.matches;
 
 /* ------------------------------------------------------------------ i18n */
-const ATTRS = { enLabel: 'aria-label', enAlt: 'alt', enPh: 'placeholder', enTitle: 'title' };
+const ATTRS = { enLabel: 'aria-label', enAlt: 'alt', enPh: 'placeholder', enTitle: 'title', enContent: 'content' };
 let lang = 'it';
 const rerender = []; // dynamic strings re-rendered on language change
 
@@ -26,7 +26,7 @@ function setLang(next, persist = true) {
     });
   }
   rerender.forEach((fn) => fn());
-  if (persist) { try { localStorage.setItem('corteviva-lang', lang); } catch { /* private mode */ } }
+  if (persist) { try { localStorage.setItem('lang', lang); } catch { /* private mode */ } }
 }
 const t = (it, en) => (lang === 'en' ? en : it);
 $('#lang').addEventListener('click', () => setLang(lang === 'it' ? 'en' : 'it'));
@@ -416,6 +416,8 @@ if ('IntersectionObserver' in window) {
 }
 
 /* ------------------------------------------------------------------ boot */
-let stored = null;
-try { stored = localStorage.getItem('corteviva-lang'); } catch { /* ignore */ }
-setLang(stored === 'en' ? 'en' : 'it', false);
+// The inline script in <head> has already resolved the language (?lang= → saved choice → browser
+// language → Italian) and put it on <html lang>. Only a choice made in the URL is saved here;
+// the toggle saves its own. The key "lang" is shared with the rest of madebypaolo.it.
+const urlLang = new URLSearchParams(location.search).get('lang');
+setLang(root.lang === 'en' ? 'en' : 'it', urlLang === 'it' || urlLang === 'en');

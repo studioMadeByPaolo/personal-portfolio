@@ -9,8 +9,14 @@ const reduced = () => reduceMq.matches;
 const EASE = 'cubic-bezier(.2,.8,.2,1)';
 
 /* ------------------------------------------------------------------ lingua */
-let lang = 'it';
-try { if (localStorage.getItem('pulseyard-lang') === 'en') lang = 'en'; } catch (e) { /* storage non disponibile */ }
+// scelta condivisa con il resto del sito: ?lang= → localStorage 'lang' → lingua del browser
+const LANGS = ['it', 'en'];
+let lang = null;
+try { const q = new URLSearchParams(location.search).get('lang'); if (LANGS.includes(q)) lang = q; } catch (e) { /* URL non leggibile */ }
+if (lang) { try { localStorage.setItem('lang', lang); } catch (e) { /* storage non disponibile */ } }
+else { try { const s = localStorage.getItem('lang'); if (LANGS.includes(s)) lang = s; } catch (e) { /* storage non disponibile */ } }
+if (!lang) lang = /^en/i.test(navigator.language || '') ? 'en' : 'it';
+document.documentElement.lang = lang;
 const IT = {};
 const t = (key) => (lang === 'en' ? EN[key] : IT[key]) ?? IT[key] ?? key;
 
@@ -47,7 +53,12 @@ function applyLang() {
 function setLang(next) {
   if (next === lang) return;
   lang = next;
-  try { localStorage.setItem('pulseyard-lang', lang); } catch (e) { /* ignora */ }
+  try { localStorage.setItem('lang', lang); } catch (e) { /* ignora */ }
+  // un ?lang= rimasto nell'indirizzo vincerebbe sulla scelta al prossimo caricamento: lo tolgo, filtri e hash restano
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.has('lang')) { q.delete('lang'); const s = q.toString(); history.replaceState(history.state, '', location.pathname + (s ? `?${s}` : '') + location.hash); }
+  } catch (e) { /* ignora */ }
   applyLang();
   renderSchedule();
   if (drawer.open && drawerId) fillDrawer(byId(drawerId));

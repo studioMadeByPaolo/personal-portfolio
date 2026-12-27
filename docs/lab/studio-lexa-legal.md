@@ -7,7 +7,7 @@ Fictional concept for the Creative Lab. Studio Lexa does not exist; address, pho
 - Route: `/lab/studio-lexa-legal/` → `public/lab/studio-lexa-legal/index.html`
 - `css/lexa.css`, `js/lexa.js` (hand-written, no dependencies, no build step)
 - `fonts/` (5 woff2 files), `img/` (11 WebP renditions + `og.jpg`)
-- Folder weight: about 1.0 MB. All URLs are relative except the two `/lab` back-links and the absolute `og:image` URL (`https://madebypaolo.it/lab/studio-lexa-legal/img/og.jpg`, an assumption about the production domain).
+- Folder weight: about 1.0 MB. All URLs are relative except the two `/lab` back-links and the contact CTA links and the absolute head URLs on `https://www.madebypaolo.it` (canonical, `og:url`, `og:image`, `twitter:image`).
 
 ## Art direction
 
@@ -18,7 +18,7 @@ Fictional concept for the Creative Lab. Studio Lexa does not exist; address, pho
   1. Practice-area navigator: six sample areas; index on the left and a navy detail panel on the right on desktop, an accordion on mobile. Each area has plain-language examples, "how we start", "what to bring" and a CTA that preselects the topic in the form. Deep links `#materia-lavoro`, `-famiglia`, `-casa`, `-impresa`, `-digitale`, `-privacy`.
   2. "Giuridichese, tradotto": a sample formal notice switches phrase by phrase between legalese and plain Italian, with a live word count.
   3. FAQ accordion and a three-step inquiry form with progressive disclosure, local validation and a success state saying nothing was sent.
-- Italian by default, English toggle (IT/EN in the header, in the drawer below 480 px). The choice is stored in `localStorage` (`lexa-lang`); `?lang=en` also works.
+- Italian by default, English toggle (IT/EN in the header, in the drawer below 480 px). The choice is stored in `localStorage` under the site-wide key `lang`; `?lang=it|en` also works (see Lab integration).
 
 ## Libraries
 
@@ -75,6 +75,15 @@ The brand mark, icons, favicon (inline SVG data URI) and `og.jpg` (rendered from
 ## Known limitations and assumptions
 
 - "Studio Lexa" is the name given in the brief. A web search found no law firm with that exact name, but similar names exist in Italy (e.g. Lexia, Lexalia). The concept is set in Turin with an invented street to keep distance; worth a second look before publishing.
-- The English toggle swaps text in place from `data-en` attributes; the `<title>` and meta description stay Italian.
+- The English toggle swaps text in place from `data-en` attributes, including the `<title>` and the meta description (`data-en-content`); the Open Graph tags stay Italian.
 - No CSP exceptions needed: no inline event handlers, no external requests, no `blob:` or workers. There is one small inline script in `<head>` (adds the `js` class) and one inline `style` attribute pattern for stagger delays, both allowed by the current policy.
 - No `noindex` meta, as instructed.
+
+## Lab integration
+
+- Metadata: `canonical`, `og:url`, absolute `og:image` on `https://www.madebypaolo.it/lab/studio-lexa-legal/img/og.jpg` (was on the non-www domain), `twitter:image`, `robots` (`index, follow, max-image-preview:large`) and one `CreativeWork` JSON-LD block (no business type, address or hours).
+- Language: uses the site-wide `localStorage` key `lang` (`it` | `en`), resolved as `?lang=` (wins and is saved) → `localStorage.lang` → browser language starts with `en` → `it`. The private key `lexa-lang` is gone. The IT/EN toggle writes `lang` and removes a leftover `?lang=` from the address (other query parameters and the hash are kept) so the choice survives a reload.
+- English `<title>` and meta description: `<title data-en>` and `data-en-content` on the description (`content` added to the attribute list in `js/lexa.js`).
+- Marker: same strip in normal flow. Links go to `/lab/`; the strip link has an `aria-label` ("Concept di Made by Paolo, design fittizio: torna al Lab" / "Concept by Made by Paolo, fictional design: back to the Lab"). From 720 px the strip also carries `Ne vuoi uno così? →` / `Want one like this? →`; hidden below, where the strip has no room.
+- CTA: footer legal row, next to "Concept di Made by Paolo": `Ti piace? Immaginalo per la tua attività →` / `Like it? Imagine this for your business →` to `/?concept=studio-lexa-legal#contatti`.
+- Checked with Playwright under the dev server's production CSP at 360×740, 390×844, 768×1024, 1024×768, 1440×900, 1920×1080 and 740×360.

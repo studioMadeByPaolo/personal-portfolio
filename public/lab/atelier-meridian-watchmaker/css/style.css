@@ -238,6 +238,10 @@ main{position:relative}
 .foot-concept i{font-style:normal;color:var(--champagne)}
 .concept{position:fixed;left:10px;bottom:10px;z-index:9;font:400 .58rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--silver);background:rgba(11,20,27,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--rule);padding:8px 10px;opacity:.82;transition:opacity .3s,color .3s}
 .concept:hover,.concept:focus-visible{opacity:1;color:var(--champagne)}
+/* the marker steps aside (js) whenever it would sit on a control */
+.concept.is-aside{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility 0s .25s}
+.foot-concept{display:grid;justify-items:start}
+.foot-concept a{padding:6px 0;line-height:1.5}
 
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
@@ -263,7 +267,7 @@ main{position:relative}
   .anat-ctrl{position:absolute;right:0;top:14px}
   #t-back{display:none}
   .stepper output{min-width:62px}
-  .concept{position:absolute;left:auto;right:12px;top:calc(var(--bar) + 8px);bottom:auto;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:6px 0;opacity:.6}
+  .concept{position:absolute;left:auto;right:12px;top:calc(var(--bar) + 8px);bottom:auto;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:6px 0;opacity:.85}
   .finish{grid-template-columns:1fr;gap:10px;padding-top:calc(var(--bar) + 10px)}
   .stage-fin{height:min(50svh,440px)}
   .essay-cols{grid-template-columns:1fr;justify-content:stretch}
@@ -289,6 +293,10 @@ main{position:relative}
 }
 @media (max-width:380px){.brand span{display:none}}
 @media (min-width:901px){html:not(.scrolly) .anat-pin{padding-bottom:70px}html:not(.scrolly) .stage-anat{min-height:56vh}}
+/* short desktop windows: the hero is taller than the screen and its scroll cue owns the bottom-left corner, so the marker sits at the top of the hero as on mobile */
+@media (min-width:901px) and (max-height:820px){
+  .concept{position:absolute;left:auto;right:var(--pad);top:calc(var(--bar) + 8px);bottom:auto;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:6px 0;opacity:.85}
+}
 @media (min-width:901px) and (max-height:760px){
   .anat-intro{display:none}
   h2{font-size:clamp(2rem,1rem + 2.6vw,3.2rem)}

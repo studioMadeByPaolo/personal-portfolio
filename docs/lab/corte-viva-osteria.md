@@ -6,7 +6,7 @@ prices, address ("Vicolo dei Gelsi 7, Bologna") and phone number ("051 555 0142"
 
 - **Route:** `/lab/corte-viva-osteria/` → `public/lab/corte-viva-osteria/index.html`
 - **Stack:** static HTML + one CSS file + one ES module. No libraries, no build step, no WebGL.
-- **Languages:** Italian in the DOM, English toggle (`data-en*` attributes; choice kept in `localStorage` under `corteviva-lang`).
+- **Languages:** Italian in the DOM, English toggle (`data-en*` attributes; choice kept in `localStorage` under the site-wide key `lang`, see Lab integration).
 
 ## What it is
 
@@ -95,8 +95,7 @@ SVG written by hand in `index.html`; the hand-drawn wobble is an SVG displacemen
 - Exercised: tab click and keyboard switching, page turn forward and back, hover/tap/drag/button rail linking, list mode,
   print media, IT/EN toggle, form errors, successful request, reset, closed-day message, call note, marquee pause,
   mobile reservation bar, reduced motion, JavaScript disabled.
-- Not tested: Safari and Firefox, real touch devices, the production Express server with its CSP headers (the page uses
-  only same-origin files and one inline script, which the stated policy allows).
+- Not tested: Safari and Firefox, real touch devices. The production CSP was tested later, see Lab integration.
 
 ## Measured performance (local server, lab numbers, not field data)
 
@@ -110,10 +109,18 @@ Localhost has no real latency, so production LCP will be higher than these figur
 
 ## Known limitations
 
-- `og:image` points to `https://madebypaolo.it/lab/corte-viva-osteria/img/og-corte-viva.jpg` (share scrapers need an
-  absolute URL); change it if the route or domain differs.
+- `og:image`, `twitter:image`, canonical and `og:url` are absolute on `https://www.madebypaolo.it`; change them if the
+  route or domain differs.
 - Photos come from several photographers. The six-frame Falcone series anchors the menu; the others were picked to sit
   near it but it is not literally one shoot. The hero shows a shared-plates dinner, not specifically Italian dishes.
 - Dish names are matched to the photos by eye; they are plausible, not verified descriptions of what was photographed.
 - Without JavaScript the form has no handler and would reload the page with a query string.
 - On stacked (mobile) layouts, tapping a dotted dish scrolls the page back up to the photo rail.
+
+## Lab integration
+
+- Metadata: canonical and `og:url` on `https://www.madebypaolo.it/lab/corte-viva-osteria/`; `og:image` moved from the non-www host to `https://www.madebypaolo.it/lab/corte-viva-osteria/img/og-corte-viva.jpg` (1200×630) with a matching `twitter:image`; `robots` is `index, follow, max-image-preview:large`; one JSON-LD `CreativeWork` block (part of "Made by Paolo — Lab"), deliberately no Restaurant/LocalBusiness type, address, phone or hours.
+- Language: the private key `corteviva-lang` is gone. The inline `<head>` script resolves `?lang=it|en` → `localStorage.lang` → browser language starting with `en` → Italian and sets `<html lang>`; `app.js` starts from that. The IT/EN button writes `localStorage.lang` (shared with the home page and `/lab/`); a language given in the URL is saved too. In English the `<title>` and the meta description are now English (`data-en` on `<title>`, and `content` added to the translated attributes as `data-en-content`).
+- Marker: the link in the dark strip at the top of the page and the footer credit both point to `/lab/`. The strip link has the accessible name "Concept di design fittizio di Made by Paolo: torna al Lab" / "Fictional design concept by Made by Paolo: back to the Lab" (`data-en-label`). The strip is in normal flow (not fixed), so it covers nothing; looked at on screenshots at 360 and 1440 px.
+- CTA: the footer sentence "Vuoi un sito così per un locale vero? L’idea è quella." / "Want a site like this for a real restaurant? That’s the idea." is now a link (with an arrow) to `/?concept=corte-viva-osteria#contatti`, in body type under the credit.
+- Production CSP: the page was loaded from the dev server, which sends the production policy (`script-src 'self' 'unsafe-inline'`, `script-src-attr 'none'`, `img-src 'self' data:` and so on), at the seven viewports of the overlap script, scrolling the whole page: zero CSP violations, zero console or page errors, zero failed requests, no horizontal scroll at any of them. The page has no inline event handlers and makes no external requests. (The mock flows were not re-run under the CSP in this pass; only load, scroll and the language toggle were.)

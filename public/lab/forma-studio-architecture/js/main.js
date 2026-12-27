@@ -10,9 +10,16 @@ const params = new URLSearchParams(location.search);
 /* ---------- language ---------- */
 let lang = 'it';
 const T = (it, en) => (lang === 'en' ? en : it);
-function setLang(l) {
+const metaDesc = $('meta[name="description"]');
+const META = {
+  it: { title: document.title, desc: metaDesc.content },
+  en: { title: 'Forma Studio — Architecture and interiors studio concept · Made by Paolo', desc: 'Forma Studio is a design concept for an imaginary architecture studio: a 3D pavilion to walk through by scrolling, changing materials and time of day. A demo project by Made by Paolo; the studio does not exist.' },
+};
+function setLang(l, persist = true) {
   lang = l;
   document.documentElement.lang = l;
+  document.title = META[l].title;
+  metaDesc.content = META[l].desc;
   for (const el of $$('[data-en]')) {
     if (el.dataset.it === undefined) el.dataset.it = el.innerHTML;
     el.innerHTML = l === 'en' ? el.dataset.en : el.dataset.it;
@@ -27,7 +34,7 @@ function setLang(l) {
   }
   const [it, en] = $$('#lang span');
   it.classList.toggle('on', l === 'it'); en.classList.toggle('on', l === 'en');
-  try { localStorage.setItem('forma-lang', l); } catch (e) { /* private mode */ }
+  if (persist) { try { localStorage.setItem('lang', l); } catch (e) { /* private mode */ } }
   refreshHud(); refreshState();
 }
 $('#lang').addEventListener('click', () => setLang(lang === 'it' ? 'en' : 'it'));
@@ -293,11 +300,42 @@ $('#again').addEventListener('click', () => {
   done.hidden = true; form.hidden = false; $('#f-name').focus();
 });
 
+/* concept marker: step aside whenever it would sit on a control */
+{
+  const pill = $('.concept');
+  const CONTROLS = 'a[href], button, input, select, textarea, summary, [role="button"], [tabindex="0"]';
+  let queued = false, later = 0;
+  const check = () => {
+    queued = false;
+    const p = pill.getBoundingClientRect();
+    let hit = false;
+    for (const el of document.querySelectorAll(CONTROLS)) {
+      if (el === pill) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 2 || r.right < p.left - 4 || r.left > p.right + 4 || r.bottom < p.top - 4 || r.top > p.bottom + 4) continue;
+      if (el.checkVisibility && !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+      hit = true; break;
+    }
+    pill.classList.toggle('is-aside', hit);
+  };
+  const queue = () => {
+    if (!queued) { queued = true; requestAnimationFrame(check); }
+    clearTimeout(later); later = setTimeout(check, 180);
+  };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  addEventListener('click', queue);
+  addEventListener('load', queue);
+  queue();
+}
+
 /* ---------- go ---------- */
+/* shared with the portfolio: ?lang= (saved) → localStorage 'lang' → browser language → it */
+const asked = params.get('lang');
 let saved = null;
-try { saved = localStorage.getItem('forma-lang'); } catch (e) { /* ignore */ }
-const wanted = params.get('lang') || saved;
-if (wanted === 'en') setLang('en'); else { refreshHud(); refreshState(); }
+try { saved = localStorage.getItem('lang'); } catch (e) { /* ignore */ }
+if (asked === 'it' || asked === 'en') setLang(asked);
+else setLang(saved === 'it' || saved === 'en' ? saved : (/^en/i.test(navigator.language || '') ? 'en' : 'it'), false);
 progress = computeProgress();
 const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 60));
 idle(() => { paintSwatches(); boot(); });

@@ -243,6 +243,8 @@ h1 { font-size: clamp(5rem, 11vw, 14rem); line-height: .92; letter-spacing: -.03
 .concept { position: fixed; left: 14px; bottom: 14px; z-index: 60; font-size: .7rem; letter-spacing: .06em; text-decoration: none; background: rgba(245, 240, 230, .92); color: var(--ink); border: 1px solid var(--line); padding: 7px 11px; line-height: 1.2; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background .3s, color .3s; }
 .concept b { font-weight: 600; }
 .concept:hover, .concept:focus-visible { background: var(--ink); color: var(--bone); }
+/* the marker steps aside (js) whenever it would sit on a control */
+.concept.is-aside { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s, visibility 0s .25s; }
 
 /* ---------- motion (progressive enhancement) ---------- */
 @media (prefers-reduced-motion: no-preference) {

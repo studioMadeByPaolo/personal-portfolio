@@ -8,7 +8,7 @@ Fictional concept for the Creative Lab. Vector North and the consultant "Irene C
 - `css/vn.css`, `js/vn.js` (hand-written, no dependencies, no build step, no network calls)
 - `fonts/` (4 woff2), `img/` (4 WebP renditions, `favicon.svg`, `og.jpg`)
 - Folder weight: about 436 KB. First load transfers about 220–260 KB in 10 requests.
-- All URLs are relative except the two `/lab` back-links and the absolute `og:image` URL (`https://madebypaolo.it/lab/vector-north-consulting/img/og.jpg`, an assumption about the production domain).
+- All URLs are relative except the two `/lab` back-links and the contact CTA links and the absolute head URLs on `https://www.madebypaolo.it` (canonical, `og:url`, `og:image`, `twitter:image`).
 - No robots meta was added; indexing is left to the integration step.
 
 ## Art direction
@@ -21,7 +21,7 @@ Fictional concept for the Creative Lab. Vector North and the consultant "Irene C
   1. Roadmap with four selectable stages (Scopri, Ordina, Esegui, Affina) on a rising line; WAI-ARIA tabs with arrow/Home/End keys, a progress line drawn to the active stage, a per-stage SVG mini-diagram that redraws on selection. Below 760 px it becomes a vertical rail with buttons.
   2. Editable decision matrix for a synthetic sample company: 5 initiatives × 3 criteria (three-level bar controls built on native radios) plus a weight per criterion and four "what if" presets. Output: a four-lane priority board (tokens move with a FLIP animation), an impact/ease plot, and a plain-language summary in an `aria-live` region. "Ora" holds at most two initiatives; the summary says so when one spills over. Nothing is expressed as money or ROI.
 - Other sections: five problem scenarios as an accordion whose glyphs resolve from disorder to order when opened; three service formats compared with CSS subgrid (stacked on mobile); mock inquiry form.
-- IT/EN toggle (`data-en` attributes; `?lang=en` also works; choice stored in `localStorage` under `vn-lang`).
+- IT/EN toggle (`data-en` attributes; `?lang=it|en` also works; choice stored in `localStorage` under the site-wide key `lang`).
 
 ## Asset provenance
 
@@ -63,13 +63,22 @@ Name check: a web search for "Vector North" consulting returned firms with simil
 | Desktop 1440×900, no throttling | 56 ms / 56 ms (LCP = h1) | 0 | 24 ms |
 | Mobile 390×844, DPR 3, 4× CPU, 1.6 Mbps / 150 ms | 964 ms / 964 ms (LCP = lede paragraph) | 0 | 32 ms |
 
-Local figures are optimistic for network time; they do show that LCP is text, that nothing shifts, and that interactions stay short. No Lighthouse run and no test behind the production CSP server were made.
+Local figures are optimistic for network time; they do show that LCP is text, that nothing shifts, and that interactions stay short. No Lighthouse run was made. The page was later loaded behind the production CSP during the Lab integration (see below).
 
 ## Known limitations and assumptions
 
 - Tested in Chromium only. The hero's travelling dots use CSS `offset-path` on SVG circles and the plot animates the SVG `r` property through CSS; in a browser that lacks either, the dots stay hidden or the radius changes without easing. Not checked in Safari or Firefox.
 - The service comparison relies on CSS subgrid for row alignment on desktop; without subgrid the three columns still render, rows just do not line up.
 - Fonts use `font-display: swap` with preload for the two display faces; on a very slow first load a brief fallback-font flash is possible.
-- The English copy is a full translation but the `<title>` and meta description stay Italian.
+- The English copy is a full translation, including the `<title>` and the meta description; the Open Graph tags stay Italian.
 - The concept marker is a thin bar in normal flow above the header (and repeated in the footer); it is not fixed, so it never covers controls.
 - CSP: no additional directive is needed. Inline `style` attributes and one inline script (adds the `js` class) are used, both allowed by the current policy; the only `data:` URL is the select chevron.
+
+## Lab integration
+
+- Metadata: `canonical`, `og:url`, absolute `og:image` on `https://www.madebypaolo.it/lab/vector-north-consulting/img/og.jpg` (was on the non-www domain), `og:image:width/height` 1200×630, `twitter:image`, `robots` (`index, follow, max-image-preview:large`) and one `CreativeWork` JSON-LD block (no business type, address or hours).
+- Language: uses the site-wide `localStorage` key `lang` (`it` | `en`), resolved as `?lang=` (wins and is saved) → `localStorage.lang` → browser language starts with `en` → `it`. The private key `vn-lang` is gone. The IT/EN toggle writes `lang` and removes a leftover `?lang=` from the address (other query parameters and the hash are kept) so the choice survives a reload.
+- English `<title>` and meta description: `<title data-en>` and `data-en-content` on the description, applied in `setLang` (`js/vn.js`).
+- Marker: same bar in normal flow. Links go to `/lab/`; the bar link has an `aria-label` ("Concept di Made by Paolo, design fittizio: torna al Lab" / "Concept by Made by Paolo, fictional design: back to the Lab", via `data-en-label`). From 381 px the bar also carries `Ne vuoi uno così? →` / `Want one like this? →`; hidden at 380 px and below, where it would wrap.
+- CTA: footer "Concept" column, under the Made by Paolo credit: `Ti piace? Immaginalo per la tua attività →` / `Like it? Imagine this for your business →` to `/?concept=vector-north-consulting#contatti`.
+- Production CSP: loaded from the dev server that sends the production policy (`script-src-attr 'none'` included) at 360×740, 390×844, 768×1024, 1024×768, 1440×900, 1920×1080 and 740×360 with a full scroll, plus an interaction pass at 1440 and 390 (tabs, presets, matrix levels, accordions, language toggle, empty and valid form submit): zero CSP violations, zero console or page errors, no failed requests. Nothing had to be changed for the CSP.

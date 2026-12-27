@@ -7,7 +7,7 @@ prices, timetable, availability and address ("Via del Cortile 8, Milano") are in
 
 - **Route:** `/lab/pulse-yard-fitness/` → `public/lab/pulse-yard-fitness/index.html`
 - **Stack:** static HTML + one CSS file + three ES modules. No libraries, no build step, no WebGL, no network calls.
-- **Languages:** Italian in the DOM, English toggle (dictionary in `js/i18n.js`; choice kept in `localStorage` under `pulseyard-lang`).
+- **Languages:** Italian in the DOM, English toggle (dictionary in `js/i18n.js`; choice kept in `localStorage` under the site-wide key `lang`, see Lab integration).
 
 ## What it is
 
@@ -109,8 +109,16 @@ Served both with `python3 -m http.server` and with a local server sending the pr
 - Tested in Chromium only; Safari and Firefox were not run. The drawer animation and `text-wrap: balance` degrade
   quietly where unsupported.
 - No screen-reader pass was done; the semantics above are by construction.
-- `og:image` uses a root-relative path; the integration step should make it absolute for the final domain.
 - On a phone held in landscape the hero is serviceable but less composed than in portrait.
 - The English toggle translates the interface and class data; the invented class names used as coach tags are
   translated too, but proper names and the address stay Italian.
 - CSP: nothing beyond the existing policy is needed.
+
+## Lab integration
+
+- Metadata: `canonical`, `og:url`, absolute `og:image` on `https://www.madebypaolo.it/lab/pulse-yard-fitness/img/og-pulse-yard.jpg`, `twitter:image`, `robots` (`index, follow, max-image-preview:large`) and one `CreativeWork` JSON-LD block (no business type, address or hours).
+- Language: uses the site-wide `localStorage` key `lang` (`it` | `en`), resolved as `?lang=` (wins and is saved) → `localStorage.lang` → browser language starts with `en` → `it`. The private key `pulseyard-lang` is gone; the inline `<head>` script pre-sets `<html lang>` with the same order. The IT/EN toggle writes `lang` and removes a leftover `?lang=` from the address (other query parameters and the hash are kept) so the choice survives a reload.
+  `?lang=` lives next to the filter parameters (`?disciplina=&livello=&giorno=`) and the `#classe-<id>` hash; checked together (deep link, filter change, drawer open/Esc/Back).
+- Marker: the top strip is unchanged in position (normal flow, not fixed). Lab links are `/lab/`; the inline "Made by Paolo" link has `aria-label` "Made by Paolo: torna al Lab" / "back to the Lab". From 861 px the strip also shows `Ne vuoi uno così? →` / `Want one like this? →` before "← Creative Lab"; below that the strip keeps only the text and the Lab link.
+- CTA: footer, under the fictional-concept statement: `Ti piace? Immaginalo per la tua attività →` / `Like it? Imagine this for your business →` to `/?concept=pulse-yard-fitness#contatti`.
+- Checked with Playwright under the dev server's production CSP at 360×740, 390×844, 768×1024, 1024×768, 1440×900, 1920×1080 and 740×360.

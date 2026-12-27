@@ -297,6 +297,43 @@ em { font-style: italic; color: var(--accent); }
 .footer-links { display: flex; gap: 20px; }
 .footer-links a { color: var(--text-muted); }
 
+/* creative lab: three featured concepts, rendered from /lab/registry.js */
+.nav-lab { display: none; }
+.lab-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2.4vw, 36px); align-items: start; }
+.lab-head { grid-column: 1 / span 5; grid-row: 1; padding-top: clamp(0px, 2vw, 28px); }
+.lab-head .intro { max-width: 400px; }
+.lab-head .btn { margin-top: 32px; }
+.lab-tag { display: inline-flex; align-items: center; gap: 8px; padding: 3px 10px; border: 1px solid rgba(242,233,222,.2); border-radius: 999px; color: var(--text-soft); letter-spacing: .12em; }
+.lab-tile { --c: var(--accent); position: relative; }
+.lab-tile a { display: block; text-decoration: none; color: inherit; }
+.lab-frame { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 10px; background: var(--bg2); border: 1px solid rgba(242,233,222,.14); box-shadow: 0 30px 70px rgba(0,0,0,.5); transition: border-color .4s; }
+.lab-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 1.4s cubic-bezier(.2,.7,.2,1), opacity .7s ease; }
+.lab-frame .b { opacity: 0; }
+.lab-tile a:hover .lab-frame, .lab-tile a:focus-visible .lab-frame { border-color: var(--c); }
+.lab-tile-1 { grid-column: 6 / -1; grid-row: 1; }
+.lab-tile-2 { grid-column: 2 / span 4; grid-row: 2; margin-top: clamp(20px, 2.4vw, 36px); }
+.lab-tile-2 .lab-frame { aspect-ratio: 9 / 10; }
+.lab-tile-3 { grid-column: 7 / span 5; grid-row: 2; margin-top: clamp(48px, 6vw, 96px); }
+.lab-cap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 14px; align-items: baseline; margin-top: 16px; }
+.lab-n { font-family: var(--font-display); font-style: italic; font-size: 20px; color: var(--accent); }
+.lab-name { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.05; }
+.lab-arrow { font-size: 18px; color: var(--text-muted); transition: transform .4s ease, color .3s; }
+.lab-tile a:hover .lab-arrow, .lab-tile a:focus-visible .lab-arrow { transform: translate(4px, -4px); color: var(--accent); }
+.lab-meta { grid-column: 2 / -1; margin-top: 4px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); }
+.lab-more { grid-column: 1 / -1; grid-row: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: clamp(48px, 6vw, 84px); padding-top: 24px; border-top: 1px solid var(--line); font-size: 14px; color: var(--text-muted); }
+.lab-more a { font-weight: 500; color: var(--text); }
+.lab-more a:hover { color: var(--accent); }
+@media (hover: hover) and (pointer: fine) {
+  .lab-tile a:hover .lab-frame img { transform: scale(1.035); }
+  .lab-tile a:hover .lab-frame .b.ready { opacity: 1; }
+}
+.concept-ref { display: flex; align-items: center; gap: 10px; padding: 10px 8px 10px 14px; border: 1px solid rgba(224,122,69,.45); border-radius: 12px; background: rgba(224,122,69,.08); font-size: 14px; color: var(--text-soft); }
+.concept-ref[hidden] { display: none; }
+.concept-ref strong { color: var(--text); font-weight: 500; }
+.concept-ref > span:nth-child(2) { flex: 1; min-width: 0; }
+.concept-ref button { flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: var(--text-soft); font-size: 20px; line-height: 1; cursor: pointer; }
+.concept-ref button:hover { color: var(--text); background: rgba(242,233,222,.08); }
+
 /* reveal */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
 .reveal.in { opacity: 1; transform: none; }
@@ -304,6 +341,15 @@ em { font-style: italic; color: var(--accent); }
 @media (max-width: 820px) {
   .nav-links, .hide-sm { display: none !important; }
   .nav-logo { font-size: 22px; }
+  /* the section links are hidden on phones; the Lab is a separate page, so it keeps a link */
+  .nav-lab { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; color: var(--text); text-decoration: none; font-size: 14px; font-weight: 500; }
+  .nav-right { gap: 10px; }
+  .lab-grid { display: block; }
+  .lab-head { padding-top: 0; }
+  .lab-tile { margin-top: 48px; }
+  .lab-tile-2, .lab-tile-3 { margin-top: 48px; }
+  .lab-tile-2 { margin-left: 16%; }
+  .lab-tile-3 { margin-right: 10%; }
   /* phones: no 3D stage (three.js is not even loaded), each project shows a flat mockup instead */
   .stage { display: none; }
   .step { min-height: 0; display: block; padding: 64px 0; pointer-events: auto; border-top: 1px solid rgba(242,233,222,.08); }
@@ -320,6 +366,13 @@ em { font-style: italic; color: var(--accent); }
   .nav-logo { font-size: 20px; }
   .nav-right { gap: 10px; }
   .btn-sm { padding: 0 14px; }
+}
+@media (max-width: 400px) {
+  .nav-inner { gap: 8px; }
+  .nav-logo { font-size: 20px; }
+  .nav-right { gap: 4px; }
+  .lang-btn { padding: 10px 4px; }
+  .nav-right .btn-sm { padding: 0 13px; margin-left: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -340,10 +393,12 @@ em { font-style: italic; color: var(--accent); }
         <li><a href="#lavori" data-i18n="nav.work">Lavori</a></li>
         <li><a href="#lodgeos" data-i18n="nav.lodgeos">LodgeOS</a></li>
         <li><a href="#processo" data-i18n="nav.process">Processo</a></li>
+        <li><a href="/lab/" data-i18n="nav.lab">Lab</a></li>
         <li><a href="#esperienza" data-i18n="nav.experience">Esperienza</a></li>
       </ul>
     </nav>
     <div class="nav-right">
+      <a href="/lab/" class="nav-lab" data-i18n="nav.lab">Lab</a>
       <div class="lang-toggle" role="group" aria-label="Language">
         <button class="lang-btn active" data-lang="it" aria-label="Italiano">IT</button>
         <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
@@ -495,6 +550,24 @@ em { font-style: italic; color: var(--accent); }
 
 </div>
 
+<section class="section" id="lab" aria-labelledby="lab-title">
+  <div class="wrap lab-grid">
+    <div class="lab-head reveal">
+      <p class="label"><span data-i18n="lab.label">The Creative Lab</span> <span class="lab-tag" data-i18n="lab.tag">Concept, non clienti</span></p>
+      <h2 id="lab-title" class="h2"><span data-i18n="lab.h2a">Oltre</span> <em data-i18n="lab.h2em">l’ordinario.</em></h2>
+      <p class="intro" data-i18n="lab.intro">I lavori qui sopra sono per clienti veri. Nel Lab trovi il resto: siti completi per attività inventate, costruiti per mostrare cosa può diventare il tuo. Si aprono e si usano davvero.</p>
+      <a href="/lab/" class="btn btn-primary" data-i18n="lab.cta">Esplora il Lab →</a>
+    </div>
+    <!-- Three empty slots hold the layout; they are filled from /lab/registry.js once the page has loaded. -->
+    <div id="lab-featured" style="display:contents">
+      <article class="lab-tile lab-tile-1 reveal"><a href="/lab/"><span class="lab-frame"></span><span class="lab-cap"><span class="lab-n" aria-hidden="true">&nbsp;</span><h3 class="lab-name">&nbsp;</h3><span class="lab-arrow" aria-hidden="true">↗</span><span class="lab-meta">&nbsp;</span></span></a></article>
+      <article class="lab-tile lab-tile-2 reveal"><a href="/lab/"><span class="lab-frame"></span><span class="lab-cap"><span class="lab-n" aria-hidden="true">&nbsp;</span><h3 class="lab-name">&nbsp;</h3><span class="lab-arrow" aria-hidden="true">↗</span><span class="lab-meta">&nbsp;</span></span></a></article>
+      <article class="lab-tile lab-tile-3 reveal"><a href="/lab/"><span class="lab-frame"></span><span class="lab-cap"><span class="lab-n" aria-hidden="true">&nbsp;</span><h3 class="lab-name">&nbsp;</h3><span class="lab-arrow" aria-hidden="true">↗</span><span class="lab-meta">&nbsp;</span></span></a></article>
+    </div>
+    <p class="lab-more reveal"><span data-i18n="lab.more">Attività di fantasia, design e codice veri.</span> <a href="/lab/" id="lab-more-link">Tutti i concept nel Lab →</a></p>
+  </div>
+</section>
+
 <section class="section" id="esperienza" aria-labelledby="exp-title">
   <div class="wrap split">
     <div class="reveal">
@@ -538,6 +611,7 @@ em { font-style: italic; color: var(--accent); }
     </div>
     <div class="card reveal">
       <form class="form" id="contact-form" novalidate data-i18n-aria="contact.formAria" aria-label="Modulo di contatto">
+        <p class="concept-ref" id="concept-ref" hidden><span class="dot-accent" aria-hidden="true"></span><span id="concept-ref-text"></span><button type="button" id="concept-ref-clear" data-i18n-aria="contact.conceptClear" aria-label="Rimuovi il riferimento al concept">×</button></p>
         <div class="form-row">
           <label class="field" for="cf-name"><span data-i18n="contact.nameLabel">Nome</span>
             <input class="f-input" id="cf-name" name="name" type="text" autocomplete="name" required maxlength="80" data-i18n-ph="contact.namePh" placeholder="Il tuo nome">
@@ -589,7 +663,7 @@ const COPY = {
       description: 'Sviluppatore freelance: realizzo siti web, app mobile ed esperienze digitali moderne.',
     },
     a11y: { skip: 'Vai al contenuto principale' },
-    nav: { work: 'Lavori', lodgeos: 'LodgeOS', process: 'Processo', experience: 'Esperienza', cta: 'Parliamone' },
+    nav: { work: 'Lavori', lodgeos: 'LodgeOS', process: 'Processo', lab: 'Lab', experience: 'Esperienza', cta: 'Parliamone' },
     stage: {
       aria: 'Scena 3D: telefono, browser e tablet con i progetti di Paolo, che cambiano a ogni sezione',
       hint: 'Tocca o trascina un dispositivo',
@@ -634,6 +708,15 @@ const COPY = {
       s2t: 'Sviluppo', s2d: 'Realizzo il prodotto in modo rapido e ti aggiorno a ogni fase, senza sorprese.',
       s3t: 'Consegna & supporto', s3d: 'Lancio, assistenza tecnica e ottimizzazione continua. Non sparisco dopo la consegna.',
     },
+    lab: {
+      label: 'The Creative Lab', tag: 'Concept, non clienti',
+      h2a: 'Oltre', h2em: 'l’ordinario.',
+      intro: 'I lavori qui sopra sono per clienti veri. Nel Lab trovi il resto: siti completi per attività inventate, costruiti per mostrare cosa può diventare il tuo. Si aprono e si usano davvero.',
+      cta: 'Esplora il Lab →',
+      more: 'Attività di fantasia, design e codice veri.',
+      moreLink: 'Tutti i {n} concept nel Lab →',
+      open: 'apri il concept', concept: 'Concept',
+    },
     experience: {
       label: 'Esperienza', h2a: 'Dove ho', h2em: 'lavorato.',
       intro: 'Sono Paolo Ferrari. Lavoro direttamente con le aziende, senza agenzie di mezzo: esecuzione rapida, comunicazione trasparente, attenzione maniacale ai dettagli.',
@@ -657,6 +740,8 @@ const COPY = {
       send: 'Invia messaggio →', sending: 'Invio in corso…',
       successTitle: 'Messaggio inviato!', successSub: 'Ti rispondo al più presto. A presto, Paolo.',
       errorGeneric: 'Errore di invio. Riprova tra qualche minuto o scrivimi direttamente a studio@madebypaolo.it.',
+      conceptRef: 'Richiesta ispirata al concept', conceptClear: 'Rimuovi il riferimento al concept',
+      conceptPh: 'Cosa ti ha colpito di {name}? Raccontami della tua attività…',
     },
     footer: { copy: '© {year} Paolo Ferrari · P.IVA IT04924620166', privacy: 'Privacy Policy', imprint: 'Note legali' },
   },
@@ -666,7 +751,7 @@ const COPY = {
       description: 'Freelance web and mobile developer creating modern websites, mobile apps, and digital experiences.',
     },
     a11y: { skip: 'Skip to main content' },
-    nav: { work: 'Work', lodgeos: 'LodgeOS', process: 'Process', experience: 'Experience', cta: "Let's talk" },
+    nav: { work: 'Work', lodgeos: 'LodgeOS', process: 'Process', lab: 'Lab', experience: 'Experience', cta: "Let's talk" },
     stage: {
       aria: "3D scene: phone, browser and tablet showing Paolo's projects, changing with each section",
       hint: 'Tap or drag a device',
@@ -711,6 +796,15 @@ const COPY = {
       s2t: 'Build', s2d: 'I deliver the product quickly and keep you updated at every step, no surprises.',
       s3t: 'Launch & support', s3d: "Deployment, technical support and continuous improvement. I don't disappear after handoff.",
     },
+    lab: {
+      label: 'The Creative Lab', tag: 'Concepts, not clients',
+      h2a: 'Beyond', h2em: 'the ordinary.',
+      intro: 'The work above was built for real clients. The Lab holds the rest: complete websites for invented businesses, made to show what yours could become. They open and they really work.',
+      cta: 'Explore the Lab →',
+      more: 'Fictional businesses, real design and code.',
+      moreLink: 'All {n} concepts in the Lab →',
+      open: 'open the concept', concept: 'Concept',
+    },
     experience: {
       label: 'Experience', h2a: "Where I've", h2em: 'worked.',
       intro: "I'm Paolo Ferrari. I work directly with businesses, no agency in between: fast execution, transparent communication, obsessive attention to detail.",
@@ -734,6 +828,8 @@ const COPY = {
       send: 'Send message →', sending: 'Sending…',
       successTitle: 'Message sent!', successSub: "I'll get back to you soon. Talk soon, Paolo.",
       errorGeneric: 'Submission failed. Please try again in a few minutes, or email me directly at studio@madebypaolo.it.',
+      conceptRef: 'Request inspired by the concept', conceptClear: 'Remove the concept reference',
+      conceptPh: 'What caught your eye in {name}? Tell me about your business…',
     },
     footer: { copy: '© {year} Paolo Ferrari · VAT IT04924620166', privacy: 'Privacy Policy', imprint: 'Legal notice' },
   },
@@ -745,6 +841,9 @@ const urlLang = urlParams.get('lang');
 let lang = SUPPORTED_LANGS.includes(urlLang) ? urlLang
         : SUPPORTED_LANGS.includes(storedLang) ? storedLang
         : (navigator.language && navigator.language.toLowerCase().startsWith('en')) ? 'en' : 'it';
+
+// An explicit ?lang= is a choice: remember it, so it carries into the Lab and the concept sites.
+if (SUPPORTED_LANGS.includes(urlLang)) { try { localStorage.setItem('lang', lang); } catch (e) {} }
 
 function getCopy(path) {
   return path.split('.').reduce((o, k) => (o ? o[k] : undefined), COPY[lang]);
@@ -787,6 +886,88 @@ function applyTranslations() {
     if (v !== undefined) el.setAttribute('aria-label', v);
   });
   document.getElementById('footer-copy').textContent = COPY[lang].footer.copy.replace('{year}', new Date().getFullYear());
+  renderLab();
+  renderConceptRef();
+}
+
+/* ── Creative Lab: the three featured concepts come from /lab/registry.js (same data as /lab/).
+   The registry is fetched after the page has loaded, so it never competes with the first paint;
+   the three slots are already in the HTML, so filling them moves nothing. ── */
+let LAB = null;
+let LAB_ITEMS = [];
+const labEsc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+function renderLab() {
+  if (!LAB) return;
+  const L = (o) => (o && (o[lang] || o.it)) || '';
+  const src = (p) => LAB.base + p;
+  const slots = document.querySelectorAll('#lab-featured .lab-tile');
+  LAB_ITEMS.filter((c) => c.featured).slice(0, slots.length).forEach((c, i) => {
+    const el = slots[i], a = el.querySelector('a'), frame = el.querySelector('.lab-frame'), tall = i === 1;
+    el.style.setProperty('--c', c.accent);
+    a.href = c.url;
+    a.setAttribute('aria-label', `${c.name} — ${L(c.kind)} (${COPY[lang].lab.concept}): ${COPY[lang].lab.open}`);
+    el.querySelector('.lab-n').textContent = String(LAB_ITEMS.indexOf(c) + 1).padStart(2, '0');
+    el.querySelector('.lab-name').textContent = c.name;
+    el.querySelector('.lab-meta').textContent = `${L(c.kind)} · ${COPY[lang].lab.concept}`;
+    if (frame.dataset.slug === c.slug) return; // language switch: the pictures stay
+    frame.dataset.slug = c.slug;
+    frame.innerHTML = tall
+      ? `<img src="${src(c.preview.mobile)}" width="780" height="1688" alt="" loading="lazy" decoding="async">`
+      : `<img src="${src(c.preview.desktopSmall)}" srcset="${src(c.preview.desktopSmall)} 720w, ${src(c.preview.desktop)} 1440w" sizes="(min-width: 821px) ${i === 0 ? 52 : 38}vw, 90vw" width="1440" height="900" alt="" loading="lazy" decoding="async"><img class="b" width="960" height="600" alt="" decoding="async">`;
+    if (tall) return;
+    // the second frame of a preview is only fetched when the visitor points at the card
+    a.addEventListener('pointerenter', () => {
+      const b = frame.querySelector('.b');
+      if (!b || b.src || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      b.addEventListener('load', () => b.classList.add('ready'), { once: true });
+      b.src = src(c.preview.detail);
+    }, { once: true });
+  });
+  const more = document.getElementById('lab-more-link');
+  if (more) more.textContent = COPY[lang].lab.moreLink.replace('{n}', LAB_ITEMS.length);
+}
+
+/* ── contact form: ?concept=<slug> (set by the "want something like this?" links in the Lab) ── */
+let inquiryConcept = null;
+function initLab() {
+  LAB = window.LAB_REGISTRY || null;
+  if (!LAB) return;
+  LAB_ITEMS = LAB.published();
+  const c = LAB.find(urlParams.get('concept') || '');
+  inquiryConcept = c && c.status === 'published' ? c : null;
+  renderLab();
+  renderConceptRef();
+}
+let labRequested = false;
+function loadLab() {
+  if (labRequested) return;
+  labRequested = true;
+  const el = document.createElement('script');
+  el.src = '/lab/registry.js';
+  el.onload = initLab;
+  document.head.appendChild(el);
+}
+// Right away when the visitor arrives from a concept (the form needs its name) or is already near
+// the section; otherwise once the page has finished loading.
+if (urlParams.get('concept') || document.readyState === 'complete') loadLab();
+else window.addEventListener('load', loadLab);
+if ('IntersectionObserver' in window) {
+  const labIo = new IntersectionObserver((e) => { if (e[0].isIntersecting) { loadLab(); labIo.disconnect(); } }, { rootMargin: '1500px 0px' });
+  labIo.observe(document.getElementById('lab'));
+}
+function renderConceptRef() {
+  const box = document.getElementById('concept-ref');
+  const area = document.getElementById('cf-msg');
+  if (!box || !area) return;
+  box.hidden = !inquiryConcept;
+  if (!inquiryConcept) { area.placeholder = COPY[lang].contact.msgPh; area.maxLength = 3000; return; }
+  const kind = inquiryConcept.kind[lang] || inquiryConcept.kind.it;
+  document.getElementById('concept-ref-text').innerHTML = `${labEsc(COPY[lang].contact.conceptRef)}: <strong>${labEsc(inquiryConcept.name)}</strong> · ${labEsc(kind)}`;
+  area.placeholder = COPY[lang].contact.conceptPh.replace('{name}', inquiryConcept.name);
+  area.maxLength = 2800; // leaves room for the reference line added on send (the API accepts 3000)
+}
+function conceptPrefix() {
+  return inquiryConcept ? `[Lab · concept: ${inquiryConcept.name} — https://www.madebypaolo.it${inquiryConcept.url}]\n\n` : '';
 }
 
 function syncLangButtons() {
@@ -816,6 +997,15 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.14 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
+document.getElementById('concept-ref-clear').addEventListener('click', () => {
+  inquiryConcept = null;
+  renderConceptRef();
+  const url = new URL(window.location.href);
+  url.searchParams.delete('concept');
+  window.history.replaceState({}, '', url);
+  document.getElementById('cf-msg').focus();
+});
+
 const form = document.getElementById('contact-form');
 const submitBtn = document.getElementById('submit-btn');
 const successBox = document.getElementById('success-box');
@@ -841,7 +1031,7 @@ form.addEventListener('submit', async (e) => {
     const res = await fetch('/api/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, message: msg, consent: true, website: '' }),
+      body: JSON.stringify({ name, email, message: (conceptPrefix() + msg).slice(0, 3000), consent: true, website: '' }),
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     form.style.display = 'none';

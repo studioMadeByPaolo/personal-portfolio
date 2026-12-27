@@ -35,7 +35,14 @@ function setLang(next, persist = true) {
   if (viewer.open && current) render(current, null, false);
   $$('.err:not([hidden])').forEach((e) => { e.textContent = tr(e.dataset.key); });
   if (!done.hidden) fillSlip();
-  if (persist) { try { localStorage.setItem('noor-lang', lang); } catch { /* private mode */ } }
+  if (persist) {
+    try { localStorage.setItem('lang', lang); } catch { /* private mode */ }
+    // a leftover ?lang= would win over this choice on the next load: drop it, keep the hash
+    try {
+      const u = new URL(location.href);
+      if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }
+    } catch { /* file:// etc. */ }
+  }
 }
 $$('.lang button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
@@ -389,7 +396,12 @@ $('#inquiry-reset').addEventListener('click', () => {
 });
 
 /* ------------------------------------------------------------------ boot */
-let saved = null;
-try { saved = localStorage.getItem('noor-lang'); } catch { /* ignore */ }
-if (saved === 'en') setLang('en', false);
+// shared with the rest of the site: ?lang= (saved) → localStorage 'lang' → browser language
+const LANGS = ['it', 'en'];
+let initial = null;
+try { const q = new URLSearchParams(location.search).get('lang'); if (LANGS.includes(q)) initial = q; } catch { /* ignore */ }
+if (initial) { try { localStorage.setItem('lang', initial); } catch { /* private mode */ } }
+else { try { const s = localStorage.getItem('lang'); if (LANGS.includes(s)) initial = s; } catch { /* ignore */ } }
+if (!initial) initial = /^en/i.test(navigator.language || '') ? 'en' : 'it';
+if (initial === 'en') setLang('en', false);
 syncFromLocation();

@@ -1,0 +1,7 @@
+Anybody — Copyright 2020 The Anybody Project Authors (https://github.com/Etcetera-Type-Co/Anybody)
+Instrument Sans — Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
+Martian Mono — Copyright 2021 The Martian Mono Project Authors (https://github.com/evilmartians/mono)
+
+All three families are licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org,
+also https://scripts.sil.org/OFL). None declares a Reserved Font Name.
+Files here are the latin-subset variable WOFF2 builds distributed by Google Fonts.

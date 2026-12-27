@@ -14,6 +14,8 @@
   i18nLabels.forEach(function (el) { el._it = el.getAttribute('aria-label'); });
   var i18nAlts = $$('[data-en-alt]');
   i18nAlts.forEach(function (el) { el._it = el.getAttribute('alt'); });
+  var metaDesc = $('meta[name="description"]');
+  var metaDescIt = metaDesc ? metaDesc.getAttribute('content') : '';
 
   function setLang(l, silent) {
     lang = l === 'en' ? 'en' : 'it';
@@ -21,9 +23,17 @@
     i18nEls.forEach(function (el) { el.innerHTML = lang === 'en' ? el.dataset.en : el._it; });
     i18nLabels.forEach(function (el) { el.setAttribute('aria-label', lang === 'en' ? el.dataset.enLabel : el._it); });
     i18nAlts.forEach(function (el) { el.setAttribute('alt', lang === 'en' ? el.dataset.enAlt : el._it); });
+    if (metaDesc) metaDesc.setAttribute('content', lang === 'en' ? metaDesc.getAttribute('data-en-content') : metaDescIt);
     $$('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     langListeners.forEach(function (fn) { fn(); });
-    if (!silent) { try { localStorage.setItem('vn-lang', lang); } catch (e) {} }
+    if (!silent) {
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+      /* un ?lang= rimasto nell'indirizzo vincerebbe sulla scelta al prossimo caricamento */
+      try {
+        var u = new URL(location.href);
+        if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }
+      } catch (e) {}
+    }
   }
   $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
   function T(o) { return o[lang]; }
@@ -438,7 +448,14 @@
   })();
 
   /* lingua iniziale */
+  /* scelta condivisa con il resto del sito: ?lang= (salvato) -> localStorage 'lang' -> lingua del browser */
   var initial = null;
-  try { initial = new URLSearchParams(location.search).get('lang') || localStorage.getItem('vn-lang'); } catch (e) {}
+  try { initial = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  if (initial === 'it' || initial === 'en') { try { localStorage.setItem('lang', initial); } catch (e) {} }
+  else {
+    initial = null;
+    try { initial = localStorage.getItem('lang'); } catch (e) {}
+    if (initial !== 'it' && initial !== 'en') initial = /^en/i.test(navigator.language || '') ? 'en' : 'it';
+  }
   if (initial === 'en') setLang('en', true);
 })();

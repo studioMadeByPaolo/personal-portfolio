@@ -315,6 +315,9 @@ address small { display: block; font: 400 .92rem/1.4 var(--sans); color: var(--i
 .concept i { width: .4rem; height: .4rem; border-radius: 50%; background: var(--amber); }
 .concept:hover { color: var(--ivory); border-color: var(--amber); }
 .in-hero .concept { bottom: auto; top: 4.6rem; left: calc(var(--pad) - .2rem); background: rgba(21, 13, 21, .55); }
+/* the marker steps aside (js) whenever it would sit on a control */
+.concept.is-aside { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s, visibility 0s .25s; }
+.foot-cta { display: inline-block; margin-top: .7rem; }
 
 /* ───────── panel */
 .panel { margin: 0 0 0 auto; padding: 0; border: 0; width: min(30rem, 100vw); max-width: none; height: 100vh; height: 100dvh; max-height: none; background: var(--ivory); color: var(--plum); overflow: hidden; }

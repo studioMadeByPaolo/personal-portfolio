@@ -24,6 +24,7 @@ const POSTER_ALT = {
 const T = {
   it: {
     title: 'Velvet Hour — Cocktail bar · Concept di Made by Paolo',
+    desc: $('meta[name="description"]').content,
     doneTitle: (n) => `Posto segnato, ${n}.`,
     doneDetail: (d, t, g, s) => `${d}, ore ${t} · ${g} ${g === '1' ? 'persona' : 'persone'} · ${s}.`,
     seat: { bancone: 'al bancone', divanetto: 'sul divanetto', finestra: 'alla finestra' },
@@ -31,6 +32,7 @@ const T = {
   },
   en: {
     title: 'Velvet Hour — Cocktail bar · A concept by Made by Paolo',
+    desc: 'Velvet Hour is a fictional cocktail bar: a design concept by Made by Paolo with a 3D counter to walk through, four drinks built in front of you and a demo booking.',
     doneTitle: (n) => `Seat held, ${n}.`,
     doneDetail: (d, t, g, s) => `${d}, ${t} · ${g} ${g === '1' ? 'guest' : 'guests'} · ${s}.`,
     seat: { bancone: 'at the counter', divanetto: 'in a booth', finestra: 'by the window' },
@@ -43,6 +45,7 @@ function setLang(next, persist = true) {
   lang = next === 'en' ? 'en' : 'it';
   doc.lang = lang;
   document.title = T[lang].title;
+  $('meta[name="description"]').content = T[lang].desc;
   $$('[data-en]').forEach((el) => {
     if (el.dataset.it === undefined) el.dataset.it = el.innerHTML;
     el.innerHTML = lang === 'en' ? el.dataset.en : el.dataset.it;
@@ -53,7 +56,7 @@ function setLang(next, persist = true) {
     el.setAttribute(a, lang === 'en' ? el.getAttribute(`data-en-${a}`) : el.dataset[k]);
   }));
   $$('#lang span').forEach((s, i) => s.classList.toggle('on', (i === 1) === (lang === 'en')));
-  if (persist) { try { localStorage.setItem('vh-lang', lang); } catch (e) { /* private mode */ } }
+  if (persist) { try { localStorage.setItem('lang', lang); } catch (e) { /* private mode */ } }
   renderSteps(); updatePauseLabel(); updatePosterAlt();
   if (!$('#booking-done').hidden && lastBooking) showDone(lastBooking, false);
 }
@@ -284,9 +287,41 @@ form.addEventListener('submit', (e) => {
 });
 $('#booking-reset').addEventListener('click', () => { done.hidden = true; form.hidden = false; lastBooking = null; fName.value = ''; fName.focus(); });
 
+/* concept marker: step aside whenever it would sit on a control or on the ritual step chips */
+{
+  const pill = $('.concept');
+  const CONTROLS = 'a[href], button, input, select, textarea, summary, [role="button"], [tabindex="0"], .ritual-steps li';
+  let queued = false, later = 0;
+  const check = () => {
+    queued = false;
+    const p = pill.getBoundingClientRect();
+    let hit = false;
+    for (const el of document.querySelectorAll(CONTROLS)) {
+      if (el === pill) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 2 || r.right < p.left - 4 || r.left > p.right + 4 || r.bottom < p.top - 4 || r.top > p.bottom + 4) continue;
+      if (el.checkVisibility && !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+      hit = true; break;
+    }
+    pill.classList.toggle('is-aside', hit);
+  };
+  const queue = () => {
+    if (!queued) { queued = true; requestAnimationFrame(check); }
+    clearTimeout(later); later = setTimeout(check, 180);
+  };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  addEventListener('click', queue);
+  addEventListener('load', queue);
+  queue();
+}
+
 /* ───────── go */
-let saved = null; try { saved = localStorage.getItem('vh-lang'); } catch (e) { /* ignore */ }
-setLang(params.get('lang') || saved || 'it', false);
+/* shared with the portfolio: ?lang= (saved) → localStorage 'lang' → browser language → it */
+const asked = params.get('lang');
+let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) { /* ignore */ }
+if (asked === 'it' || asked === 'en') setLang(asked);
+else setLang(saved === 'it' || saved === 'en' ? saved : (/^en/i.test(navigator.language || '') ? 'en' : 'it'), false);
 onScroll();
 const idle = window.requestIdleCallback || ((f) => setTimeout(f, 120));
 if (document.readyState === 'complete') idle(startBar); else addEventListener('load', () => idle(startBar));

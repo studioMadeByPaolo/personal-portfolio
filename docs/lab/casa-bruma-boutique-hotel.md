@@ -73,7 +73,7 @@ Works under the current policy with no changes: scripts are same-origin plus one
 
 ## Accessibility
 
-- Italian by default (`lang="it"`), IT/EN toggle that swaps text, `aria-label`s, alt text and `lang`; choice kept in `sessionStorage`.
+- Italian by default (`lang="it"`), IT/EN toggle that swaps text, `aria-label`s, alt text and `lang`; choice kept in `localStorage` under the site-wide key `lang` (see Lab integration).
 - Skip link, landmarks, one `h1`, ordered headings.
 - Room and route selectors are ARIA tablists with roving tabindex, arrow keys, Home and End. Hotspots are buttons with `aria-expanded`; Esc closes them.
 - Morning/evening switches are button groups with `aria-pressed`.
@@ -116,5 +116,13 @@ Local server, so network numbers are best case except where throttled.
 - Evening room images are colour-graded derivatives of the day shots (see above).
 - Phones at 3x density also get the 1100 px hero, so the landscape is slightly soft there when fully zoomed; this was the trade for the faster first paint.
 - In portrait viewports the 3:2 interior does not fill the height; the space below it fades into the night background (the earlier pine-green band at 768 px is gone, because the aperture now opens earlier in portrait).
-- `og:image` is a relative URL; some crawlers want an absolute one.
+- The fixed concept badge hides while it would overlap a control (see Lab integration), so on form-heavy stretches of the page, and across the whole rooms section (its tab panel is focusable), the way back to the Lab is the footer link.
 - No analytics, no service worker, no real availability or booking back end by design.
+
+## Lab integration
+
+- Metadata: canonical and `og:url` on `https://www.madebypaolo.it/lab/casa-bruma-boutique-hotel/`; `og:image` is now absolute (same host, `img/og.jpg`, 1200×630, width/height tags added) with a matching `twitter:image`; `robots` is `index, follow, max-image-preview:large`; one JSON-LD `CreativeWork` block (part of "Made by Paolo — Lab"), deliberately no Hotel/LocalBusiness type, address or phone.
+- Language: the private `sessionStorage` key `bruma-lang` is gone. Initial language is `?lang=it|en` (saved) → `localStorage.lang` → browser language starting with `en` → Italian. The IT/EN buttons write `localStorage.lang`, the key shared with the home page and `/lab/`. `<html lang>` follows. In English the `<title>` and the meta description are English too (`data-en` on `<title>`, `data-en-attr="content:…"` on the meta tag, both through the existing mechanism).
+- Marker: links to `/lab/`; accessible name "Concept di design fittizio di Made by Paolo: torna al Lab" / "Fictional design concept by Made by Paolo: back to the Lab" (`aria-label` via `data-en-attr`, replacing the old `title`). Before, the fixed badge sat on top of room tabs, hotspots, route tabs, date inputs and the booking fields at most widths. Now a small block at the end of `bruma.js` adds `.away` (fade out, `visibility:hidden`, no pointer events) whenever the badge rectangle comes within 4 px of a visible link, button, field or focusable panel, on scroll, resize, click, key-up and language change. On short landscape phones (600–860 px wide, up to 480 px high) the badge sits in the free gap of the header instead of the bottom-left corner, where it covered the arrival date. Without JavaScript the badge stays where it was.
+- CTA: footer line "Ti piace? Immaginalo per la tua attività →" / "Like it? Imagine this for your business →" to `/?concept=casa-bruma-boutique-hotel#contatti`. The footer link on "Made by Paolo" now points to `/lab/`.
+- Checked with Playwright under the dev server's production CSP: language resolution (it-IT, en-US, `?lang=`, toggle, reload), English title/description, link targets, screenshots of badge and footer at 360 and 1440 px in both languages, and the overlap script at 360×740, 390×844, 768×1024, 1024×768, 1440×900, 1920×1080 and 740×360.

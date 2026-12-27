@@ -216,6 +216,18 @@ html:not(.gl) .index{grid-column:1/-1}
 .foot-row{display:flex;justify-content:space-between;gap:18px 40px;flex-wrap:wrap;margin-top:clamp(22px,4vh,44px);padding-top:14px;border-top:1px solid color-mix(in srgb,var(--paper) 30%,transparent)}
 .concept a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-14px 0;text-decoration:none;color:var(--paper)}
 .concept a:hover{color:var(--orange)}
+.concept{display:flex;flex-wrap:wrap;gap:6px 28px}
+/* stacked on small screens: full 44px targets that do not overlap each other */
+@media (max-width:640px){.concept{flex-direction:column;gap:0}.concept a{margin:0}.concept a:first-child{margin-top:-14px}}
+.concept .concept-cta{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}
+/* the same credit at the top of every view: in the page (it scrolls away), on the line of the section tag */
+.concept-top{position:absolute;top:calc(var(--head) + clamp(14px,2.4vh,28px));right:var(--m);z-index:3;margin:0}
+.concept-top a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-14px 0;text-decoration:none;opacity:.72;transition:opacity .2s}
+.concept-top a:hover,.concept-top a:focus-visible{opacity:1;color:var(--accent)}
+/* project views have their own bar on that line (back link, counter), very narrow screens have no room beside the tag: one line lower */
+html[data-view] .concept-top{top:calc(var(--head) + 50px)}
+@media (max-width:359px){.concept-top{top:calc(var(--head) + 40px)}}
+@media print{.concept-top{display:none}}
 
 /* ── project pages: shared ── */
 .project{position:relative}

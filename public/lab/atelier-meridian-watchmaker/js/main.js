@@ -25,7 +25,7 @@ const T = {
   it: { title: document.title, desc: $('meta[name=description]').content, langLabel: 'Switch to English', cfg: 'Meridiano 38' },
   en: { title: 'Atelier Meridian — Artisan watchmaking · Concept by Made by Paolo', desc: 'Atelier Meridian is a website concept for an imaginary watchmaking workshop: an original mechanical watch, modelled in 3D, to take apart piece by piece like a museum exhibit. A demo project by Made by Paolo, not a real business.', langLabel: 'Passa all’italiano', cfg: 'Meridiano 38' },
 };
-function setLang(l) {
+function setLang(l, persist = true) {
   lang = l; root.lang = l;
   $$('[data-en]').forEach(el => { if (el.dataset.it == null) el.dataset.it = el.textContent; el.textContent = l === 'en' ? el.dataset.en : el.dataset.it; });
   $$('[data-en-html]').forEach(el => { if (el.dataset.itHtml == null) el.dataset.itHtml = el.innerHTML; el.innerHTML = l === 'en' ? el.dataset.enHtml : el.dataset.itHtml; });
@@ -34,7 +34,7 @@ function setLang(l) {
   document.title = T[l].title; $('meta[name=description]').content = T[l].desc;
   const b = $('#lang'); b.setAttribute('aria-label', T[l].langLabel);
   b.children[0].classList.toggle('on', l === 'it'); b.children[2].classList.toggle('on', l === 'en');
-  try { localStorage.setItem('meridian-lang', l); } catch (e) {}
+  if (persist) { try { localStorage.setItem('lang', l); } catch (e) {} }
   updateConfigName(); buildTagText();
 }
 $('#lang').addEventListener('click', () => setLang(lang === 'it' ? 'en' : 'it'));
@@ -294,10 +294,45 @@ sf.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { drag.ty = cla
 
 const clockEl = $('#clock'); const tickClock = () => { clockEl.textContent = (FIXED || new Date()).toTimeString().slice(0, 8); }; tickClock(); setInterval(tickClock, 1000);
 
+/* concept marker: step aside whenever it would sit on a control */
+{
+  const pill = $('.concept');
+  const CONTROLS = 'a[href], button, input, select, textarea, summary, [role="button"], [tabindex="0"]';
+  let queued = false, later = 0;
+  const check = () => {
+    queued = false;
+    const p = pill.getBoundingClientRect();
+    let hit = false;
+    for (const el of document.querySelectorAll(CONTROLS)) {
+      if (el === pill) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 2 || r.right < p.left - 4 || r.left > p.right + 4 || r.bottom < p.top - 4 || r.top > p.bottom + 4) continue;
+      if (el.checkVisibility && !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+      hit = true; break;
+    }
+    pill.classList.toggle('is-aside', hit);
+  };
+  const queue = () => {
+    if (!queued) { queued = true; requestAnimationFrame(check); }
+    clearTimeout(later); later = setTimeout(check, 180);
+  };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  addEventListener('click', queue);
+  addEventListener('load', queue);
+  queue();
+}
+
 /* boot */
 $('#stepper').hidden = false; $('#anat-ctrl').hidden = false;
 buildTagText(); showStep(0); updateConfigName(); updateBar();
-try { if (localStorage.getItem('meridian-lang') === 'en') setLang('en'); } catch (e) {}
+/* shared with the portfolio: ?lang= (saved) → localStorage 'lang' → browser language → it */
+{
+  const asked = new URLSearchParams(location.search).get('lang');
+  let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+  if (asked === 'it' || asked === 'en') setLang(asked);
+  else setLang(saved === 'it' || saved === 'en' ? saved : (/^en/i.test(navigator.language || '') ? 'en' : 'it'), false);
+}
 /* let the text paint first, then build the watch */
 requestAnimationFrame(() => setTimeout(start, 30));
 requestAnimationFrame(loop);

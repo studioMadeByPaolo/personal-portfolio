@@ -20,7 +20,7 @@ Plain static HTML/CSS/ES modules, no build step. Nothing outside the concept fol
 - **Hero**: a chalk "architect's model" of the Padiglione Corte in axonometric view, roof lifted off, edge lines drawing themselves in. Text sits in a left editorial column over the full-bleed canvas.
 - **Signature interaction**: scrolling lowers the roof, turns the clay model into materials and moves the camera along an explicit path: axonometric → court threshold → interior I (living room) → interior II (fireplace wall). In the study panel, three labelled swatch groups (floor, fireplace wall, joinery/ceiling; three finishes each) cross-dissolve the materials, a time-of-day slider plus four presets move the sun (shadow map, sky, lamps and fire at dusk), three viewpoint buttons override the camera, a blueprint overlay adds a 2 m grid, dimension lines, structural axes, a 0–1–2–5 m scale bar and a north arrow (labels are DOM, projected from 3D), and Reset restores everything.
 - Sections: 01 pavilion, 02 material/light study, 03 three fictional case studies (photo, facts, coded plan diagram, detail), 04 approach, 05 contact with a mock inquiry form.
-- Italian by default, English toggle (`IT/EN`, also `?lang=en`), remembered in `localStorage`.
+- Italian by default, English toggle (`IT/EN`, also `?lang=en`), remembered in `localStorage` under the shared key `lang`.
 
 ## Libraries
 
@@ -93,6 +93,14 @@ Not tested: Safari/WebKit, Firefox, real phones, real GPU performance on low-end
 - Blueprint lines are 1 px (WebGL line limit); on the interior views the overlay is mostly the edge tracing, the dimensions read best in the axonometric.
 - Static-mode stills are centre-framed, so on wide screens the text card covers part of the image.
 - On a short desktop viewport (under ~760 px tall) the study panel scrolls internally.
-- The concept marker (`a.concept`, links to `/lab`) is fixed bottom-left; on the stacked (mobile/tablet) layout it moves to the top-left corner of the 3D stage while the experience is on screen so it cannot cover the controls. The integration step can restyle it.
-- No `robots` meta was added. `og:image` is a relative URL and should be made absolute at integration.
+- The concept marker (`a.concept`, links to `/lab/`) is fixed bottom-left; on the stacked (mobile/tablet) layout it moves to the top-left corner of the 3D stage while the experience is on screen, and on every layout it fades out whenever it would still touch a control (study panel, hero buttons, form, footer links).
+- `robots` meta added and `og:image` made absolute at integration (see "Lab integration").
 - No CSP change is needed.
+
+## Lab integration
+
+- **Metadata:** canonical and `og:url` on `https://www.madebypaolo.it/lab/forma-studio-architecture/`, absolute `og:image` (`img/og-forma.jpg`, 1200×630, with width/height) and `twitter:image`, `robots` = `index, follow, max-image-preview:large`, one JSON-LD `CreativeWork` block (fictional design concept, part of "Made by Paolo — Lab"); no business-type structured data.
+- **Language:** uses the portfolio's shared `localStorage` key `lang` (`it`/`en`); the private key `forma-lang` is no longer read or written. Initial language: `?lang=it|en` (wins and is saved) → `localStorage.lang` → browser language starting with `en` → `it`. The toggle writes `lang`. `<html lang>`, `document.title` and the meta description follow the active language. English title and description are in `META` in `js/main.js` (they used to stay Italian).
+- **Marker:** `.concept` links to `/lab/` (all Lab links now have the trailing slash) and has an accessible name that contains the visible text and says where it goes ("Concept di Made by Paolo, progetto di design fittizio: torna al Lab" / EN equivalent). A small block in `js/main.js` ("concept marker: step aside…") checks on scroll/resize/click whether the marker's box touches any visible link, button or form control and, if so, fades it out (`.concept.is-aside`) until it is clear again, so it never sits on a control. The existing `marker-up` behaviour is unchanged. On short landscape phones (`orientation: landscape` and `max-height: 560px`) the hero buttons sit in the bottom-left corner, so there the marker is placed top-right, under the header.
+- **CTA:** one footer link next to the credit, "Ti piace? Immaginalo per la tua attività →" / "Like it? Imagine this for your business →", `href="/?concept=forma-studio-architecture#contatti"`. The footer had no link back to the Lab: a "Concept di Made by Paolo: torna al Lab" link was added beside the CTA (`.foot-lab`).
+- **Fictional statement:** the footer already said, in both languages, that Forma Studio is a fictional studio created as a design concept with no affiliation to practices of the same name; left as is.

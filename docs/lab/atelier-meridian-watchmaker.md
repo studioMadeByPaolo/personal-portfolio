@@ -4,14 +4,14 @@ Fictional concept. Route: `/lab/atelier-meridian-watchmaker/` (static folder `pu
 
 ## What it is
 
-A museum-style page for an imaginary workshop that builds one watch, the "Meridiano 38". Blue-black / silver / champagne / porcelain palette, Cormorant Garamond with IBM Plex Mono numerals. Italian copy with an IT/EN toggle (choice stored in `localStorage`).
+A museum-style page for an imaginary workshop that builds one watch, the "Meridiano 38". Blue-black / silver / champagne / porcelain palette, Cormorant Garamond with IBM Plex Mono numerals. Italian copy with an IT/EN toggle (choice stored in `localStorage` under the shared key `lang`; `?lang=it|en` also works).
 
 - **Signature interaction:** the watch is an original three.js model built in code (`js/watch.js`): crystal, bezel, hands, dial, case + crown, main plate with wheels, bridges, case back, plus a leather strap. One fixed canvas follows placeholder "stage" boxes in the DOM, so the same watch travels from the hero to the anatomy section to the configurator.
 - **Anatomy (desktop):** a pinned section; scrolling separates the eight groups along the watch axis, steps through each part with projected labels, flips to the rear side for the movement parts and reassembles. "Vista esplosa" / "Lato fondello" buttons and a previous/next stepper do the same without scrolling.
 - **Anatomy (≤900 px, short viewports, reduced motion, no WebGL):** no pinning; a vertical exploded stack driven by the previous/next stepper. This is live WebGL, not pre-rendered frames as the brief suggested; without WebGL a single pre-rendered exploded still is shown.
 - **Finishes:** 4 dials × 4 straps, redrawn procedurally; the watch can be dragged (or turned with arrow keys) and makes one turn on change.
 - **Enquiry form:** local mock only. Success state says nothing was sent; no network request is made.
-- **Concept marker:** "Concept di Made by Paolo" linking to `/lab` (fixed chip bottom-left on desktop, top of hero on mobile, and in the footer).
+- **Concept marker:** "Concept di Made by Paolo" linking to `/lab/` (fixed chip bottom-left on desktop, top of hero on mobile, and in the footer). The fixed chip fades out whenever it would touch a control.
 
 ## Files
 
@@ -86,4 +86,12 @@ Playwright (Chromium headless shell), screenshots reviewed at 360×740, 390×844
 - On mobile the active part is marked only by its number tag and a small sideways nudge.
 - "Atelier Meridian"/"Meridiano" were not checked against trademark registers; the footer states the brand is fictional.
 - Without WebGL the anatomy shows one exploded still for every step (the stepper changes the description only) and the two view toggles are hidden.
-- No robots meta added; indexing left to the integration step.
+- `robots` meta (`index, follow`) added at integration (see "Lab integration").
+
+## Lab integration
+
+- **Metadata:** canonical and `og:url` on `https://www.madebypaolo.it/lab/atelier-meridian-watchmaker/`, absolute `og:image` (`img/share.jpg`, 1200×630, with width/height) and `twitter:image`, `robots` = `index, follow, max-image-preview:large`, one JSON-LD `CreativeWork` block (fictional design concept, part of "Made by Paolo — Lab"); no business-type structured data.
+- **Language:** uses the portfolio's shared `localStorage` key `lang` (`it`/`en`); the private key `meridian-lang` is no longer read or written. Initial language: `?lang=it|en` (wins and is saved) → `localStorage.lang` → browser language starting with `en` → `it`. The toggle writes `lang`. `<html lang>`, `document.title` and the meta description follow the active language. `?lang=` support is new for this concept. English title and description were already handled.
+- **Marker:** `.concept` links to `/lab/` (all Lab links now have the trailing slash) and has an accessible name that contains the visible text and says where it goes ("Concept di Made by Paolo, progetto di design fittizio: torna al Lab" / EN equivalent). A small block in `js/main.js` ("concept marker: step aside…") checks on scroll/resize/click whether the marker's box touches any visible link, button or form control and, if so, fades it out (`.concept.is-aside`) until it is clear again, so it never sits on a control. On short desktop windows (`min-width: 901px` and `max-height: 820px`) the hero is taller than the screen and its scroll cue sits where the chip would be, so there the marker uses the mobile placement (top of the hero, not fixed). The mobile marker's opacity went from .6 to .85 so it is easier to see. On desktop this includes the draggable configurator stage (`.stage-fin`, focusable), so the chip is hidden while that stage is under it. The footer Lab link carries the same accessible name.
+- **CTA:** one footer link next to the credit, "Ti piace? Immaginalo per la tua attività →" / "Like it? Imagine this for your business →", `href="/?concept=atelier-meridian-watchmaker#contatti"`. It sits under the footer Lab link in `.foot-concept`, same mono style.
+- **Fictional statement:** the footer already said, in both languages, that Atelier Meridian is a fictional brand and everything is invented; left as is.

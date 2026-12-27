@@ -3,7 +3,8 @@ export const EN = {
   'title': 'Pulse Yard — Website concept for a boutique training studio | Made by Paolo',
   'desc': 'Pulse Yard is a fictional design concept by Made by Paolo: a website for a small-group training studio with a filterable weekly timetable and a demo trial booking.',
   'skip': 'Skip to content',
-  'concept.text': 'Concept by <a href="/lab">Made by Paolo</a> — fictional studio, no real service',
+  'concept.text': 'Concept by <a href="/lab/" aria-label="Made by Paolo: back to the Lab">Made by Paolo</a> — fictional studio, no real service',
+  'concept.cta': 'Want one like this? →',
   'concept.back': '← Creative Lab',
   'brand.aria': 'Pulse Yard, back to top',
   'nav.aria': 'Sections',
@@ -86,6 +87,7 @@ export const EN = {
   'ft.where': 'Where', 'ft.hours': 'Hours', 'ft.nav': 'Sections', 'ft.concept': 'Concept',
   'ft.addr': 'Via del Cortile 8, Milan<br>enter through the green gate<br><small>(made-up address)</small>',
   'ft.hrs': 'Mon–Fri 06:15–21:30<br>Saturday 08:30–13:00<br>Sunday: we rest',
-  'ft.ctext': 'Pulse Yard is a demonstration project by <a href="/lab">Made by Paolo</a>. The studio, people, prices and times do not exist; forms and bookings send nothing.',
+  'ft.ctext': 'Pulse Yard is a demonstration project by <a href="/lab/">Made by Paolo</a>. The studio, people, prices and times do not exist; forms and bookings send nothing.',
+  'ft.cta': 'Like it? Imagine this for your business →',
   'ft.credits': 'Photography from Unsplash (Unsplash License), converted to black and white.',
 };

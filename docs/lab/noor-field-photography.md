@@ -70,7 +70,7 @@ Chromium with the policy injected as a response header: no violations in the con
 ## Accessibility
 
 - Landmarks, one `h1`, skip link, visible focus rings, `lang` switches with the IT/EN toggle (choice kept in
-  `localStorage`, nothing else stored).
+  `localStorage` under the site-wide key `lang`, nothing else stored).
 - Series selector is a real tablist (arrow keys, Home/End); all three panels and all 18 captions are in the DOM.
 - Viewer is a native modal `<dialog>`: focus trapped, Esc closes, ←/→ and Home/End browse, visible
   prev/next/close buttons, thumbnail strip, horizontal swipe; metadata is a polite live region; focus
@@ -105,11 +105,18 @@ Chromium with the policy injected as a response header: no violations in the con
   open/close where view transitions are unavailable, like reduced motion does).
 - The thumbnail-to-viewer morph could not be judged frame by frame from screenshots; it was verified to run
   without errors and to end in the correct state.
-- `og:image` is a relative URL (`img/og.jpg`); make it absolute with the production origin at integration.
 - The header is sticky from 761 px up and static on phones (two-row header there).
 - Sample-size caveat: architecture frames show real buildings (no names or signage visible); Unsplash
   listed locations for three of them. No venue is named on the page.
 - The name "Noor Field" was not checked against business registers; the page states prominently that it is
   fictional.
 - The "Concept di Made by Paolo" marker is the thin non-fixed strip at the very top plus a footer link, both
-  to `/lab`.
+  to `/lab/`.
+
+## Lab integration
+
+- Metadata: `canonical`, `og:url`, absolute `og:image` on `https://www.madebypaolo.it/lab/noor-field-photography/img/og.jpg`, `twitter:image`, `robots` (`index, follow, max-image-preview:large`) and one `CreativeWork` JSON-LD block (no business type, address or hours).
+- Language: uses the site-wide `localStorage` key `lang` (`it` | `en`), resolved as `?lang=` (wins and is saved) → `localStorage.lang` → browser language starts with `en` → `it`. The private key `noor-lang` is gone. The IT/EN toggle writes `lang` and removes a leftover `?lang=` from the address (other query parameters and the hash are kept) so the choice survives a reload.
+- Marker: same thin non-fixed strip. Links go to `/lab/`; the strip link has an `aria-label` ("Concept di Made by Paolo, design fittizio: torna al Lab" / "Concept by Made by Paolo, fictional design: back to the Lab", via `data-i18n-aria-label`). From 381 px the strip also carries `Ne vuoi uno così? →` / `Want one like this? →`; at 380 px and below it would wrap, so it is hidden there.
+- CTA: footer, under the "torna al Lab" link: `Ti piace? Immaginalo per la tua attività →` / `Like it? Imagine this for your business →` to `/?concept=noor-field-photography#contatti`.
+- Checked with Playwright under the dev server's production CSP at 360×740, 390×844, 768×1024, 1024×768, 1440×900, 1920×1080 and 740×360.

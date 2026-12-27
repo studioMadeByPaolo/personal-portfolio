@@ -4,7 +4,7 @@ Fictional restaurant concept for the Creative Lab. Nothing on the page is a real
 
 - **Route:** `/lab/materia-fine-dining/` → `public/lab/materia-fine-dining/index.html`
 - **Stack:** static HTML + CSS + ES modules, no build step. three.js is vendored; everything else is hand-written.
-- **Languages:** Italian in the DOM, English toggle (`data-en` attributes, choice kept in `localStorage` under `materia-lang`).
+- **Languages:** Italian in the DOM, English toggle (`data-en` attributes, choice kept in `localStorage` under the shared key `lang`).
 
 ## What it is
 
@@ -83,6 +83,14 @@ First-view transfer ≈ 1.08 MB uncompressed, of which three.js is ≈ 700 KB (�
 - Scene construction blocks the main thread once (see long tasks above); it happens after first paint, behind the poster.
 - On phones the 3D loads automatically (not tap-to-view) and the stage is `position: sticky` over the ingredient list; in short landscape viewports the sticky is switched off.
 - Posters use fixed framing, so there is a small scale jump when the live canvas replaces the poster on desktop.
-- Switching to English replaces text in place; `<title>` and meta description stay Italian.
-- The fixed "Concept di Made by Paolo" marker (bottom-left, links to `/lab`) hides on small screens while scrolling mid-page and returns at the top and bottom; the footer also links back to `/lab`.
-- `og:image` is a relative URL; make it absolute at integration.
+- Switching to English replaces text in place, including `<title>` and the meta description.
+- The fixed "Concept di Made by Paolo" marker (bottom-left, links to `/lab/`) hides on small screens while scrolling mid-page and returns at the top and bottom, and on every viewport fades out whenever it would touch a control; the footer also links back to `/lab/`.
+- `og:image` is now absolute (see "Lab integration").
+
+## Lab integration
+
+- **Metadata:** canonical and `og:url` on `https://www.madebypaolo.it/lab/materia-fine-dining/`, absolute `og:image` (`img/og-materia.jpg`, 1200×630, with width/height) and `twitter:image`, `robots` = `index, follow, max-image-preview:large`, one JSON-LD `CreativeWork` block (fictional design concept, part of "Made by Paolo — Lab"); no business-type structured data.
+- **Language:** uses the portfolio's shared `localStorage` key `lang` (`it`/`en`); the private key `materia-lang` is no longer read or written. Initial language: `?lang=it|en` (wins and is saved) → `localStorage.lang` → browser language starting with `en` → `it`. The toggle writes `lang`. `<html lang>`, `document.title` and the meta description follow the active language. English title and description are in `META` in `js/app.js`.
+- **Marker:** `.concept` links to `/lab/` (all Lab links now have the trailing slash) and has an accessible name that contains the visible text and says where it goes ("Concept di Made by Paolo, progetto di design fittizio: torna al Lab" / EN equivalent). A small block in `js/app.js` ("concept marker: step aside…") checks on scroll/resize/click whether the marker's box touches any visible link, button or form control and, if so, fades it out (`.concept.is-aside`) until it is clear again, so it never sits on a control. The existing small-screen `is-deep` hiding is unchanged.
+- **CTA:** one footer link next to the credit, "Ti piace? Immaginalo per la tua attività →" / "Like it? Imagine this for your business →", `href="/?concept=materia-fine-dining#contatti"`.
+- **Fictional statement:** footer sentence sharpened in both languages: Materia does not exist, it is an imaginary restaurant made as a design concept, and has no connection with any real restaurant or business of the same name.

@@ -434,9 +434,16 @@ section{position:relative}
 .to-top{display:inline-block;margin-top:44px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:12px 0}
 @media (max-width:760px){.foot-grid{grid-template-columns:1fr}}
 
-.concept{position:fixed;left:12px;bottom:12px;z-index:60;font-size:.66rem;letter-spacing:.08em;text-decoration:none;color:var(--fog);background:rgba(20,28,24,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:7px 11px;border-radius:2px;border:1px solid rgba(230,231,223,.18);transition:background .3s}
+.concept{position:fixed;left:12px;bottom:12px;z-index:60;font-size:.66rem;letter-spacing:.08em;text-decoration:none;color:var(--fog);background:rgba(20,28,24,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:7px 11px;border-radius:2px;border:1px solid rgba(230,231,223,.18);transition:background .3s,opacity .3s}
 .concept:hover{background:var(--oak-d)}
 .concept span{opacity:.7}
+/* set by bruma.js while the badge would sit on top of a control: it steps aside instead of covering it */
+.concept.away{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s .3s}
+/* short landscape phones: no free corner at the bottom, so the badge sits in the header gap */
+@media (min-width:600px) and (max-width:860px) and (max-height:480px){.js .concept{bottom:auto;top:15px;left:50%;transform:translateX(-50%);white-space:nowrap}}
+.foot-cta{margin-top:36px;font-size:.92rem}
+.foot-cta a{text-underline-offset:4px}
+.foot-cta+.to-top{margin-top:20px}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
