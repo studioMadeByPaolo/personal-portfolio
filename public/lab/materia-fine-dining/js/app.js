@@ -7,6 +7,7 @@ const smooth = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const desktop = window.matchMedia('(min-width: 1024px)');
+const phone = window.matchMedia('(max-width: 559.98px)');
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
 
 const stage = $('#stage'), canvas = $('#plate-canvas'), comp = $('#composizione');
@@ -172,11 +173,12 @@ async function bootPlate() {
   if (conn.saveData || (navigator.deviceMemory && navigator.deviceMemory < 2) || !webglAvailable()) return fallback();
   try {
     loadModel('plate'); loadModel(state.season);   // download next to three.js, not after it
-    const mod = await import('./plate.js?v=2');
+    const mod = await import('./plate.js?v=3');
     await new Promise((done) => setTimeout(done));   // let input in between evaluating three.js and building the scene
     const plate = mod.createPlate({
       canvas, labels, reducedMotion: reduced.matches, loadModel,
       bleed: () => (desktop.matches ? 0.16 : 0),
+      headroom: () => (phone.matches ? 58 : 0),   // px at the top of the stage under the Scomponi / Pausa buttons (.stage-tools)
       onFirstFrame: () => stage.classList.add('is-live'),
     });
     plate.resize();
@@ -274,7 +276,8 @@ $$('a[href="#prenota"]').forEach((a) => a.addEventListener('click', () => setTim
   const pill = $('.concept');
   const CONTROLS = 'a[href], button, input, select, textarea, summary, [role="button"], [tabindex="0"]';
   const range = document.createRange();
-  const apart = (r, p) => r.width < 2 || r.right < p.left - 4 || r.left > p.right + 4 || r.bottom < p.top - 4 || r.top > p.bottom + 4;
+  // 9px: the marker's tap area reaches that far past its box
+  const apart = (r, p) => r.width < 2 || r.right < p.left - 9 || r.left > p.right + 9 || r.bottom < p.top - 9 || r.top > p.bottom + 9;
   const shown = (el) => !el.checkVisibility || el.checkVisibility({ visibilityProperty: true, opacityProperty: true });
   // text: every element whose box reaches the marker is measured line box by line box
   const blocks = $$('body *').filter((el) => !pill.contains(el) && !/^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName));
@@ -307,6 +310,9 @@ $$('a[href="#prenota"]').forEach((a) => a.addEventListener('click', () => setTim
   };
   addEventListener('transitionend', queue);                      // text revealed under the marker after the scroll stopped
   addEventListener('scroll', queue, { passive: true });
+  // text that slides in on reveal reaches its place after the scroll has stopped: look again then
+  addEventListener('transitionend', queue);
+  addEventListener('animationend', queue);
   addEventListener('resize', queue);
   addEventListener('click', queue);
   addEventListener('load', queue);

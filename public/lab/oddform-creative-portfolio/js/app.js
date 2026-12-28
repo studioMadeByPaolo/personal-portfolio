@@ -365,7 +365,9 @@ function validate(only) {
   }
   return first;
 }
-checks.forEach(([f]) => $(f).addEventListener('blur', (e) => { if (e.target.hasAttribute('aria-invalid')) validate(e.target); }));
+// Errors clear while typing, not on blur: a blur caused by pressing the submit button would remove an error line,
+// move the button up between mousedown and mouseup, and the click would be lost.
+checks.forEach(([f]) => $(f).addEventListener('input', (e) => { if (e.target.hasAttribute('aria-invalid')) validate(e.target); }));
 form.addEventListener('submit', (e) => {
   e.preventDefault(); // nothing is ever sent anywhere
   const bad = validate();

@@ -69,7 +69,7 @@ None vendored. The WebGL layer is about 130 lines of own code.
 - Booking: native `select`, radios, inputs with labels; step change moves focus to the step legend and announces "Passo n di 3"; errors use `role="alert"` and `aria-invalid`; success panel receives focus.
 - Motion: a "Ferma l'acqua" button in the hero stops the shader, the image breathing and the pane drift. With `prefers-reduced-motion` the page starts in that stopped state with the static caustic still (the button lets the visitor opt in).
 - No text inside canvas. Text is always on opaque backgrounds; secondary text `#4D6258` on mist is about 5.6:1.
-- Touch targets are 44px or more, except the small concept marker (28–32px high).
+- Touch targets are 44px or more. The concept marker is drawn 28–32px high and has a 44px tap area through `::after`.
 - Without JavaScript: hero, intro, spaces, people and services render normally; the explorer is replaced by a static price list and the booking by a short notice (both in `<noscript>`).
 
 ## Performance (measured locally, headless Chromium, `python3 -m http.server`, no compression)
@@ -116,3 +116,11 @@ Not tested: Safari, Firefox, real phones, screen readers.
 - Marker: links to `/lab/`; accessible name "Concept di design fittizio di Made by Paolo: torna al Lab" / "Fictional design concept by Made by Paolo: back to the Lab" (`data-en-aria-label`). The fixed pill covered the primary hero button at 360×740 and 740×360 and the secondary hero link at 390×844. Under 900px it is now `position:absolute` at the top of the page, over the hero photo (top left in portrait, top right in short landscape, clear of "Ferma l'acqua"), so it never floats over controls; the same applies to wide but very short windows (up to 520px high). From 900px up it is the fixed bottom-left pill as before. The `in-booking` observer and its CSS rule, which hid the fixed pill over the booking form on small screens, were removed because the pill is no longer fixed there.
 - Footer: "Torna al Creative Lab" points to `/lab/`; new link under it, "Ti piace? Immaginalo per la tua attività →" / "Like it? Imagine this for your business →", to `/?concept=serein-spa#contatti`.
 - Checked with Playwright under the dev server's production CSP: language resolution (it-IT, en-US, `?lang=`, toggle, reload), English title/description, link targets, screenshots of marker and footer at 360 and 1440 px in both languages, and the overlap script at 360×740, 390×844, 768×1024, 1024×768, 1440×900, 1920×1080 and 740×360.
+
+## Audit fixes, 28 December 2026
+
+From `docs/lab/audit-2026-12-28.md`. Changed CSS and JS files are now referenced with `?v=2`, because the CDN lets browsers keep them for 4 hours.
+
+- People list: the four rows share one set of columns (`subgrid` on `.team li`), so the row with the longest schedule no longer starts its description further left. Browsers without `subgrid` keep the old per-row grid.
+- Concept marker, from 900 px up (where it is fixed): a block at the end of `serein.js` adds `.is-away` while the pill is within 8 px of a visible control or 4 px of a visible line of text, on scroll, resize, click, change, key-up and language change. Under 900 px the marker is not fixed and the block does nothing.
+- Tap targets: language buttons 44×44; marker tap area 44 px.

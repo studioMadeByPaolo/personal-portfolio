@@ -87,3 +87,12 @@ The brand mark, icons, favicon (inline SVG data URI) and `og.jpg` (rendered from
 - Marker: same strip in normal flow. Links go to `/lab/`; the strip link has an `aria-label` ("Concept di Made by Paolo, design fittizio: torna al Lab" / "Concept by Made by Paolo, fictional design: back to the Lab"). From 720 px the strip also carries `Ne vuoi uno così? →` / `Want one like this? →`; hidden below, where the strip has no room.
 - CTA: footer legal row, next to "Concept di Made by Paolo": `Ti piace? Immaginalo per la tua attività →` / `Like it? Imagine this for your business →` to `/?concept=studio-lexa-legal#contatti`.
 - Checked with Playwright under the dev server's production CSP at 360×740, 390×844, 768×1024, 1024×768, 1440×900, 1920×1080 and 740×360.
+
+## Audit fixes, 28 December 2026
+
+From `docs/lab/audit-2026-12-28.md`. Changed CSS and JS files are now referenced with `?v=2`, because the CDN lets browsers keep them for 4 hours.
+
+- Top strip under 480 px: the sentence is "Studio di fantasia" / "Fictional practice" (`.sm`), in place of the long one cut by an ellipsis.
+- Tap targets: header "Colloquio" button 44 px high; on touch layouts (up to 900 px, or a coarse pointer) the strip links are 44 px high.
+- "Fig. 04" was reported as a black rectangle after a jump to the FAQ. It loads and reveals within about a second after an instant jump at 1440, 1024, 768 and 390. The lower third of that photograph is close to black, which is what a partial view of it shows. Nothing was changed.
+- Hero from 720 px up: the two hero links wrap before they reach the margin-note card, which covers 38% of its width of the copy column. In English at 1024 "Browse the practice areas" ran under the card. The "Fig. 01" caption has an English string.

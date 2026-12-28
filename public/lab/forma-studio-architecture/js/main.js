@@ -241,7 +241,7 @@ async function boot() {
   if (params.has('static') || lowMem || saveData || !hasWebGL()) { goStatic(); return; }
   try {
     // code and model in parallel; neither is on the critical path of the page
-    const [mod, model] = await Promise.all([import('./scene.js?v=2'), fetchModel('models/pavilion.glb')]);
+    const [mod, model] = await Promise.all([import('./scene.js?v=3'), fetchModel('models/pavilion.glb')]);
     const coarse = matchMedia('(pointer: coarse)').matches || innerWidth < 900;
     const box = () => { const r = stage.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; };
     const [width, height] = box();
@@ -269,12 +269,11 @@ async function boot() {
   }
 }
 
-/* concept marker: on the stacked layout keep it off the study controls */
+/* concept marker: while the 3D stage is on screen it waits in a top corner (see css), off the cards and the study controls */
 if ('IntersectionObserver' in window) {
   let inXp = true;
-  const place = () => document.body.classList.toggle('marker-up', inXp && !overlayMQ.matches);
+  const place = () => document.body.classList.toggle('marker-up', inXp);
   new IntersectionObserver((es) => { inXp = es[0].isIntersecting; place(); }, { rootMargin: '-45% 0px -45% 0px' }).observe(xp);
-  overlayMQ.addEventListener('change', place);
 }
 
 /* ---------- reveals ---------- */
@@ -335,19 +334,23 @@ $('#again').addEventListener('click', () => {
   done.hidden = true; form.hidden = false; $('#f-name').focus();
 });
 
-/* concept marker: step aside whenever it would sit on a control */
+/* concept marker: step aside whenever it would sit on a control or on a line of text */
 {
   const pill = $('.concept');
   const CONTROLS = 'a[href], button, input, select, textarea, summary, [role="button"], [tabindex="0"]';
+  const range = document.createRange();
   let queued = false, later = 0;
   const check = () => {
     queued = false;
     const p = pill.getBoundingClientRect();
+    // 9px: the marker's tap area reaches that far past its box
+    const touches = (r) => r.width >= 2 && r.right >= p.left - 9 && r.left <= p.right + 9 && r.bottom >= p.top - 9 && r.top <= p.bottom + 9;
+    const inked = (n) => { range.selectNodeContents(n); return Array.from(range.getClientRects()).some(touches); };
     let hit = false;
-    for (const el of document.querySelectorAll(CONTROLS)) {
-      if (el === pill) continue;
-      const r = el.getBoundingClientRect();
-      if (r.width < 2 || r.right < p.left - 4 || r.left > p.right + 4 || r.bottom < p.top - 4 || r.top > p.bottom + 4) continue;
+    for (const el of document.body.querySelectorAll('*')) {
+      if (pill.contains(el) || !touches(el.getBoundingClientRect())) continue;
+      const own = el.matches(CONTROLS) || Array.from(el.childNodes).some((n) => n.nodeType === 3 && n.nodeValue.trim() && inked(n));
+      if (!own) continue;
       if (el.checkVisibility && !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
       hit = true; break;
     }
@@ -358,8 +361,12 @@ $('#again').addEventListener('click', () => {
     clearTimeout(later); later = setTimeout(check, 180);
   };
   addEventListener('scroll', queue, { passive: true });
+  // text that slides in on reveal reaches its place after the scroll has stopped: look again then
+  addEventListener('transitionend', queue);
+  addEventListener('animationend', queue);
   addEventListener('resize', queue);
   addEventListener('click', queue);
+  addEventListener('submit', queue);
   addEventListener('load', queue);
   queue();
 }

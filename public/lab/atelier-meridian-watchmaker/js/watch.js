@@ -482,7 +482,7 @@ export async function createWatch(canvas, context, { dpr = 1.75, dial = 'notte',
     });
     if (mover.case_crown) mover.case_crown.position.x = CROWN_X + ease(clamp(e * 1.4 - .3)) * .55;
     const so = 1 - clamp(e / .3);
-    strapG.visible = so > .01; strapMat.opacity = so; strapG.position.z = -e * 1.2 + G.case.position.z;
+    strapG.visible = so > .01; strapMat.opacity = so * (f.strap ?? 1); strapG.position.z = -e * 1.2 + G.case.position.z;
     axisMat.opacity = clamp((e - .5) * 2) * .55; axis.visible = axisMat.opacity > .01;
     axis.scale.z = gap / 1.3;
     /* the shadow stays on the wall behind the watch, a little below it, and thins out as the parts separate */

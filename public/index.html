@@ -312,7 +312,8 @@ em { font-style: italic; color: var(--accent); }
 .lab-tile a:hover .lab-frame, .lab-tile a:focus-visible .lab-frame { border-color: var(--c); }
 .lab-tile-1 { grid-column: 6 / -1; grid-row: 1; }
 .lab-tile-2 { grid-column: 2 / span 4; grid-row: 2; margin-top: clamp(20px, 2.4vw, 36px); }
-.lab-tile-2 .lab-frame { aspect-ratio: 9 / 10; }
+/* the top of a phone capture; the concept sets where it ends (registry: preview.mobileFold) so no headline is cut */
+.lab-tile-2 .lab-frame { aspect-ratio: 390 / var(--fold, 433); }
 .lab-tile-3 { grid-column: 7 / span 5; grid-row: 2; margin-top: clamp(48px, 6vw, 96px); }
 .lab-cap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 14px; align-items: baseline; margin-top: 16px; }
 .lab-n { font-family: var(--font-display); font-style: italic; font-size: 20px; color: var(--accent); }
@@ -321,7 +322,7 @@ em { font-style: italic; color: var(--accent); }
 .lab-tile a:hover .lab-arrow, .lab-tile a:focus-visible .lab-arrow { transform: translate(4px, -4px); color: var(--accent); }
 .lab-meta { grid-column: 2 / -1; margin-top: 4px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); }
 .lab-more { grid-column: 1 / -1; grid-row: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: clamp(48px, 6vw, 84px); padding-top: 24px; border-top: 1px solid var(--line); font-size: 14px; color: var(--text-muted); }
-.lab-more a { font-weight: 500; color: var(--text); }
+.lab-more a { display: inline-block; padding: 11px 0; font-weight: 500; color: var(--text); }
 .lab-more a:hover { color: var(--accent); }
 @media (hover: hover) and (pointer: fine) {
   .lab-tile a:hover .lab-frame img { transform: scale(1.035); }
@@ -911,6 +912,7 @@ function renderLab() {
     el.querySelector('.lab-meta').textContent = `${L(c.kind)} · ${COPY[lang].lab.concept}`;
     if (frame.dataset.slug === c.slug) return; // language switch: the pictures stay
     frame.dataset.slug = c.slug;
+    if (tall && c.preview.mobileFold) frame.style.setProperty('--fold', c.preview.mobileFold);
     frame.innerHTML = tall
       ? `<img src="${src(c.preview.mobile)}" width="780" height="1688" alt="" loading="lazy" decoding="async">`
       : `<img src="${src(c.preview.desktopSmall)}" srcset="${src(c.preview.desktopSmall)} 720w, ${src(c.preview.desktop)} 1440w" sizes="(min-width: 821px) ${i === 0 ? 52 : 38}vw, 90vw" width="1440" height="900" alt="" loading="lazy" decoding="async"><img class="b" width="960" height="600" alt="" decoding="async">`;
@@ -943,7 +945,7 @@ function loadLab() {
   if (labRequested) return;
   labRequested = true;
   const el = document.createElement('script');
-  el.src = '/lab/registry.js?v=2';
+  el.src = '/lab/registry.js?v=3';
   el.onload = initLab;
   document.head.appendChild(el);
 }

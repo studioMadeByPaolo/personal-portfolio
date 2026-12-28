@@ -358,7 +358,9 @@ function validateField(name, ok) {
   err.textContent = good ? '' : tr(`err.${name}`);
   return good;
 }
-checks.forEach(([name, ok]) => form.elements[name].addEventListener('blur', () => { if (form.elements[name].getAttribute('aria-invalid') === 'true') validateField(name, ok); }));
+// Errors clear while typing, not on blur: a blur caused by pressing the submit button would remove an error line
+// and move the button 26px up between mousedown and mouseup, so a click on its lower half was lost.
+checks.forEach(([name, ok]) => form.elements[name].addEventListener('input', () => { if (form.elements[name].getAttribute('aria-invalid') === 'true') validateField(name, ok); }));
 function fillSlip() {
   if (!sent) return;
   const slip = $('#done-slip');

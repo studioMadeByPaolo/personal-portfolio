@@ -39,7 +39,7 @@ h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; 
 
 /* ---------- header ---------- */
 .top { position: fixed; inset: 0 0 auto 0; height: var(--top-h); z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 var(--gut); background: var(--chalk); border-bottom: 1px solid var(--rule); }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-stretch: 112%; letter-spacing: .01em; text-transform: uppercase; font-size: 15px; }
+.brand { display: flex; align-items: center; min-height: 44px; gap: 10px; text-decoration: none; font-weight: 600; font-stretch: 112%; letter-spacing: .01em; text-transform: uppercase; font-size: 15px; }
 .brand svg { width: 22px; height: 22px; }
 .wedge { fill: var(--terra); }
 .brand i { font-style: normal; font-weight: 300; margin-left: .35em; }
@@ -49,8 +49,8 @@ h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; 
 .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
 .nav a:hover::after, .nav a.here::after { transform: scaleX(1); }
 .top-end { display: flex; align-items: center; gap: 10px; }
-.lang { font-family: var(--mono); font-size: 12px; display: flex; border: 1px solid var(--rule); min-height: 34px; }
-.lang span { padding: 7px 9px; color: var(--ink-2); }
+.lang { font-family: var(--mono); font-size: 12px; display: flex; border: 1px solid var(--rule); min-height: 44px; }
+.lang span { display: flex; align-items: center; padding: 7px 9px; color: var(--ink-2); }
 .lang span.on { background: var(--char); color: var(--chalk); }
 .burger { display: none; width: 44px; height: 44px; position: relative; margin-right: -10px; }
 .burger i { position: absolute; left: 11px; right: 11px; height: 1.5px; background: currentColor; transition: transform .3s var(--ease); }
@@ -125,7 +125,7 @@ legend output { color: var(--char); font-weight: 500; }
 .sw-row input:checked ~ .nm { font-weight: 600; }
 .static-note { display: none; font-size: 12px; color: var(--ink-2); margin-top: 6px; }
 .sun-track { position: relative; padding-bottom: 16px; }
-input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; margin: 0; display: block; cursor: pointer; }
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; margin: 0; display: block; cursor: pointer; }
 input[type="range"]::-webkit-slider-runnable-track { height: 1px; background: currentColor; }
 input[type="range"]::-moz-range-track { height: 1px; background: currentColor; }
 input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--terra); border: 3px solid var(--chalk); box-shadow: 0 0 0 1px var(--terra); margin-top: -10px; }
@@ -133,7 +133,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .ticks { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; color: var(--ink-2); pointer-events: none; }
 .ticks i { font-style: normal; }
 .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--rule); }
-.seg button { padding: 10px 4px; font-size: 12.5px; min-height: 42px; border-right: 1px solid var(--rule); transition: background .25s, color .25s; }
+.seg button { padding: 10px 4px; font-size: 12.5px; min-height: 44px; border-right: 1px solid var(--rule); transition: background .25s, color .25s; }
 .seg button:last-child { border-right: 0; }
 .seg button:hover { background: rgba(37, 38, 36, .06); }
 .seg button[aria-pressed="true"] { background: var(--char); color: var(--chalk); }
@@ -147,7 +147,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .switch input:checked + .knob::after { transform: translateX(16px); background: var(--chalk); }
 .switch input:focus-visible + .knob { outline: 2px solid var(--terra); outline-offset: 3px; }
 .switch small { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--ink-2); margin-top: 3px; }
-.reset { display: inline-flex; gap: 7px; align-items: center; font-size: 13px; padding: 6px 0; min-height: 34px; white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; }
+.reset { display: inline-flex; gap: 7px; align-items: center; font-size: 13px; padding: 6px 0; min-height: 44px; white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; }
 .reset svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; }
 .reset:disabled { opacity: .35; cursor: default; text-decoration: none; }
 .state { min-height: 1.4em; }
@@ -178,6 +178,8 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
   .panel .sw { aspect-ratio: 16 / 7; }
   .panel legend { margin-bottom: 6px; }
   .panel .seg button { min-height: 38px; padding: 8px 4px; }
+  .panel input[type="range"] { height: 28px; }
+  .panel .reset { min-height: 34px; }
   .panel .nm { margin-top: 5px; font-size: 12px; }
   .panel .sun-track { padding-bottom: 13px; }
   .panel .time .seg { margin-top: 8px; }
@@ -238,7 +240,8 @@ figcaption span:first-child { color: var(--terra-d); }
 .facts dt, .address dt { color: var(--ink-2); font-size: 10.5px; }
 .facts dd { font-size: 14px; }
 .chip { display: inline-block; width: 10px; height: 10px; background: var(--c); margin: 0 5px 0 0; outline: 1px solid var(--rule); vertical-align: -1px; }
-.facts dd span + .chip { margin-left: 8px; }
+/* a swatch and its name wrap together */
+.mat { display: inline-block; white-space: nowrap; margin-right: 8px; }
 .case-extra { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: end; }
 .plan { width: 100%; height: auto; fill: none; stroke: var(--char); background: rgba(209, 206, 197, .28); padding: 10px; }
 .plan .wall { stroke-width: 3; stroke-linejoin: miter; }
@@ -304,18 +307,21 @@ figcaption span:first-child { color: var(--terra-d); }
 .foot-mark { font-size: calc((100vw - 2 * var(--gut)) / 4.45); font-weight: 250; font-stretch: 125%; letter-spacing: -.06em; line-height: .78; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px rgba(248, 247, 241, .2); margin-left: -.05em; padding-top: 20px; user-select: none; }
 .foot-row { display: grid; gap: 20px; border-top: 1px solid rgba(248, 247, 241, .22); padding-top: 20px; margin-top: 24px; font-size: 13px; }
 .foot-row p { max-width: 46em; }
-.foot-row nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
-.foot-row nav a { padding: 6px 0; }
+.foot-row nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.foot-row nav a { padding: 14px 0; }
 .foot-credit { font-family: var(--mono); font-size: 11px; }
 .concept { position: fixed; left: 12px; bottom: 12px; z-index: 60; font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; text-decoration: none; background: var(--chalk); color: var(--char); border: 1px solid var(--rule); padding: 7px 10px; }
 .concept b { font-weight: 500; color: var(--terra-d); }
+.concept::after { content: ""; position: absolute; inset: -9px; }
 .concept:hover { border-color: var(--terra); }
-/* stacked layout: while the 3D stage is on screen the marker sits on its corner, clear of the controls */
+/* while the 3D stage is on screen the marker sits on its top corner, clear of the controls: left on the stacked layout,
+   right on the overlay layout, where the cards and the study panel travel up the left side */
 body.marker-up .concept { bottom: auto; top: calc(var(--top-h) + 8px); }
+@media (min-width: 1024px) { body.marker-up .concept { left: auto; right: 12px; top: calc(var(--top-h) + 12px); } }
 /* …and steps aside (js) whenever it would still sit on a control */
 .concept.is-aside { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s, visibility 0s .25s; }
-.foot-lab { display: flex; flex-wrap: wrap; gap: 6px 22px; }
-.foot-lab a { padding: 6px 0; }
+.foot-lab { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.foot-lab a { padding: 14px 0; }
 
 @media (min-width: 760px) {
   .spec { grid-template-columns: repeat(4, auto); gap: 0 22px; justify-content: space-between; }

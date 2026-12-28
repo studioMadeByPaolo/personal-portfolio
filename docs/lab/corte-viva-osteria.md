@@ -73,9 +73,9 @@ SVG written by hand in `index.html`; the hand-drawn wobble is an SVG displacemen
 ## Accessibility
 
 - Semantic sections with headings, skip link, visible focus styles on every background. Buttons, tabs, time slots
-  and form controls are 44 px or taller; the dotted dish names are inline text buttons and are shorter than that.
+  and form controls are 44 px or taller; the dotted dish names are inline text buttons with a 44 px tap area (`.dish-see::after`).
 - Menu tabs follow the ARIA tabs pattern (arrow keys, Home/End); inactive panels are `inert`. All dishes, prices and
-  allergens are text in the DOM; photos are an enhancement. Allergen codes are `<abbr>` with titles plus a legend.
+  allergens are text in the DOM; photos are an enhancement. Allergen codes are `<abbr>` with titles plus a legend; in English the codes are English too (Mi, Eg, Ce, Nu, Su).
 - Without JavaScript the menu renders as one full list, reveals are skipped and all content is visible.
 - `prefers-reduced-motion`: no page turn, marquee, spinning badge, fork entrance or reveals; rails scroll instantly.
 - The marquee is decorative (`aria-hidden`), has a pause button, and its phrase also appears in the story text.
@@ -124,3 +124,14 @@ Localhost has no real latency, so production LCP will be higher than these figur
 - Marker: the link in the dark strip at the top of the page and the footer credit both point to `/lab/`. The strip link has the accessible name "Concept di design fittizio di Made by Paolo: torna al Lab" / "Fictional design concept by Made by Paolo: back to the Lab" (`data-en-label`). The strip is in normal flow (not fixed), so it covers nothing; looked at on screenshots at 360 and 1440 px.
 - CTA: the footer sentence "Vuoi un sito così per un locale vero? L’idea è quella." / "Want a site like this for a real restaurant? That’s the idea." is now a link (with an arrow) to `/?concept=corte-viva-osteria#contatti`, in body type under the credit.
 - Production CSP: the page was loaded from the dev server, which sends the production policy (`script-src 'self' 'unsafe-inline'`, `script-src-attr 'none'`, `img-src 'self' data:` and so on), at the seven viewports of the overlap script, scrolling the whole page: zero CSP violations, zero console or page errors, zero failed requests, no horizontal scroll at any of them. The page has no inline event handlers and makes no external requests. (The mock flows were not re-run under the CSP in this pass; only load, scroll and the language toggle were.)
+
+## Audit fixes, 28 December 2026
+
+From `docs/lab/audit-2026-12-28.md`. Changed CSS and JS files are now referenced with `?v=2`, because the CDN lets browsers keep them for 4 hours.
+
+- Story section: the caption of the large photograph starts to the right of the small overlapping photograph (`.s-a figcaption`, 33% left padding).
+- Menu: the red "has a photo" dot is out of flow and sits in padding after the last word of the dish name, so it cannot wrap onto a line of its own.
+- Allergen codes have English forms (`data-en` on each `<abbr>`).
+- Tap targets: on touch layouts (up to 919 px, or a coarse pointer) the strip link is 44 px high and the strip has no padding of its own, so the strip is 44 px instead of 30 px. Brand link, footer credit and footer CTA are 44 px high. Dish names have a 44 px tap area.
+- Checked and working: dish-name buttons, rail arrows, marquee pause, booking success state in both languages (no request on submit).
+- Footer: a no-break space keeps the arrow of the CTA sentence on its line.

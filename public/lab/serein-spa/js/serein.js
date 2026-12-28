@@ -400,8 +400,42 @@ if ('IntersectionObserver' in window) {
   $$('main section[id]').forEach(s => io.observe(s));
 }
 
+/* ———————————————————— segnaposto del concept: si fa da parte invece di coprire un comando o una riga di testo ———————————————————— */
+const askMarker = (() => {
+  const mark = $('.concept');
+  const CTRL = 'a[href],button,input,select,textarea,summary,[role="button"],[tabindex="0"]';
+  const range = document.createRange();
+  const near = (r, m, pad) => r.width >= 2 && r.right >= m.left - pad && r.left <= m.right + pad && r.bottom >= m.top - pad && r.top <= m.bottom + pad;
+  // le righe del testo proprio dell'elemento, così un blocco largo con una riga corta non conta
+  const textNear = (el, m) => [...el.childNodes].some(n => {
+    if (n.nodeType !== 3 || !n.nodeValue.trim()) return false;
+    range.selectNodeContents(n);
+    return [...range.getClientRects()].some(r => near(r, m, 4));
+  });
+  let queued = false;
+  const check = () => {
+    queued = false;
+    // sotto i 900px il segnaposto non è fisso: sta in cima alla pagina e scorre via
+    if (getComputedStyle(mark).position !== 'fixed') { mark.classList.remove('is-away'); return; }
+    const m = mark.getBoundingClientRect();
+    mark.classList.toggle('is-away', $$('body *').some(el => {
+      if (el === mark || mark.contains(el) || !near(el.getBoundingClientRect(), m, 8)) return false;
+      if (!el.matches(CTRL) && !textNear(el, m)) return false;
+      return !el.checkVisibility || el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true });
+    }));
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+  const askTwice = () => { ask(); setTimeout(ask, 450); }; // di nuovo quando filtri, passi e menu si sono assestati
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  document.addEventListener('click', askTwice);
+  document.addEventListener('change', askTwice);
+  document.addEventListener('keyup', askTwice);
+  return ask;
+})();
+
 /* ———————————————————— avvio ———————————————————— */
-langListeners.push(buildExplorer, renderBooking, () => { if (!done.hidden) renderDone(); $('#flowStatus').textContent = ''; });
+langListeners.push(buildExplorer, renderBooking, () => { if (!done.hidden) renderDone(); $('#flowStatus').textContent = ''; }, askMarker);
 // lingua iniziale: ?lang= → scelta salvata → lingua del browser → italiano
 const urlLang = new URLSearchParams(location.search).get('lang');
 let first = urlLang === 'it' || urlLang === 'en' ? urlLang : null;
@@ -411,3 +445,4 @@ if (!first) first = (navigator.language || '').toLowerCase().startsWith('en') ? 
 if (first === 'en' || fromUrl) applyLang(first, fromUrl); else { buildExplorer(); renderBooking(); }
 showStep(1, false);
 $('#flowStatus').textContent = '';
+askMarker();

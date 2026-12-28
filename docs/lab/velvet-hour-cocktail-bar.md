@@ -166,3 +166,14 @@ Playwright driving the installed Chromium, with screenshots reviewed at 360, 390
 - **Marker:** `.concept` links to `/lab/` (all Lab links now have the trailing slash) and has an accessible name that contains the visible text and says where it goes ("Concept di Made by Paolo, progetto di design fittizio: torna al Lab" / EN equivalent). A small block in `js/main.js` ("concept marker: step aside…") checks on scroll/resize/click whether the marker's box touches any visible link, button or form control and, if so, fades it out (`.concept.is-aside`) until it is clear again, so it never sits on a control. In this concept the ritual step chips (`.ritual-steps li`) count as controls too, which fixes the short-landscape overlap noted above. The marker text now lives in a `<span data-en>` so the amber dot is no longer lost when switching to English.
 - **CTA:** one footer link next to the credit, "Ti piace? Immaginalo per la tua attività →" / "Like it? Imagine this for your business →", `href="/?concept=velvet-hour-cocktail-bar#contatti"`.
 - **Fictional statement:** the footer already said, in both languages, that this Velvet Hour does not exist and has no link to any real venue of the same name; left as is.
+
+## Audit fixes, 28 December 2026
+
+These changes answer findings VELVET-01 to VELVET-06 of `audit-2026-12-28.md`. They replace the older statements above where the two disagree.
+
+- **Header over the rack.** The gradient behind the header (`.top::before`) is darker and reaches 2.6rem below the bar, so the links stay readable at the third hero viewpoint. The marker's background in the hero went from .55 to .82.
+- **Drink picked off screen.** Below 900 px the glass is not sticky. When a visitor picks a drink and less than 60% of the glass is visible, `showStage()` in `js/main.js` scrolls the stage into view. It uses an instant scroll with reduced motion.
+- **Marker.** The step-aside test now covers text as well as controls. It measures the line boxes of every text node that the marker's box reaches, so the booking error and headings are included. The marker has a transparent `::after` that extends its tap area by 8 px, and the test keeps the same distance.
+- **Hyphens and dashes.** `'Velvet Dash'` is a second `@font-face` on the Archivo Narrow file, limited by `unicode-range` to the hyphen and the dashes. It is first in `--serif`, so Bodoni's hairline hyphen is never used. No markup changed.
+- **Tap targets.** `.brand`, `.btn-small` and the hero viewpoint buttons are at least 44 px. The footer CTA has vertical padding.
+- **Cache.** `css/velvet.css` and `js/main.js` are referenced with `?v=3`. The other modules and the images did not change and keep `?v=2`.

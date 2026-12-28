@@ -65,7 +65,7 @@ for (let i = 1; i <= NP; i++) {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'tag'; b.tabIndex = -1;
   b.innerHTML = '<span></span>'; b.addEventListener('click', () => goStep(i)); tagsBox.appendChild(b); tagEls.push(b);
 }
-function buildTagText() { tagEls.forEach((b, i) => { const h = partEls[i + 1].querySelector('h3'); b.firstChild.innerHTML = `<b>${h.children[0].textContent}</b><i>${h.children[1].textContent}</i>`; }); }
+function buildTagText() { tagEls.forEach((b, i) => { const h = partEls[i + 1].querySelector('h3'); b.firstChild.innerHTML = `<b>${h.children[0].textContent}</b><i>${h.children[1].textContent}</i>`; }); tagW = null; }
 function showStep(s) {
   if (s === step && partEls[s].classList.contains('is-active')) return;
   step = s;
@@ -176,7 +176,7 @@ function poseAnat(r) {
     const gap = 1.3;
     const ppuA = Math.min(r.width, r.height) * .6 / 4.3;
     const ppuE = Math.min(r.width * .9 / (7 * gap * .906 + 4.2 * .43 + .9), (r.height - 150) / 4.3);
-    const ryF = lerp(-.5, -65 * DEG, e), ryB = lerp(-Math.PI + .5, -115 * DEG, e);
+    const ryF = lerp(-.5, -65 * DEG, e), ryB = lerp(-Math.PI + .26, -115 * DEG, e);
     return { x: r.left + r.width / 2, y: r.top + r.height / 2, ppu: lerp(ppuA, ppuE, e), rx: .13, ry: lerp(ryF, ryB, b), e, gap, tilt: 1 - .7 * e, liftY: .2, liftX: 0 };
   }
   const gap = 1.02;
@@ -192,6 +192,7 @@ function poseFin(r) {
 }
 function blend(a, b, t) { const o = {}; for (const k in a) o[k] = lerp(a[k], b[k] ?? a[k], t); o.liftY = b.liftY ?? a.liftY; o.liftX = b.liftX ?? a.liftX; return o; }
 
+const LEAVE = .15, LAND = .6;   // stacked layout: stage centres, as a share of the screen height, where the watch sets off and lands
 let last = performance.now(), lastSec = -1, wasVisible = true;
 function loop(now) {
   requestAnimationFrame(loop);
@@ -225,7 +226,13 @@ function loop(now) {
   const cy = r => r.top + r.height / 2;
   const P = [poseHero(rH), poseAnat(rA), poseFin(rF)], C = [cy(rH), cy(rA), cy(rF)];
   let i = 0, t = clamp((vh / 2 - C[0]) / Math.max(1, C[1] - C[0]));
-  if (t >= 1) { i = 1; t = clamp((vh / 2 - C[1]) / Math.max(1, C[2] - C[1])); }
+  if (t >= 1) {
+    i = 1;
+    /* Stacked layout: the anatomy text sits under its stage, so reading it scrolls the stage well above the middle of the
+       screen. The watch stays in that stage until it has almost left, and lands when the next stage is in place;
+       setting off at the half-way line would drag the exploded stack across the stepper and the description. */
+    t = compact ? clamp((LEAVE * vh - C[1]) / Math.max(1, C[2] - C[1] - (LAND - LEAVE) * vh)) : clamp((vh / 2 - C[1]) / Math.max(1, C[2] - C[1]));
+  }
   const te = smooth(.12, .88, t);
   const p = blend(P[i], P[i + 1], te);
   const wA = i === 0 ? te : 1 - te;                         // weight of the anatomy stage
@@ -234,27 +241,42 @@ function loop(now) {
   /* the movement runs while it can be seen: exploded, or the back turned to the visitor */
   const running = !reduced && watch.state.rear && (p.e > .05 || Math.cos(p.ry) < .15);
   if (running) wake(120);
-  watch.frame({ x: p.x, y: p.y, ppu: p.ppu, rx: p.rx, ry: p.ry, explode: p.e, gap: p.gap, active: step - 1, liftY: p.liftY, liftX: p.liftX, dt, beat: running ? now / 1000 : null });
+  /* case-back side: the closed strap would pass in front of the back, so it thins to a ghost */
+  watch.frame({ x: p.x, y: p.y, ppu: p.ppu, rx: p.rx, ry: p.ry, explode: p.e, gap: p.gap, active: step - 1, liftY: p.liftY, liftX: p.liftX, dt, beat: running ? now / 1000 : null, strap: 1 - .88 * cur.b * wA });
 
   /* labels */
   const on = wA > .93 && cur.e > .86;
   tagsBox.classList.toggle('on', on); tagsBox.classList.toggle('solo', compact);
   if (on || tagsBox.dataset.live) {
     tagsBox.dataset.live = on ? '1' : '';
+    if (!tagW) { tagsBox.classList.remove('tight'); tagW = tagEls.map(el => el.firstChild.offsetWidth); }
+    const spots = tagEls.map((el, n) => { const down = !compact && n % 2 === 0; return { down, q: watch.project(PARTS[n], compact ? 'side' : down ? 'bottom' : 'top') }; });
+    /* names that would run into their neighbour in the same row: only the part being read keeps its name */
+    const tight = !compact && spots.some((s, n) => n > 1 && Math.abs(s.q.x - spots[n - 2].q.x) < (tagW[n] + tagW[n - 2]) / 2 + 6);
+    tagsBox.classList.toggle('tight', tight);
+    /* the lugs stand taller than the parts next to the case: a label that would sit on them gets a longer leader */
+    const iCase = PARTS.indexOf('case'), cc = watch.project('case', 'center');
+    const lugTop = watch.project('case', 'top').y - LUG_RISE * p.ppu, lugBot = watch.project('case', 'bottom').y + LUG_RISE * p.ppu;
     tagEls.forEach((el, n) => {
-      const part = PARTS[n], down = !compact && n % 2 === 0;
-      const q = watch.project(part, compact ? 'side' : down ? 'bottom' : 'top');
+      const { down, q } = spots[n];
       el.classList.toggle('down', down); el.classList.toggle('side', compact);
       el.style.transform = `translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`;
+      const half = (tight && n !== step - 1 ? TAG_NUM_W : tagW[n]) / 2;
+      const onLug = !compact && n !== iCase && Math.abs(q.x - cc.x) < LUG_HALF * p.ppu + half + 6;
+      if (onLug) el.style.setProperty('--lead', Math.max(TAG_LEAD, (down ? lugBot - q.y : q.y - lugTop) - 2).toFixed(0) + 'px'); else el.style.removeProperty('--lead');
     });
   }
 }
 let PARTS = [];
+/* label geometry: the leader's default length and a number-only label's width (css .tag), then how far the lugs rise above
+   the case ring and reach either side of its centre in the exploded view, in model units */
+const TAG_LEAD = 38, TAG_NUM_W = 40, LUG_RISE = .6, LUG_HALF = 1;
+let tagW = null;                    // full label widths, measured again after a language or size change
 const STUDIO = /[?&]studio\b/.test(location.search);
 /* ?t=10:08:37 freezes the hands, used to render the stills */
 const FIXED = (() => { const m = /[?&]t=(\d+):(\d+):?(\d+)?/.exec(location.search); if (!m) return null; const d = new Date(); d.setHours(+m[1], +m[2], +(m[3] || 0), 0); return d; })();
 
-function sizeCanvas() { if (!watch) return; watch.resize(canvas.clientWidth, canvas.clientHeight); wake(400); }
+function sizeCanvas() { tagW = null; if (!watch) return; watch.resize(canvas.clientWidth, canvas.clientHeight); wake(400); }
 
 /* The movement and the case back cannot be seen on arrival: their file is fetched at the
    visitor's first move, long before the scroll reaches the anatomy. */
@@ -272,7 +294,7 @@ async function start() {
     const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, depth: true, stencil: false, premultipliedAlpha: true });
     if (!gl) throw new Error('no webgl2');
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); watch = null; fallback(); });
-    const mod = await import('./watch.js?v=2');
+    const mod = await import('./watch.js?v=3');
     PARTS = mod.PARTS;
     made = await mod.createWatch(canvas, gl, { dpr: innerWidth < 900 ? 1.75 : 2, dial: asked.dial, strap: asked.strap, small: innerWidth < 900 });
     if (gl.isContextLost()) throw new Error('context lost');
@@ -285,7 +307,7 @@ async function start() {
   $('#drag-hint').hidden = false;
   root.classList.add('gl-ready');
   if (document.fonts && document.fonts.load) {
-    Promise.all([document.fonts.load('500 40px "Cormorant Garamond"'), document.fonts.load('400 20px "IBM Plex Mono"')]).then(() => { watch && watch.redrawText(); wake(600); }).catch(() => {});
+    Promise.all([document.fonts.load('500 40px "Cormorant Garamond"'), document.fonts.load('400 20px "IBM Plex Mono"')]).then(() => { tagW = null; watch && watch.redrawText(); wake(600); }).catch(() => {});
   }
   if (STUDIO) window.__meridian = { watch, wake }; // only for regenerating stills
   wake(1500);
@@ -317,19 +339,23 @@ sf.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { drag.ty = cla
 
 const clockEl = $('#clock'); const tickClock = () => { clockEl.textContent = (FIXED || new Date()).toTimeString().slice(0, 8); }; tickClock(); setInterval(tickClock, 1000);
 
-/* concept marker: step aside whenever it would sit on a control */
+/* concept marker: step aside whenever it would sit on a control or on a line of text */
 {
   const pill = $('.concept');
   const CONTROLS = 'a[href], button, input, select, textarea, summary, [role="button"], [tabindex="0"]';
+  const range = document.createRange();
   let queued = false, later = 0;
   const check = () => {
     queued = false;
     const p = pill.getBoundingClientRect();
+    /* 9px: the marker's tap area reaches that far past its box */
+    const touches = r => r.width >= 2 && r.right >= p.left - 9 && r.left <= p.right + 9 && r.bottom >= p.top - 9 && r.top <= p.bottom + 9;
+    const inked = n => { range.selectNodeContents(n); return Array.from(range.getClientRects()).some(touches); };
     let hit = false;
-    for (const el of document.querySelectorAll(CONTROLS)) {
-      if (el === pill) continue;
-      const r = el.getBoundingClientRect();
-      if (r.width < 2 || r.right < p.left - 4 || r.left > p.right + 4 || r.bottom < p.top - 4 || r.top > p.bottom + 4) continue;
+    for (const el of document.body.querySelectorAll('*')) {
+      if (pill.contains(el) || !touches(el.getBoundingClientRect())) continue;
+      const own = el.matches(CONTROLS) || Array.from(el.childNodes).some(n => n.nodeType === 3 && n.nodeValue.trim() && inked(n));
+      if (!own) continue;
       if (el.checkVisibility && !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
       hit = true; break;
     }
@@ -340,8 +366,12 @@ const clockEl = $('#clock'); const tickClock = () => { clockEl.textContent = (FI
     clearTimeout(later); later = setTimeout(check, 180);
   };
   addEventListener('scroll', queue, { passive: true });
+  // text that slides in on reveal reaches its place after the scroll has stopped: look again then
+  addEventListener('transitionend', queue);
+  addEventListener('animationend', queue);
   addEventListener('resize', queue);
   addEventListener('click', queue);
+  addEventListener('submit', queue);
   addEventListener('load', queue);
   queue();
 }

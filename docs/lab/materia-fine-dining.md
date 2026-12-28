@@ -221,3 +221,14 @@ Not measured: INP with real input, Safari, Firefox, phones, and the production C
 - **Marker:** `.concept` links to `/lab/` (all Lab links have the trailing slash) and has an accessible name that contains the visible text and says where it goes ("Concept di Made by Paolo, progetto di design fittizio: torna al Lab" / EN equivalent). A block in `js/app.js` ("concept marker: step aside…") checks on scroll, resize, click and after transitions whether the marker's box touches a visible link, button, form control or line of text and, if so, fades it out (`.concept.is-aside`) until it is clear again. At 740×360 the marker is therefore hidden over the hero and shown at the end of the page; the footer also links to `/lab/`. The small-screen `is-deep` hiding is unchanged.
 - **CTA:** one footer link next to the credit, "Ti piace? Immaginalo per la tua attività →" / "Like it? Imagine this for your business →", `href="/?concept=materia-fine-dining#contatti"`.
 - **Fictional statement:** footer sentence in both languages: Materia does not exist, it is an imaginary restaurant made as a design concept, and has no connection with any real restaurant or business of the same name.
+
+## Audit fixes, 28 December 2026
+
+These changes answer findings MATERIA-01 to MATERIA-05 of `audit-2026-12-28.md`.
+
+- **Phone menu.** The header's blurred backing moved to `.top::before`. A `backdrop-filter` on `.top` itself made the header the containing block of the fixed `.nav`, so the menu was 68 px tall after the first scroll. Do not put `backdrop-filter`, `transform` or `filter` on `.top`.
+- **Quote and photograph.** `.ph-b` now has a positive top margin, so it starts below the quote at every desktop width.
+- **Dish labels.** `js/plate.js` pulls a label inward when it would cross the stage edge, by up to 42 px (the leader and its gap). When a label needs more, it adds `is-short` to `#labels` and all five labels show only their number, as they do on a phone. At 1024 px this is the normal state; from about 1280 px the names fit.
+- **Wafer under the buttons.** `createPlate` takes `headroom()`, the pixels at the top of the stage that the buttons cover. `js/app.js` passes 58 below 560 px. The exploded view is framed inside the space that is left. The value must follow `.stage-tools` in the CSS.
+- **Tap targets.** `.book` is 44 px tall, the guest stepper buttons no longer shrink, and the footer links have 12 px of vertical padding. The marker has a transparent `::after` that extends its tap area by 9 px.
+- **Cache.** `css/materia.css`, `js/app.js` and `js/plate.js` are referenced with `?v=3`.

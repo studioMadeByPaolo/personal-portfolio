@@ -24,6 +24,10 @@
  *   preview      images made by scripts/lab-previews.mjs (paths relative to /lab/)
  *                desktop 1440×900, desktopSmall 720×450, detail 960×600 (a second frame,
  *                shown on hover), mobile 780×1688, mobileSmall 390×844
+ *                mobileFold: where a card that shows only the top of the mobile capture must end, in px
+ *                down the 390×844 frame. Pick a line of empty background under the hero headline, close
+ *                to 433 (a 9:10 card), so the card never slices a line of text. Check it again whenever
+ *                the mobile preview is regenerated.
  *   video        optional { src, width, height }: a short muted loop made by
  *                scripts/lab-videos.mjs, only loaded on desktop when the card is on screen.
  *                null when there is none.
@@ -31,9 +35,10 @@
 (function () {
   // Images are served with a one-year immutable cache. Bump V whenever previews are regenerated,
   // otherwise returning visitors keep the old pictures.
-  var V = '?v=2';
-  var P = function (slug) {
+  var V = '?v=3';
+  var P = function (slug, mobileFold) {
     return {
+      mobileFold: mobileFold,
       desktop: 'previews/' + slug + '-desktop.webp' + V,
       desktopSmall: 'previews/' + slug + '-desktop-720.webp' + V,
       detail: 'previews/' + slug + '-detail.webp' + V,
@@ -69,7 +74,7 @@
         tech: 'WebGL · three.js',
         tone: 'dark',
         accent: '#D19B58',
-        preview: P('velvet-hour-cocktail-bar'),
+        preview: P('velvet-hour-cocktail-bar', 388),
         video: { src: 'previews/velvet-hour-cocktail-bar-loop.mp4', width: 960, height: 600 }
       },
       {
@@ -88,7 +93,7 @@
         tech: 'Scroll cinematico · CSS',
         tone: 'dark',
         accent: '#BA946D',
-        preview: P('casa-bruma-boutique-hotel'),
+        preview: P('casa-bruma-boutique-hotel', 466),
         video: { src: 'previews/casa-bruma-boutique-hotel-loop.mp4', width: 960, height: 600 }
       },
       {
@@ -107,7 +112,7 @@
         tech: 'WebGL · three.js',
         tone: 'dark',
         accent: '#C9B48A',
-        preview: P('atelier-meridian-watchmaker'),
+        preview: P('atelier-meridian-watchmaker', 433),
         video: { src: 'previews/atelier-meridian-watchmaker-loop.mp4', width: 960, height: 600 }
       },
       {
@@ -126,7 +131,7 @@
         tech: 'WebGL · three.js',
         tone: 'light',
         accent: '#C8962E',
-        preview: P('materia-fine-dining'),
+        preview: P('materia-fine-dining', 423),
         video: null
       },
       {
@@ -145,7 +150,7 @@
         tech: 'WebGL · three.js',
         tone: 'light',
         accent: '#B4532A',
-        preview: P('forma-studio-architecture'),
+        preview: P('forma-studio-architecture', 440),
         video: null
       },
       {
@@ -164,7 +169,7 @@
         tech: 'CSS 3D · illustrazione',
         tone: 'light',
         accent: '#D9442B',
-        preview: P('corte-viva-osteria'),
+        preview: P('corte-viva-osteria', 448),
         video: null
       },
       {
@@ -183,7 +188,7 @@
         tech: 'WebGL · shader',
         tone: 'light',
         accent: '#81968A',
-        preview: P('serein-spa'),
+        preview: P('serein-spa', 433),
         video: null
       },
       {
@@ -202,7 +207,7 @@
         tech: 'Animazioni FLIP',
         tone: 'dark',
         accent: '#C4F64B',
-        preview: P('pulse-yard-fitness'),
+        preview: P('pulse-yard-fitness', 428),
         video: null
       },
       {
@@ -221,7 +226,7 @@
         tech: 'View Transitions',
         tone: 'dark',
         accent: '#A44D48',
-        preview: P('noor-field-photography'),
+        preview: P('noor-field-photography', 433),
         video: null
       },
       {
@@ -240,7 +245,7 @@
         tech: 'Editoriale · tipografia',
         tone: 'light',
         accent: '#CDA982',
-        preview: P('studio-lexa-legal'),
+        preview: P('studio-lexa-legal', 420),
         video: null
       },
       {
@@ -259,7 +264,7 @@
         tech: 'WebGL2 · shader',
         tone: 'light',
         accent: '#FF4F1F',
-        preview: P('oddform-creative-portfolio'),
+        preview: P('oddform-creative-portfolio', 362),
         video: null
       },
       {
@@ -278,7 +283,7 @@
         tech: 'SVG · dati interattivi',
         tone: 'light',
         accent: '#2B4BF2',
-        preview: P('vector-north-consulting'),
+        preview: P('vector-north-consulting', 398),
         video: null
       }
     ]

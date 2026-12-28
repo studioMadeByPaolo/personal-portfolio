@@ -51,6 +51,12 @@ kbd { font-family: var(--mono); font-size: .6875rem; border: 1px solid var(--lin
 .concept a { color: var(--paper); text-underline-offset: 3px; }
 .concept a:hover { color: var(--red-hi); }
 @media (max-width: 380px) { .concept__cta { display: none; } }
+/* touch layouts: the two strip links are 44px targets, so the strip gives up its own padding */
+@media (max-width: 900px), (pointer: coarse) {
+  :root { --strip-h: 45px; }
+  .concept { padding-block: 0; align-items: center; }
+  .concept a { display: inline-flex; align-items: center; min-height: 44px; }
+}
 
 .top { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: clamp(16px, 3vw, 44px); height: var(--top-h); padding: 0 var(--pad); background: rgba(17, 17, 17, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; justify-self: start; min-height: 44px; }
@@ -63,11 +69,11 @@ kbd { font-family: var(--mono); font-size: .6875rem; border: 1px solid var(--lin
 .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 11px; height: 1px; background: var(--red-hi); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
 .nav a:hover::after, .nav a:focus-visible::after { transform: scaleX(1); }
 .lang { display: flex; border: 1px solid var(--line); }
-.lang button { min-width: 40px; min-height: 32px; padding: 0 8px; color: var(--mute); }
+.lang button { min-width: 44px; min-height: 44px; padding: 0 8px; color: var(--mute); }
 .lang button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
 
 /* ---------- 01 hero ---------- */
-.hero { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; column-gap: var(--gut); padding: clamp(20px, 3.4vh, 44px) var(--pad) clamp(26px, 4.5vh, 52px); min-height: calc(100svh - var(--top-h) - 31px); }
+.hero { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; column-gap: var(--gut); padding: clamp(20px, 3.4vh, 44px) var(--pad) clamp(26px, 4.5vh, 52px); min-height: calc(100svh - var(--top-h) - var(--strip-h, 31px)); }
 .hero__lede { grid-column: 1 / span 4; grid-row: 1; max-width: 31ch; font-size: 1rem; color: var(--mute); }
 .hero__photo { grid-column: 6 / span 6; grid-row: 1 / span 3; align-self: center; justify-self: center; position: relative; width: min(100%, max(300px, calc((100svh - var(--top-h) - 120px) * .8))); }
 .hero__stack { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #1a1a1a; }
@@ -174,6 +180,8 @@ kbd { font-family: var(--mono); font-size: .6875rem; border: 1px solid var(--lin
 .roll__label { display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px; font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--red); }
 .roll__label span { font-family: var(--mono); font-style: normal; font-size: .6875rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #55534e; }
 .roll__label b { font-weight: 500; }
+/* below this width a roll is wider than the page and scrolls sideways: an arrow on the label row says so */
+@media (max-width: 1110px) { .roll__label::after { content: "\2192"; margin-left: auto; font-family: var(--mono); font-style: normal; font-size: .8125rem; color: #55534e; } }
 .roll__scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; padding-bottom: 6px; }
 .film { --hole: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='14'%3E%3Crect x='7' y='1' width='12' height='12' rx='2.5' fill='%23f2f1eb'/%3E%3C/svg%3E"); position: relative; display: grid; grid-template-columns: repeat(6, minmax(168px, 1fr)); background: var(--ink-deep); padding: 28px 6px 26px; min-width: min-content; transition: background .5s; }
 .film::before, .film::after { content: ""; position: absolute; left: 0; right: 0; height: 14px; background: var(--hole) repeat-x 0 0 / 26px 14px; }

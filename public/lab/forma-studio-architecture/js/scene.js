@@ -398,7 +398,8 @@ export async function createScene({ canvas, model, width, height, labelLayer, re
     const off = wide() ? [0.225, 0.13, 0.14, 0.16][i] : 0;
     if (i === 0) {
       const fov = 12, tv = Math.tan(THREE.MathUtils.degToRad(fov / 2));
-      const dist = Math.max((off ? 14.6 : 15.6) / ((1 - 2 * off) * tv * a), 10.4 / tv);
+      // stacked layout (no offset): a little further back, so the court wall and the front tree clear the stage edge and the caption
+      const dist = Math.max((off ? 14.6 : 16.9) / ((1 - 2 * off) * tv * a), (off ? 10.4 : 12.2) / tv);
       const tgt = new THREE.Vector3(0.2, 2.4, 2.6);
       return { pos: tgt.clone().addScaledVector(AXON_DIR, dist), tgt, fov, off };
     }

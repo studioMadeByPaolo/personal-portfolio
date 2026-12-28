@@ -44,8 +44,10 @@ h2 { font-size: clamp(2.5rem, 5.4vw, 5.25rem); line-height: 1.05; }
 h2 .line { display: block; }
 
 /* ---------- header ---------- */
-.top { position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--bar); display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 var(--pad); transition: background .4s, box-shadow .4s; }
-.top.is-scrolled { background: rgba(245, 240, 230, .9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+.top { position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--bar); display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 var(--pad); transition: background .4s; }
+/* the blurred backing is a pseudo-element: a backdrop-filter on the header itself would turn it into the containing block of the fixed phone menu, which then collapses to the header's height */
+.top::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(245, 240, 230, .9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); opacity: 0; transition: opacity .4s; pointer-events: none; }
+.top.is-scrolled::before { opacity: 1; }
 .mark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--serif); font-size: 1.3rem; letter-spacing: .02em; min-height: 44px; }
 .nav { display: flex; gap: clamp(16px, 2.2vw, 36px); }
 .nav a { text-decoration: none; padding: 14px 0; position: relative; }
@@ -54,7 +56,7 @@ h2 .line { display: block; }
 .top-tools { display: flex; align-items: center; gap: 6px; }
 .lang { min-height: 44px; padding: 0 10px; display: inline-flex; align-items: center; gap: 5px; color: var(--ink-2); }
 .lang .on { color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
-.book { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; background: var(--ink); color: var(--bone); text-decoration: none; transition: background .3s; }
+.book { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: var(--ink); color: var(--bone); text-decoration: none; transition: background .3s; }
 .book:hover { background: var(--olive-d); }
 .burger { display: none; width: 44px; height: 44px; position: relative; }
 .burger span { position: absolute; left: 11px; right: 11px; height: 1px; background: var(--ink); transition: transform .35s var(--ease), top .35s var(--ease); }
@@ -111,6 +113,8 @@ h1 { font-size: clamp(5rem, 11vw, 14rem); line-height: .92; letter-spacing: -.03
 .lab:nth-child(even) { flex-direction: row-reverse; margin-left: -1px; translate: -100% 0; }
 .lab.is-active { color: var(--ink); }
 .lab.is-active::before { background: var(--saffron); opacity: 1; height: 2px; }
+/* set by plate.js when the names do not fit beside the dish: numbers only, as on a phone */
+.labels.is-short .lab b { visibility: hidden; }
 .stage-ui { position: absolute; left: 0; right: var(--pad); bottom: 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .seasons { display: flex; gap: 2px; }
 .seasons button, .stage-tools button { min-height: 44px; padding: 0 14px; color: var(--ink-2); position: relative; transition: color .3s; }
@@ -175,7 +179,7 @@ h1 { font-size: clamp(5rem, 11vw, 14rem); line-height: .92; letter-spacing: -.03
 .philo-text h2 { margin-bottom: 36px; }
 .philo-text > p { max-width: 44ch; margin-bottom: 1.1em; color: var(--ink-2); font-size: 1.05rem; }
 .philo-text blockquote { font-family: var(--serif); font-size: clamp(1.35rem, 2vw, 1.85rem); line-height: 1.4; max-width: 22ch; margin-top: 44px; padding-left: 22px; border-left: 2px solid var(--saffron); }
-.ph-b { grid-column: 9 / span 4; grid-row: 3; margin-top: clamp(-150px, -9vh, -40px); }
+.ph-b { grid-column: 9 / span 4; grid-row: 3; margin-top: clamp(32px, 6vh, 64px); }
 .ph-b img { aspect-ratio: 3 / 4; object-position: 50% 62%; }
 
 /* ---------- private room + booking ---------- */
@@ -198,7 +202,7 @@ h1 { font-size: clamp(5rem, 11vw, 14rem); line-height: .92; letter-spacing: -.03
 .f input:focus-visible, .f select:focus-visible, .f textarea:focus-visible { outline: none; border-bottom-color: var(--ink); box-shadow: 0 2px 0 var(--saffron); }
 .f .bad, .f.bad input { border-bottom-color: #a3341c !important; box-shadow: 0 1px 0 #a3341c; }
 .stepper { display: flex; align-items: center; border-bottom: 1px solid rgba(34, 37, 34, .5); }
-.stepper button { width: 46px; height: 46px; font-size: 1.3rem; line-height: 1; }
+.stepper button { flex: none; width: 46px; height: 46px; font-size: 1.3rem; line-height: 1; }
 .stepper button:hover { background: var(--bone-2); }
 .stepper input { text-align: center; border-bottom: 0 !important; -moz-appearance: textfield; }
 .stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
@@ -238,12 +242,13 @@ h1 { font-size: clamp(5rem, 11vw, 14rem); line-height: .92; letter-spacing: -.03
 .foot { background: var(--ink); color: rgba(245, 240, 230, .76); padding: 0 var(--pad) 84px; overflow: hidden; }
 .foot-word { font-family: var(--serif); font-size: clamp(5.5rem, 25vw, 30rem); line-height: .8; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1px rgba(245, 240, 230, .3); margin: 0 0 0 -.05em; padding: .16em 0 .12em; white-space: nowrap; user-select: none; }
 .foot-row { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 4fr) minmax(0, 3fr); gap: 20px clamp(20px, 4vw, 70px); font-size: .86rem; line-height: 1.55; padding-top: 26px; border-top: 1px solid var(--line-l); }
-.foot a { color: var(--bone); text-decoration-color: var(--saffron); text-underline-offset: 4px; display: inline-block; padding: 6px 0; }
+.foot a { color: var(--bone); text-decoration-color: var(--saffron); text-underline-offset: 4px; display: inline-block; padding: 12px 0; }
 
 .concept { position: fixed; left: 14px; bottom: 14px; z-index: 60; font-size: .7rem; letter-spacing: .06em; text-decoration: none; background: rgba(245, 240, 230, .92); color: var(--ink); border: 1px solid var(--line); padding: 7px 11px; line-height: 1.2; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background .3s, color .3s; }
 .concept b { font-weight: 600; }
+.concept::after { content: ""; position: absolute; inset: -9px; }
 .concept:hover, .concept:focus-visible { background: var(--ink); color: var(--bone); }
-/* the marker steps aside (js) whenever it would sit on a control */
+/* the marker steps aside (js) whenever it would sit on a control or on text */
 .concept.is-aside { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s, visibility 0s .25s; }
 
 /* ---------- motion (progressive enhancement) ---------- */

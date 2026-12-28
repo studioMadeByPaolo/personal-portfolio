@@ -120,3 +120,11 @@ Chromium with the policy injected as a response header: no violations in the con
 - Marker: same thin non-fixed strip. Links go to `/lab/`; the strip link has an `aria-label` ("Concept di Made by Paolo, design fittizio: torna al Lab" / "Concept by Made by Paolo, fictional design: back to the Lab", via `data-i18n-aria-label`). From 381 px the strip also carries `Ne vuoi uno così? →` / `Want one like this? →`; at 380 px and below it would wrap, so it is hidden there.
 - CTA: footer, under the "torna al Lab" link: `Ti piace? Immaginalo per la tua attività →` / `Like it? Imagine this for your business →` to `/?concept=noor-field-photography#contatti`.
 - Checked with Playwright under the dev server's production CSP at 360×740, 390×844, 768×1024, 1024×768, 1440×900, 1920×1080 and 740×360.
+
+## Audit fixes, 28 December 2026
+
+From `docs/lab/audit-2026-12-28.md`. Changed CSS and JS files are now referenced with `?v=2`, because the CDN lets browsers keep them for 4 hours.
+
+- Contact sheet: below 1110 px a roll is wider than the page and scrolls sideways. A small arrow at the right end of each roll label says so (`.roll__label::after`). The bleed to the screen edge under 600 px is unchanged.
+- Tap targets: language buttons 44×44. On touch layouts (up to 900 px, or a coarse pointer) the two strip links are 44 px high and the strip has no padding of its own (45 px instead of 31 px; `--strip-h` keeps the hero height in step).
+- Inquiry form: an error now clears while the visitor types, not on blur. Before, pressing "submit" blurred the last corrected field, the error line disappeared, the button moved 26 px up between mousedown and mouseup, and a click on its lower half was lost.

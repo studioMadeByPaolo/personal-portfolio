@@ -210,6 +210,13 @@ function selectDrink(id, user = true) {
   poster.src = `img/ritual-${id}.webp?v=2`; updatePosterAlt();
   stepNow = 99; renderSteps();
   if (ritual) { ritual.select(id, { instant: reduceMQ.matches || !user }); wake(); }
+  if (user) showStage();
+}
+// below 900px the glass is not sticky: a drink picked further down the list would build off screen
+function showStage() {
+  const r = $('.ritual-frame').getBoundingClientRect();
+  const seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, top.offsetHeight);
+  if (seen < r.height * 0.6) $('.ritual-stage').scrollIntoView({ block: 'start', behavior: reduceMQ.matches ? 'auto' : 'smooth' });
 }
 drinks.forEach((d) => $('button', d).addEventListener('click', () => selectDrink(d.dataset.id)));
 $$('.d-notes dd').forEach((dd) => {
@@ -294,19 +301,23 @@ form.addEventListener('submit', (e) => {
 });
 $('#booking-reset').addEventListener('click', () => { done.hidden = true; form.hidden = false; lastBooking = null; fName.value = ''; fName.focus(); });
 
-/* concept marker: step aside whenever it would sit on a control or on the ritual step chips */
+/* concept marker: step aside whenever it would sit on a control, on the ritual step chips or on a line of text */
 {
   const pill = $('.concept');
   const CONTROLS = 'a[href], button, input, select, textarea, summary, [role="button"], [tabindex="0"], .ritual-steps li';
+  const range = document.createRange();
   let queued = false, later = 0;
   const check = () => {
     queued = false;
     const p = pill.getBoundingClientRect();
+    // 8px: the marker's tap area reaches that far past its box
+    const touches = (r) => r.width >= 2 && r.right >= p.left - 8 && r.left <= p.right + 8 && r.bottom >= p.top - 8 && r.top <= p.bottom + 8;
+    const inked = (n) => { range.selectNodeContents(n); return Array.from(range.getClientRects()).some(touches); };
     let hit = false;
-    for (const el of document.querySelectorAll(CONTROLS)) {
-      if (el === pill) continue;
-      const r = el.getBoundingClientRect();
-      if (r.width < 2 || r.right < p.left - 4 || r.left > p.right + 4 || r.bottom < p.top - 4 || r.top > p.bottom + 4) continue;
+    for (const el of document.body.querySelectorAll('*')) {
+      if (pill.contains(el) || !touches(el.getBoundingClientRect())) continue;
+      const own = el.matches(CONTROLS) || Array.from(el.childNodes).some((n) => n.nodeType === 3 && n.nodeValue.trim() && inked(n));
+      if (!own) continue;
       if (el.checkVisibility && !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
       hit = true; break;
     }
@@ -317,8 +328,12 @@ $('#booking-reset').addEventListener('click', () => { done.hidden = true; form.h
     clearTimeout(later); later = setTimeout(check, 180);
   };
   addEventListener('scroll', queue, { passive: true });
+  // text that slides in on reveal reaches its place after the scroll has stopped: look again then
+  addEventListener('transitionend', queue);
+  addEventListener('animationend', queue);
   addEventListener('resize', queue);
   addEventListener('click', queue);
+  addEventListener('submit', queue);
   addEventListener('load', queue);
   queue();
 }

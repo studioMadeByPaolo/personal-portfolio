@@ -326,19 +326,26 @@ book.addEventListener('submit', ev => {
 });
 $('#book-edit').addEventListener('click', () => { done.hidden = true; book.hidden = false; bIn.focus(); });
 
-/* ───────── concept badge: step aside rather than sit on top of a control ───────── */
+/* ───────── concept badge: step aside rather than sit on top of a control or a line of text ───────── */
 {
   const mark = $('.concept');
   const CTRL = 'a[href],button,input,select,textarea,summary,[role="button"],[tabindex="0"]';
+  const range = document.createRange();
+  const near = (r, m, pad) => r.width >= 2 && r.right >= m.left - pad && r.left <= m.right + pad && r.bottom >= m.top - pad && r.top <= m.bottom + pad;
+  // line boxes of the element's own text, so a wide block with a short line does not count
+  const textNear = (el, m) => [...el.childNodes].some(n => {
+    if (n.nodeType !== 3 || !n.nodeValue.trim()) return false;
+    range.selectNodeContents(n);
+    return [...range.getClientRects()].some(r => near(r, m, 4));
+  });
   let queued = false;
   const check = () => {
     queued = false;
     const m = mark.getBoundingClientRect();
-    const hit = $$(CTRL).some(c => {
-      if (c === mark) return false;
-      const r = c.getBoundingClientRect();
-      if (r.width < 2 || r.right < m.left - 4 || r.left > m.right + 4 || r.bottom < m.top - 4 || r.top > m.bottom + 4) return false;
-      return !c.checkVisibility || c.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true });
+    const hit = $$('body *').some(el => {
+      if (el === mark || mark.contains(el) || !near(el.getBoundingClientRect(), m, 8)) return false;
+      if (!el.matches(CTRL) && !textNear(el, m)) return false;
+      return !el.checkVisibility || el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true });
     });
     mark.classList.toggle('away', hit);
   };

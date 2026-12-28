@@ -63,6 +63,9 @@ p{text-wrap:pretty}
 .tags:not(.on) .tag{pointer-events:none}
 .tags.solo .tag:not(.is-active){opacity:0;pointer-events:none}
 .tags.solo .tag i{display:none}.tags.solo .tag b{margin:0}
+/* set by main.js when the names would collide: numbers only, the name stays on the part being read and on hover */
+.tags.tight .tag:not(.is-active):not(:hover) i{display:none}.tags.tight .tag:not(.is-active):not(:hover) b{margin:0}
+.tag.is-active,.tag:hover{z-index:1}
 .tag.is-active span{color:var(--porcelain)}
 .tag.down::after{bottom:auto;top:4px;background:linear-gradient(to bottom,var(--champagne),rgba(202,168,117,.25))}
 .tag.down span{bottom:auto;top:calc(var(--lead,38px) + 10px)}
@@ -85,7 +88,7 @@ p{text-wrap:pretty}
 .lang{display:flex;gap:6px;align-items:center;min-height:44px;padding:0 4px;letter-spacing:.18em;text-transform:uppercase;font:inherit}
 .lang span{opacity:.45}.lang span.on{opacity:1;color:var(--champagne)}.lang i{font-style:normal;opacity:.3}
 .bar.light .lang span.on{color:#8a6a34}
-.bar-cta{border:1px solid currentColor;padding:11px 16px;transition:background .3s,color .3s}
+.bar-cta{display:inline-flex;align-items:center;min-height:44px;border:1px solid currentColor;padding:11px 16px;transition:background .3s,color .3s}
 .bar-cta:hover{background:var(--champagne);border-color:var(--champagne);color:var(--ink)}
 
 main{position:relative}
@@ -140,7 +143,8 @@ main{position:relative}
 .finish{position:relative;min-height:100vh;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;gap:var(--pad);padding:calc(var(--bar) + 20px) var(--pad) 60px}
 .stage-fin{height:min(78vh,760px);touch-action:pan-y;cursor:grab}
 .stage-fin.dragging{cursor:grabbing}
-.drag-hint{position:absolute;left:0;top:0}
+/* under the watch: it arrives from above, so a caption at the top of the stage would be crossed on the way in */
+.drag-hint{position:absolute;left:0;bottom:0}
 .fin-copy{position:relative;z-index:2;max-width:31rem}
 .fin-copy h2{margin:22px 0 22px}
 .config{margin-top:34px;display:grid;gap:26px}
@@ -243,6 +247,7 @@ main{position:relative}
 .foot-concept{display:grid;justify-items:start}
 .foot-concept a{padding:6px 0;line-height:1.5}
 
+.concept::after{content:"";position:absolute;inset:-8px}
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
   .nav{display:none}
@@ -267,7 +272,7 @@ main{position:relative}
   .anat-ctrl{position:absolute;right:0;top:14px}
   #t-back{display:none}
   .stepper output{min-width:62px}
-  .concept{position:absolute;left:auto;right:12px;top:calc(var(--bar) + 8px);bottom:auto;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:6px 0;opacity:.85}
+  .concept{position:absolute;left:auto;right:12px;top:calc(var(--bar) + 2px);bottom:auto;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:18px 0;opacity:.85}
   .finish{grid-template-columns:1fr;gap:10px;padding-top:calc(var(--bar) + 10px)}
   .stage-fin{height:min(50svh,440px)}
   .essay-cols{grid-template-columns:1fr;justify-content:stretch}
@@ -295,7 +300,7 @@ main{position:relative}
 @media (min-width:901px){html:not(.scrolly) .anat-pin{padding-bottom:70px}html:not(.scrolly) .stage-anat{min-height:56vh}}
 /* short desktop windows: the hero is taller than the screen and its scroll cue owns the bottom-left corner, so the marker sits at the top of the hero as on mobile */
 @media (min-width:901px) and (max-height:820px){
-  .concept{position:absolute;left:auto;right:var(--pad);top:calc(var(--bar) + 8px);bottom:auto;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:6px 0;opacity:.85}
+  .concept{position:absolute;left:auto;right:var(--pad);top:calc(var(--bar) + 2px);bottom:auto;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:18px 0;opacity:.85}
 }
 @media (min-width:901px) and (max-height:760px){
   .anat-intro{display:none}

@@ -212,7 +212,7 @@ const IDLE_FRAME = 1000 / 31;                    // the slow idle turn is drawn 
 /* ---------- scene ---------- */
 /* `loadModel(name)` resolves to the ArrayBuffer of models/<name>.glb; the page owns the downloads so that it can
    start them alongside three.js. */
-export function createPlate({ canvas, labels = [], reducedMotion = false, onFirstFrame, bleed = () => 0, loadModel }) {
+export function createPlate({ canvas, labels = [], reducedMotion = false, onFirstFrame, bleed = () => 0, headroom = () => 0, loadModel }) {
   performance.mark('materia:start');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setClearColor(0x000000, 0);
@@ -344,15 +344,17 @@ export function createPlate({ canvas, labels = [], reducedMotion = false, onFirs
   }
 
   const v = new THREE.Vector3();
+  const LABEL_EDGE = 6, LABEL_LEADER = 42;       // px: gap kept from the stage edge; a label's leader line and its gap (css .lab::before)
   function frame(e) {
     const aspect = W / H, tan = Math.tan((camera.fov * Math.PI) / 360);
     const b = bleed() * st.hero * (1 - e);       // desktop hero: plate grows and slides off the right edge
     const elev = lerp(0.68, 0.33, e);
     const heroD = 1.17 / (tan * Math.min(aspect, 1));
     const stackV = (1.9 * Math.cos(0.33) + 2.1 * Math.sin(0.33)) / 2 * 1.13;
-    const explD = Math.max(stackV / tan, (W < 560 ? 1.34 : 1.78) / (tan * aspect));
+    const free = 1 - headroom() / H;             // share of the height the lifted stack may use
+    const explD = Math.max(stackV / (tan * free), (W < 560 ? 1.34 : 1.78) / (tan * aspect));
     const d = lerp(heroD / (1 + b * 0.9), explD, e);
-    const ty = lerp(0.03, 0.86, e), tx = -b * 0.62;
+    const ty = lerp(0.03, 0.86 + (1 - free) * explD * tan / Math.cos(0.33), e), tx = -b * 0.62;
     camera.position.set(tx, ty + Math.sin(elev) * d, Math.cos(elev) * d);
     camera.lookAt(tx, ty, 0);
   }
@@ -369,12 +371,19 @@ export function createPlate({ canvas, labels = [], reducedMotion = false, onFirs
       p.rotation.y = k * SPINS[i];
     });
     renderer.render(scene, camera);
-    // labels follow the lifted parts, alternating sides
-    labels.forEach((el, i) => {
+    // labels follow the lifted parts, alternating sides. One that would cross the stage edge is pulled in by up to
+    // its leader's length; when a name needs more room than that, the whole set shows numbers only.
+    const spots = labels.map((el, i) => {
       const side = i % 2 ? -1 : 1;
       v.set(side * (i ? 0.64 : 1.0), LIFTS[i] * smooth(clamp(e * 1.35 - i * 0.07)) + 0.05, 0).project(camera);
-      const x = (v.x * 0.5 + 0.5) * W, y = (-v.y * 0.5 + 0.5) * H;
-      el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      const x = (v.x * 0.5 + 0.5) * W, y = (-v.y * 0.5 + 0.5) * H, w = el.offsetWidth + LABEL_EDGE;
+      return { x, y, pull: side > 0 ? Math.min(0, W - x - w) : Math.max(0, w - x) };
+    });
+    const short = spots.some((s) => Math.abs(s.pull) > LABEL_LEADER);
+    if (labels[0]) labels[0].parentElement.classList.toggle('is-short', short);
+    labels.forEach((el, i) => {
+      const { x, y, pull } = spots[i];
+      el.style.transform = `translate(${(x + (short ? 0 : pull)).toFixed(1)}px, ${y.toFixed(1)}px)`;
       el.style.opacity = sstep(0.55, 0.95, e).toFixed(3);
       el.classList.toggle('is-active', st.active === i);
     });

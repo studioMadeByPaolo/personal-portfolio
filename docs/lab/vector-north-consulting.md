@@ -82,3 +82,11 @@ Local figures are optimistic for network time; they do show that LCP is text, th
 - Marker: same bar in normal flow. Links go to `/lab/`; the bar link has an `aria-label` ("Concept di Made by Paolo, design fittizio: torna al Lab" / "Concept by Made by Paolo, fictional design: back to the Lab", via `data-en-label`). From 381 px the bar also carries `Ne vuoi uno così? →` / `Want one like this? →`; hidden at 380 px and below, where it would wrap.
 - CTA: footer "Concept" column, under the Made by Paolo credit: `Ti piace? Immaginalo per la tua attività →` / `Like it? Imagine this for your business →` to `/?concept=vector-north-consulting#contatti`.
 - Production CSP: loaded from the dev server that sends the production policy (`script-src-attr 'none'` included) at 360×740, 390×844, 768×1024, 1024×768, 1440×900, 1920×1080 and 740×360 with a full scroll, plus an interaction pass at 1440 and 390 (tabs, presets, matrix levels, accordions, language toggle, empty and valid form submit): zero CSP violations, zero console or page errors, no failed requests. Nothing had to be changed for the CSP.
+
+## Audit fixes, 28 December 2026
+
+From `docs/lab/audit-2026-12-28.md`. Changed CSS and JS files are now referenced with `?v=2`, because the CDN lets browsers keep them for 4 hours.
+
+- English matrix title: a no-break space keeps "Change it." together.
+- Tap targets: language buttons 44×44, "Metti in pausa l'animazione" and the brand link 44 px high. On touch layouts (up to 900 px, or a coarse pointer) the two bar links are 44 px high and the bar has no padding of its own.
+- Left as designed: markers that share a cell of the priority chart sit side by side (30 px apart, 9 px up and down, in `update()`). B and C have the same impact and ease in the sample; the gap between them measures 12 px at 768.

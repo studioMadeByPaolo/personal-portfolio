@@ -85,7 +85,7 @@ em { font-style: italic; color: var(--accent); }
 /* nav — same bar as the home page */
 .nav { position: sticky; top: 0; z-index: 20; background: rgba(17,13,10,.72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(242,233,222,.07); }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
-.nav-logo { white-space: nowrap; font-family: var(--font-display); font-size: 26px; line-height: 1; text-decoration: none; color: var(--text); }
+.nav-logo { display: inline-block; padding: 12px 0; white-space: nowrap; font-family: var(--font-display); font-size: 26px; line-height: 1; text-decoration: none; color: var(--text); }
 .nav-logo:hover { color: var(--text); }
 .nav-logo small { font-family: var(--font-body); font-size: 11px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-left: 10px; vertical-align: 3px; }
 .nav-links { display: flex; gap: 30px; list-style: none; }
@@ -95,7 +95,7 @@ em { font-style: italic; color: var(--accent); }
 .nav-links a[aria-current="page"]::after { content: ''; display: block; height: 1px; margin-top: 2px; background: var(--accent); }
 .nav-right { display: flex; align-items: center; gap: 14px; }
 .lang-toggle { display: flex; gap: 2px; }
-.lang-btn { background: none; border: 0; cursor: pointer; font-size: 13px; font-weight: 600; letter-spacing: .08em; padding: 10px 6px; }
+.lang-btn { background: none; border: 0; cursor: pointer; font-size: 13px; font-weight: 600; letter-spacing: .08em; padding: 10px 6px; min-width: 44px; min-height: 44px; }
 .lang-btn.active { color: var(--text); }
 
 /* buttons */
@@ -106,7 +106,7 @@ em { font-style: italic; color: var(--accent); }
 .btn-ghost { border-color: rgba(242,233,222,.22); color: var(--text); font-weight: 400; }
 .btn-ghost:hover { border-color: rgba(242,233,222,.5); color: var(--text); }
 .btn-sm { min-height: 44px; padding: 0 20px; font-size: 14px; white-space: nowrap; }
-.text-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--text-soft); text-decoration: underline; text-decoration-color: rgba(242,233,222,.28); text-underline-offset: 5px; padding: 10px 0; }
+.text-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--text-soft); text-decoration: underline; text-decoration-color: rgba(242,233,222,.28); text-underline-offset: 5px; padding: 11px 0; }
 .text-link:hover { color: var(--accent); text-decoration-color: currentColor; }
 
 /* type */
@@ -143,6 +143,8 @@ em { font-style: italic; color: var(--accent); }
 .show-cap .n { font-family: var(--font-display); font-style: italic; font-size: 19px; color: var(--accent); margin-right: 10px; }
 .show-cap strong { font-weight: 500; color: var(--text); }
 .show-ctl { display: flex; gap: 6px; flex: none; }
+/* phones: the caption gets its own line, otherwise the buttons squeeze it into two with one word left over */
+@media (max-width: 480px) { .show-cap { flex-wrap: wrap; row-gap: 4px; } .show-cap p { flex-basis: 100%; } .show-ctl { margin-left: auto; } }
 .ctl { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(242,233,222,.18); background: none; cursor: pointer; transition: border-color .2s, color .2s; }
 .ctl:hover { border-color: rgba(242,233,222,.5); color: var(--accent); }
 .ctl svg { width: 16px; height: 16px; }
@@ -196,7 +198,8 @@ em { font-style: italic; color: var(--accent); }
 .tile a:hover .frame, .tile a:focus-visible .frame { border-color: color-mix(in srgb, var(--c) 65%, transparent); }
 .tile-wide { grid-column: span 7; }
 .tile-tall { grid-column: span 5; }
-.tile-tall .frame { aspect-ratio: 9 / 10; }
+/* the top of a phone capture; each concept sets where it ends (registry: preview.mobileFold) so no headline is cut */
+.tile-tall .frame { aspect-ratio: 390 / var(--fold, 433); }
 .tile.t-b { margin-top: clamp(32px, 6vw, 96px); }
 .tile.t-c { grid-column: 2 / span 4; }
 .tile.t-d { margin-top: clamp(-90px, -5vw, -30px); }
@@ -232,13 +235,13 @@ em { font-style: italic; color: var(--accent); }
 .cta-h2 { margin-top: 22px; font-family: var(--font-display); font-weight: 400; font-size: clamp(50px, 8vw, 128px); line-height: .92; letter-spacing: -.025em; text-wrap: balance; }
 .cta-sub { max-width: 520px; margin: 26px auto 0; color: var(--text-soft); font-size: 17px; }
 .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
-.cta-alt { margin-top: 26px; font-size: 14px; color: var(--text-muted); }
-.cta-alt a { color: var(--text); font-weight: 500; }
+.cta-alt { margin-top: 14px; font-size: 14px; color: var(--text-muted); }
+.cta-alt a { display: inline-block; padding: 12px 0; color: var(--text); font-weight: 500; }
 
 .footer { border-top: 1px solid rgba(242,233,222,.08); }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-top: 28px; padding-bottom: 28px; font-size: 13px; color: var(--text-muted); }
-.footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-.footer-links a { color: var(--text-muted); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.footer-links a { display: inline-block; min-width: 44px; padding: 12px 0; color: var(--text-muted); }
 .footer-links a:hover { color: var(--accent); }
 
 .noscript { padding: 40px 0; color: var(--text-soft); }
@@ -262,10 +265,11 @@ em { font-style: italic; color: var(--accent); }
 @media (max-width: 820px) {
   .nav-links, .hide-sm { display: none !important; }
   .nav-logo { font-size: 21px; }
-  .nav-right { gap: 6px; }
-  .btn-sm { padding: 0 13px; }
+  .nav-right { gap: 2px; }
+  .lang-toggle { gap: 0; }
+  .btn-sm { padding: 0 11px; }
   .nav-logo small { margin-left: 7px; }
-  .hero-grid { display: flex; flex-direction: column; margin-top: 26px; }
+  .hero-grid { display: flex; flex-direction: column; align-items: stretch; margin-top: 26px; }
   .show { order: -1; margin: 0 0 34px; }
   .hero .label .rule { display: none; }
   .hero .label .dim { flex-basis: 100%; }
@@ -292,12 +296,15 @@ em { font-style: italic; color: var(--accent); }
   .note-q { margin-top: 20px; }
   .note-body { margin-top: 24px; }
 }
-@media (max-width: 360px) {
+@media (max-width: 380px) {
   .nav-logo { font-size: 20px; }
   .nav-logo small { display: none; }
-  .nav-right { gap: 10px; }
-  .btn-sm { padding: 0 14px; }
+  .nav-right { gap: 0; }
+  .btn-sm { padding: 0 10px; }
 }
+/* narrow phones: the Italian button label is long, so the language buttons give up a few px of width to keep the bar inside the screen */
+@media (max-width: 400px) { .nav-right { gap: 0; } .lang-btn { min-width: 38px; } }
+@media (max-width: 340px) { .lang-btn { min-width: 32px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
@@ -453,7 +460,7 @@ em { font-style: italic; color: var(--accent); }
   </div>
 </footer>
 
-<script src="/lab/registry.js?v=2"></script>
+<script src="/lab/registry.js?v=3"></script>
 <script>
 (function () {
   'use strict';
@@ -764,7 +771,7 @@ em { font-style: italic; color: var(--accent); }
         : shotHTML(c, '(min-width: 821px) 54vw, 92vw');
       return '<article class="tile tile-' + shape + ' reveal" style="--c:' + esc(c.accent) + '">' +
         '<a href="' + esc(c.url) + '"' + (tall ? '' : ' data-detail="' + src(c.preview.detail) + '"') + '>' +
-          '<span class="frame">' + media + '</span>' +
+          '<span class="frame"' + (tall && c.preview.mobileFold ? ' style="--fold:' + Number(c.preview.mobileFold) + '"' : '') + '>' + media + '</span>' +
           '<span class="tile-cap">' +
             '<span class="tile-n" aria-hidden="true">' + numOf(c) + '</span>' +
             '<h3 class="tile-name">' + esc(c.name) + '</h3>' +

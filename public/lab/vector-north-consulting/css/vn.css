@@ -43,7 +43,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 
 /* header */
 .site-head{position:sticky;top:0;z-index:50;height:var(--head-h);display:flex;align-items:center;gap:24px;padding-inline:var(--edge);background:rgba(249,248,244,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(21,37,53,.12)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:650;font-size:1.12rem;letter-spacing:-.03em}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-weight:650;font-size:1.12rem;letter-spacing:-.03em}
 .brand__mark{width:30px;height:30px;fill:none;stroke:var(--teal);stroke-width:3.2;stroke-linecap:square;stroke-linejoin:miter}
 .brand__mark path:first-child{stroke:var(--mid)}
 .nav{display:flex;gap:clamp(14px,2.2vw,34px);margin-left:auto}
@@ -53,7 +53,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .nav a:hover::after,.nav a.is-here::after{transform:scaleX(1)}
 .head-tools{display:flex;align-items:center;gap:14px}
 .lang{display:flex;border:1px solid rgba(21,37,53,.3)}
-.lang button{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;padding:0 9px;min-height:32px;min-width:36px}
+.lang button{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;padding:0 9px;min-height:44px;min-width:44px}
 .lang button[aria-pressed=true]{background:var(--mid);color:var(--warm)}
 .menu-btn{display:none;width:44px;height:44px;position:relative}
 .menu-btn span{position:absolute;left:11px;right:11px;height:2px;background:var(--mid);transition:transform .3s var(--ease),top .3s var(--ease)}
@@ -130,7 +130,7 @@ h3{font-weight:600;letter-spacing:-.03em;line-height:1.1}
 .diagram.is-paused *{animation-play-state:paused!important}
 .diagram figcaption{margin-top:14px;font-size:.78rem;line-height:1.45;color:var(--mute);display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
 .fig-n{font-family:var(--mono);color:var(--teal-d);font-size:.72rem;padding-top:1px}
-.motion-btn{grid-column:2;justify-self:start;font-family:var(--mono);font-size:.72rem;text-decoration:underline;text-underline-offset:3px;color:var(--mid);min-height:32px}
+.motion-btn{grid-column:2;justify-self:start;font-family:var(--mono);font-size:.72rem;text-decoration:underline;text-underline-offset:3px;color:var(--mid);min-height:44px}
 
 .ledger{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(36px,5vw,70px);counter-reset:l}
 .ledger li{border-top:1.5px solid var(--mid);padding:18px clamp(14px,2vw,32px) clamp(28px,4vw,48px) 0;display:grid;gap:6px;align-content:start;counter-increment:l;background:linear-gradient(var(--warm),var(--warm)) no-repeat 0 0/0 0}
@@ -253,7 +253,7 @@ h3{font-weight:600;letter-spacing:-.03em;line-height:1.1}
 .mx__head p{color:var(--mute);max-width:60ch;font-size:.98rem}
 .mx__presets{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:520px;justify-content:flex-end}
 .mx__presets-l{font-family:var(--serif);font-style:italic;font-size:1.4rem;margin-right:4px;color:var(--teal-d)}
-.mx__presets button{font-size:.84rem;padding:0 12px;min-height:38px;border:1px solid rgba(21,37,53,.4);border-radius:2px;transition:background .2s,color .2s}
+.mx__presets button{font-size:.84rem;padding:0 12px;min-height:44px;border:1px solid rgba(21,37,53,.4);border-radius:2px;transition:background .2s,color .2s}
 .mx__presets button:hover{border-color:var(--mid)}
 .mx__presets button[aria-pressed=true]{background:var(--mid);color:var(--warm);border-color:var(--mid)}
 .mx__grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,3.4vw,56px);padding-top:clamp(18px,2.4vw,30px)}
@@ -518,4 +518,9 @@ h3{font-weight:600;letter-spacing:-.03em;line-height:1.1}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rv{opacity:1;translate:none}
   .motion-btn{display:none}
+}
+/* touch layouts: the two bar links are 44px targets, so the bar gives up its own padding */
+@media (max-width:900px),(pointer:coarse){
+  .concept-bar{padding-block:0;align-items:center}
+  .concept-bar a{display:inline-flex;align-items:center;min-height:44px}
 }
